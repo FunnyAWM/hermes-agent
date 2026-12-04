@@ -1,6 +1,8 @@
 name: super_agent
 version: 0.1.0
-description: Opt-in Router whose isolated Worker sessions are read-only to users.
+description: >-
+  Opt-in Router whose isolated Worker sessions are read-only to users.
+  注意：此插件为实验性功能，请务必在确保了解相关风险后启用。
 kind: standalone
 settings_page:
   location: root

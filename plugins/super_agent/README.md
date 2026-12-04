@@ -1,5 +1,7 @@
 # Super Agent plugin
 
+> 注意：此插件为实验性功能，请务必在确保了解相关风险后启用。
+
 Super Agent is an opt-in Router that reuses the existing Gateway managed-worker process. It runs a
 configurable number of tickets concurrently (two by default, up to eight). Every Assignment gets a dedicated Git worktree and a visible
 `managed_worker` Session. Users can read those Sessions but cannot submit, control, or mutate them.
