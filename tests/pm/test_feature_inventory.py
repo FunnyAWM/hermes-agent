@@ -13,6 +13,28 @@ from pm import features
 from pm.environments import site_packages
 
 
+def test_an_extra_proved_by_a_dependency_anchor_is_reported(tmp_path):
+    """The `sms` extra installs only aiohttp; the old "sms" anchor never imported,
+    so bundles recorded no `sms` and writable generations lost aiohttp."""
+    target_root = tmp_path / "target"
+    subprocess.run(
+        [sys.executable, "-m", "venv", "--without-pip", str(target_root)],
+        capture_output=True, check=True, timeout=60,
+    )
+    target = target_root / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    dependencies = tmp_path / "dependencies"
+    site = site_packages(dependencies)
+    site.mkdir(parents=True)
+    (site / "aiohttp.py").write_text("VALUE = 1\n", encoding="utf-8")
+    repo = tmp_path / "source"
+    repo.mkdir()
+    (repo / "pyproject.toml").write_text(
+        '[project.optional-dependencies]\n"sms"=[]\n', encoding="utf-8"
+    )
+
+    assert features.installed_extras(repo, dependencies, python_exe=target) == ["sms"]
+
+
 def test_inventory_uses_the_target_and_requires_every_anchor(tmp_path, monkeypatch):
     target_root = tmp_path / "target"
     subprocess.run(

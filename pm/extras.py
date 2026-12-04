@@ -47,6 +47,10 @@ ANCHORS: dict[str, str | tuple[str, ...]] = {
     "dingtalk": "dingtalk_stream",
     "feishu": "lark_oapi",
     "wecom": "defusedxml",
+    # `sms` installs only aiohttp; the old bare "sms" anchor never imported, so a
+    # bundle dropped the extra from enabled-features.json and every writable
+    # generation then lost aiohttp (Weixin/XML callbacks run on it).
+    "sms": "aiohttp",
     "keychain": "keyring",
     "teams": "microsoft_teams.apps",
     "modal": "modal",
