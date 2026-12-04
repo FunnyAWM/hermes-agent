@@ -480,9 +480,10 @@ class SuperAgentStore:
                     ticket = conn.execute(
                         "SELECT * FROM tickets WHERE id=?", (assignment["ticket_id"],)
                     ).fetchone()
-                    self._enqueue_outbox(
+                    delivery.enqueue(
                         conn, ticket, f"watchdog:{assignment['id']}:{_id('notice')}",
                         t("super_agent.stale", ticket_id=assignment['ticket_id'], age=age, suggestion=suggestion), now,
+                        home_platforms=(),
                     )
                     new_alerts.append({
                         **dict(assignment), "assignment_id": assignment["id"],
@@ -742,7 +743,7 @@ class SuperAgentStore:
                          (result, now, json.dumps(metrics) if metrics is not None else None, turn_id))
             kind = f"assignment:{row['assignment_id']}:turn:{turn_id}"
             report = t("super_agent.turn_report", id=row["ticket_id"], sequence=row["sequence"], result=result)
-            self._enqueue_outbox(conn, {"id": row["ticket_id"], "trigger_id": row["trigger_id"]},
+            delivery.enqueue(conn, {"id": row["ticket_id"], "trigger_id": row["trigger_id"]},
                                  kind, report, now, home_platforms=home_platforms)
             ids = json.loads(row["inbox_ids_json"] or "[]")
             if ids:
@@ -808,7 +809,7 @@ class SuperAgentStore:
                 (ticket["id"], f"assignment:{assignment_id}:turn:{turn['id']}",
                  f"assignment:{assignment_id}:turn:{turn['id']}:%"),
             ).fetchone():
-                self._enqueue_outbox(
+                delivery.enqueue(
                     conn, ticket, f"assignment:{assignment_id}:succeeded",
                     t("super_agent.completed", id=ticket['id'], result=result), now, home_platforms=home_platforms,
                 )
@@ -832,15 +833,11 @@ class SuperAgentStore:
             conn.execute("UPDATE effects SET status='done',updated_at=? WHERE id=?", (now, assignment["effect_id"]))
             conn.execute("UPDATE tickets SET status='failed',last_error=?,updated_at=? WHERE id=?",
                          (error, now, assignment["ticket_id"]))
-            self._enqueue_outbox(
+            delivery.enqueue(
                 conn, ticket, f"assignment:{assignment_id}:failed",
                 t("super_agent.failed", id=ticket['id'], error=error), now, home_platforms=home_platforms,
             )
             return True
-
-    @staticmethod
-    def _enqueue_outbox(conn, ticket, kind: str, text: str, now: float, *, home_platforms=()) -> None:
-        delivery.enqueue(conn, ticket, kind, text, now, home_platforms)
 
     @staticmethod
     def _record_event(
@@ -882,8 +879,9 @@ class SuperAgentStore:
                 conn, self.profile, "cancel", "Ticket stopped by an operator.", now,
                 ticket_id=ticket_id,
             )
-            self._enqueue_outbox(
+            delivery.enqueue(
                 conn, ticket, "cancelled", t("super_agent.cancelled", ticket_id=ticket['id']), now,
+                home_platforms=(),
             )
             current = conn.execute(
                 "SELECT a.*,tr.admission_id AS turn_admission_id FROM assignments a "
@@ -920,10 +918,10 @@ class SuperAgentStore:
                 "Automation stopped; Worker Session and worktree retained for operator review.", now,
                 ticket_id=ticket_id, assignment_id=current["id"] if current is not None else None,
             )
-            self._enqueue_outbox(
+            delivery.enqueue(
                 conn, ticket, "taken_over",
                 t("super_agent.taken_over", id=ticket['id']),
-                now,
+                now, home_platforms=(),
             )
             return dict(current) if current is not None else {**dict(ticket), "status": "taken_over"}
 
@@ -958,13 +956,6 @@ class SuperAgentStore:
                 ticket_id=ticket_id,
             )
             return True
-
-    def assignment_policy(self, session_id: str) -> dict | None:
-        with self._connect() as conn:
-            row = conn.execute(
-                "SELECT id,ticket_id,sandbox,status FROM assignments WHERE worker_session_id=?", (session_id,)
-            ).fetchone()
-            return dict(row) if row is not None else None
 
     def assignment_sandbox(self, session_id: str) -> str | None:
         with self._connect() as conn:
@@ -1039,13 +1030,6 @@ class SuperAgentStore:
             conn.execute("UPDATE threads SET accept_mode=? WHERE id=?", (mode, thread_id))
             return True
 
-    def get_thread(self, thread_id: str) -> dict | None:
-        with self._connect() as conn:
-            row = conn.execute(
-                "SELECT * FROM threads WHERE id=? AND profile=?", (thread_id, self.profile)
-            ).fetchone()
-            return dict(row) if row is not None else None
-
     def find_thread(self, source_instance: str, thread_key: str) -> dict | None:
         with self._connect() as conn:
             row = conn.execute(
@@ -1093,10 +1077,6 @@ class SuperAgentStore:
                 (thread_id,),
             ).fetchall()]
 
-    def cleanup_subscriptions(self, ticket_id: str) -> None:
-        with self._tx() as conn:
-            conn.execute("DELETE FROM subscriptions WHERE ticket_id=?", (ticket_id,))
-
     # --- Trigger handback (SA-05) ---
 
     def record_handback(self, trigger_id: str, ticket_id: str, reason: str) -> bool:
@@ -1107,20 +1087,6 @@ class SuperAgentStore:
             )
             return True
 
-    def is_handed_back(self, trigger_id: str, ticket_id: str) -> bool:
-        with self._connect() as conn:
-            row = conn.execute(
-                "SELECT 1 FROM trigger_handbacks WHERE trigger_id=? AND ticket_id=?",
-                (trigger_id, ticket_id),
-            ).fetchone()
-            return row is not None
-
-    def list_handbacks(self, trigger_id: str) -> list[dict]:
-        with self._connect() as conn:
-            return [dict(row) for row in conn.execute(
-                "SELECT * FROM trigger_handbacks WHERE trigger_id=? ORDER BY created_at", (trigger_id,)
-            ).fetchall()]
-
     # --- Observe mode (SA-06) ---
 
     def record_observe(self, *, thread_id: str | None, trigger_id: str | None, action: str, detail: str) -> None:
@@ -1129,13 +1095,6 @@ class SuperAgentStore:
                 "INSERT INTO observe_log(profile,thread_id,trigger_id,action,detail,created_at) VALUES(?,?,?,?,?,?)",
                 (self.profile, thread_id, trigger_id, action, detail[:2000], _now()),
             )
-
-    def list_observe_log(self, limit: int = 20) -> list[dict]:
-        with self._connect() as conn:
-            return [dict(row) for row in conn.execute(
-                "SELECT * FROM observe_log WHERE profile=? ORDER BY created_at DESC LIMIT ?",
-                (self.profile, limit),
-            ).fetchall()]
 
     # --- Fan-out delivery to subscribed tickets (SA-05) ---
 
@@ -1155,38 +1114,6 @@ class SuperAgentStore:
                 accepted.append(sub["ticket_id"])
                 self._append_inbox(conn, sub["ticket_id"], text, message_id)
         return accepted
-
-    # --- Per-turn metrics (SA-07) ---
-
-    def record_turn_metrics(self, turn_id: str, metrics: dict) -> None:
-        with self._tx() as conn:
-            conn.execute(
-                "UPDATE turns SET metrics_json=? WHERE id=?",
-                (json.dumps(metrics, ensure_ascii=False, sort_keys=True), turn_id),
-            )
-
-    def turn_metrics(self, turn_id: str) -> dict | None:
-        with self._connect() as conn:
-            row = conn.execute("SELECT metrics_json FROM turns WHERE id=?", (turn_id,)).fetchone()
-            if row is None or not row["metrics_json"]:
-                return None
-            return json.loads(row["metrics_json"])
-
-    # --- Inline/Spill context budget (SA-05) ---
-
-    def spill_content(self, ticket_id: str, content: str) -> str:
-        """Write oversized content to a spill file; returns a relative reference."""
-        spill_dir = self.data_dir / "spill" / ticket_id
-        spill_dir.mkdir(parents=True, exist_ok=True)
-        name = f"{uuid.uuid4().hex[:12]}.txt"
-        (spill_dir / name).write_text(content, encoding="utf-8")
-        return f"spill/{ticket_id}/{name}"
-
-    def read_spill(self, ref: str) -> str | None:
-        path = self.data_dir / ref
-        if not path.is_file():
-            return None
-        return path.read_text(encoding="utf-8-sig")
 
     def thread_observations(self, source_instance: str, thread_key: str) -> list[dict]:
         with self._connect() as conn:

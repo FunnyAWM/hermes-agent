@@ -2,6 +2,7 @@
 import json
 import sqlite3
 import time
+import uuid
 
 from plugins.super_agent.store import SuperAgentStore
 
@@ -14,6 +15,15 @@ def _count(store, table):
 def _drain_outbox(store):
     while (row := store.claim_outbox()) is not None:
         store.settle_outbox(row["id"], delivered=True, attempt=row["attempts"])
+
+
+def _spill(store, ticket_id, content):
+    """Write a legacy spill file the way the retired writer laid it out."""
+    name = f"{uuid.uuid4().hex[:12]}.txt"
+    path = store.data_dir / "spill" / ticket_id / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+    return f"spill/{ticket_id}/{name}"
 
 
 def test_pruned_followup_forward_keeps_its_replay_identity(tmp_path, monkeypatch):
@@ -187,7 +197,7 @@ def test_expiry_removes_only_referenced_unchanged_legacy_spills(tmp_path, monkey
         ticket, _ = store.submit(task=task, sandbox="read-only", workspace_root=str(tmp_path),
                                  source_instance="cli", external_event_id=event, source=None)
         assignment = store.claim_next()
-        ref = store.spill_content(ticket["id"], initial)
+        ref = _spill(store, ticket["id"], initial)
         stored = initial[:8000] + f"\n\n[Full content spilled to {ref}; read it from the workspace before continuing.]"
         turn = store.ensure_initial_turn(assignment["id"], stored)
         store.mark_turn_terminal(turn["id"], "finished")
@@ -200,7 +210,7 @@ def test_expiry_removes_only_referenced_unchanged_legacy_spills(tmp_path, monkey
     unix.write_bytes(initial.encode("utf-8"))
     windows.write_bytes(initial.replace("\n", "\r\n").encode("utf-8"))
     edited.write_text("operator edit", encoding="utf-8")
-    unreferenced = tmp_path / store.spill_content(tid, initial)
+    unreferenced = tmp_path / _spill(store, tid, initial)
 
     assert store.prune_history(1) == 3
     assert not unix.exists() and not windows.exists()

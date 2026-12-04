@@ -133,7 +133,8 @@ async def test_gateway_subscription_routes_followups_and_honours_observe_and_uns
     await _command(ctx, runtime, f"observe {thread_key} observe", **channel)
 
     assert (await _post_gateway_admission(ctx, runtime, text="preview", message_id="2", **channel))["action"] == "continue"
-    assert [row["detail"] for row in runtime.store.list_observe_log()] == ["preview"]
+    with runtime.store._connect() as conn:
+        assert [row["detail"] for row in conn.execute("SELECT detail FROM observe_log ORDER BY id")] == ["preview"]
     assert runtime.store.create_followup_turn(assignment["id"]) is None
 
     await _command(ctx, runtime, f"observe {thread_key} auto", **channel)
