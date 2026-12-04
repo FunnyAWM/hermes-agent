@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 
 /**
  * The oversized display lettering of an empty chat — the Collapse face that
- * writes "HERMES AGENT" across a fresh draft, and a bot's name across its own
+ * writes "KOURI HARNESS" across a fresh draft, and a bot's name across its own
  * empty chat.
  *
  * The doubled children are load-bearing, not a typo: `.fit-text` sizes the
@@ -24,7 +24,7 @@ export function Wordmark({
   text: string
   /** How much of the column the lettering spans. `.fit-text` sizes to fill
    *  this, so a short word set at full width comes out enormous — a name gets
-   *  less room than a twelve-character wordmark. */
+   *  less room than the full product wordmark. */
   width?: string
 }) {
   return (
