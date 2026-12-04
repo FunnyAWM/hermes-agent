@@ -8,9 +8,9 @@ import {
   linkResetChain,
   linkServe,
   type LinkStatus,
-  linkSyncNow
+  linkSyncNow,
+  updateLinkSettings
 } from '@/api/kourichat-link'
-import { updateLinkSettings } from '@/api/kourichat-link'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { type ProfileScope } from '@/hermes'
@@ -23,8 +23,6 @@ interface LinkTabProps {
   /** The (connection, profile) scope every read and write routes to. */
   profile: ProfileScope
 }
-
-const WORDS_PER_ROW = 6
 
 /** THE Link tab: KouriChat Link device-chain membership for the scoped profile —
  *  pair with the Android client's master, run this device as master, and sync
