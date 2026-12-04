@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { test } from 'vitest'
 
@@ -9,6 +11,7 @@ import {
   fromFallback,
   fromLocalGit,
   isFallbackCommit,
+  projectVersion,
   resolveStamp
 } from './write-build-stamp.mjs'
 
@@ -74,13 +77,54 @@ test('resolveStamp prefers CI over local git over fallback', () => {
 })
 
 test('resolveStamp falls back when neither CI nor git is available', () => {
-  const stamp = resolveStamp({ env: {}, execFn: () => null })
+  const stamp = resolveStamp({ env: {}, repoRoot: emptyRepo(), execFn: () => null })
   assert.deepEqual(stamp, {
     commit: FALLBACK_COMMIT,
     branch: FALLBACK_BRANCH,
     dirty: false,
     source: 'fallback'
   })
+})
+
+function emptyRepo() {
+  return mkdtempSync(path.join(os.tmpdir(), 'stamp-empty-'))
+}
+
+function repoWithVersion(version) {
+  const repo = mkdtempSync(path.join(os.tmpdir(), 'stamp-version-'))
+  writeFileSync(
+    path.join(repo, 'pyproject.toml'),
+    '[build-system]\nrequires = []\n\n[project]\nname = "x"\nversion = "' +
+      version +
+      '"\n\n[project.optional-dependencies]\nversion = "9.9.9"\n'
+  )
+  return repo
+}
+
+test('projectVersion reads only the [project] table', () => {
+  assert.equal(projectVersion(repoWithVersion('1.2.3+local')), '1.2.3+local')
+  assert.equal(projectVersion(emptyRepo()), null)
+})
+
+test('local and fallback stamps carry the declared version instead of null', () => {
+  const repo = repoWithVersion('1.2.3+local')
+  const local = resolveStamp({
+    env: {},
+    repoRoot: repo,
+    execFn: argv => {
+      const cmd = argv.join(' ')
+      if (cmd === 'git rev-parse HEAD') return 'd'.repeat(40)
+      if (cmd === 'git rev-parse --abbrev-ref HEAD') return 'main'
+      if (cmd === 'git status --porcelain -uno') return ''
+      return null
+    }
+  })
+  assert.equal(local.baseVersion, '1.2.3')
+  assert.equal(local.displayVersion, '1.2.3+local')
+
+  const fallback = resolveStamp({ env: {}, repoRoot: repo, execFn: () => null })
+  assert.equal(fallback.baseVersion, '1.2.3')
+  assert.equal(fallback.displayVersion, '1.2.3+local')
 })
 
 // ── buildStampPayload — the staged-desktop full schema ─────────────────────

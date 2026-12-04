@@ -66,6 +66,39 @@ export function fromLocalGit(repoRoot = REPO_ROOT, execFn = tryExec) {
   }
 }
 
+/** The checkout's declared version: the `version` key of pyproject.toml's [project] table. */
+export function projectVersion(repoRoot = REPO_ROOT) {
+  let text
+  try {
+    text = readFileSync(join(repoRoot, "pyproject.toml"), "utf8")
+  } catch {
+    return null
+  }
+  let inProject = false
+  for (const line of text.split(/\r?\n/)) {
+    const trimmed = line.trim()
+    if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
+      inProject = trimmed === "[project]"
+      continue
+    }
+    if (!inProject) continue
+    const match = /^version\s*=\s*["']([^"']+)["']/.exec(trimmed)
+    if (match) return match[1].trim() || null
+  }
+  return null
+}
+
+/**
+ * A local (or no-git) build still knows the version it was cut from. Record it so the
+ * packaged CLI reports that version instead of "unknown"; tag and channel lanes set
+ * their own fields and never reach here.
+ */
+function declareVersion(stamp, repoRoot) {
+  const version = projectVersion(repoRoot)
+  if (!version) return stamp
+  return { ...stamp, baseVersion: version.split(/[+-]/)[0], displayVersion: version }
+}
+
 export function fromFallback(branch = FALLBACK_BRANCH) {
   // Non-git builds (ZIP download, bootstrap installer without a resolvable
   // HEAD) cannot determine a real commit.  Use a placeholder so local /
@@ -108,7 +141,10 @@ export function resolveStamp({
     }
     return { ...local, branch: null, source: 'commit-build' }
   }
-  return fromCI(env) || fromLocalGit(repoRoot, execFn) || fromFallback(fallbackBranch)
+  const stamp = fromCI(env) || fromLocalGit(repoRoot, execFn) || fromFallback(fallbackBranch)
+  // CI lanes carry their own identity (tag / commit / channel); a local or no-git build
+  // only has pyproject.toml to say what version it packaged.
+  return stamp.source === 'ci' ? stamp : declareVersion(stamp, repoRoot)
 }
 
 export function isFallbackCommit(commit) {
