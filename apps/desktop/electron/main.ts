@@ -4842,6 +4842,8 @@ function writeDefaultProjectDir(dir) {
 const installedRuntimeGate = createInstalledRuntimeGate(process.env, rememberLog)
 
 let cliPathProvisioned = false
+/** The bundled payload's CLI, remembered so quit can stop the owner without re-probing the artifact. */
+let bundledCliForQuit: string | null = null
 
 /** First resolved backend publishes `hermes` for terminals opened after install. */
 function provisionDesktopCliOnce(backend: {
@@ -4878,6 +4880,8 @@ async function resolveHermesBackendUncached(backendArgs: string[], progress?: ty
   const payload = await runnableBundledPayload(rememberLog, progress)
 
   if (payload) {
+    bundledCliForQuit = payload.shim
+
     if (!IS_WINDOWS) {
       provisionCliLinks(payload.commands, path.join(os.homedir(), '.local', 'bin'), rememberLog)
     }
@@ -11247,7 +11251,9 @@ const backendShutdown = createBackendShutdownCoordinator(async (): Promise<void>
   stopGatewayForQuit(
     [headlessRuntimeRoot(INSTALL_STAMP, resolveUpdateRoot), resolveUpdateRoot()],
     HERMES_HOME,
-    rememberLog
+    rememberLog,
+    {},
+    [bundledCliForQuit]
   )
 
   reapInstallRootedStragglers(Number.isInteger(primary?.pid) ? [primary.pid] : [])

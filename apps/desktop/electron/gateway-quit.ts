@@ -15,22 +15,27 @@ export interface GatewayQuitStopDeps {
 /**
  * Stop the local gateway owner when Desktop really quits. Detached so quit never
  * waits on the gateway's drain; hiding to the tray never reaches this path.
- * Roots are tried in order (headless baked checkout first, then the update root).
+ * Explicit `commands` (a bundled payload's launchers) are tried before the
+ * checkout layouts; roots are tried in order (headless baked checkout first,
+ * then the update root).
  */
 export function stopGatewayForQuit(
   roots: readonly (string | null | undefined)[],
   home: string,
   log: (message: string) => void,
-  deps: GatewayQuitStopDeps = {}
+  deps: GatewayQuitStopDeps = {},
+  commands: readonly (string | null | undefined)[] = []
 ): void {
   const exists = deps.existsSync ?? existsSync
   const run = deps.spawn ?? spawn
   const bin = process.platform === 'win32' ? path.join('Scripts', 'hermes.exe') : path.join('bin', 'hermes')
 
-  const cliPath = roots
-    .filter((root): root is string => Boolean(root))
-    .flatMap(root => [path.join(root, 'venv', bin), path.join(root, '.venv', bin)])
-    .find(exists)
+  const cliPath = [
+    ...commands.filter((command): command is string => Boolean(command)),
+    ...roots
+      .filter((root): root is string => Boolean(root))
+      .flatMap(root => [path.join(root, 'venv', bin), path.join(root, '.venv', bin)])
+  ].find(exists)
 
   if (!cliPath) {
     log('[gateway] stop on quit skipped: no managed hermes CLI under the runtime roots')

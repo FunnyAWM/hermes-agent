@@ -36,6 +36,22 @@ test('a missing CLI skips the stop and says why', () => {
   assert.match(log.mock.calls[0][0], /no managed hermes CLI/)
 })
 
+test('an explicit bundled launcher wins over the checkout layouts', () => {
+  const spawn = vi.fn<NonNullable<GatewayQuitStopDeps['spawn']>>(() => ({ unref: vi.fn(), on: () => {} }))
+  const log = vi.fn()
+  const payloadCli = path.join('E:\\payload', 'agent-payload', 'bin', 'hermes.exe')
+
+  stopGatewayForQuit(
+    ['C:\\source'],
+    'C:\\home',
+    log,
+    { existsSync: candidate => candidate === payloadCli, spawn: spawn as never },
+    [null, payloadCli]
+  )
+
+  assert.equal(spawn.mock.calls[0][0], payloadCli)
+})
+
 test('a spawn failure is logged, never thrown', () => {
   const log = vi.fn()
   const cli = path.join('C:\\source', 'venv', HERMES)
