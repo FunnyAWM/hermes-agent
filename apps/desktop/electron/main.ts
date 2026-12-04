@@ -688,6 +688,7 @@ import { startUpdateRelaunchWaiter } from './updater/relaunch-waiter'
 import { preflightStateDb } from './updater/state-db-preflight'
 import { createStoreStrategy } from './updater/store-client'
 import { filenameFromUrl } from './url-filename'
+import { desktopCliTarget, provisionUserCli } from './user-cli-provision'
 import { isExternalVenvHolder, isHermesOwnedVenvDaemon } from './venv-holder-select'
 import { fetchMarketplaceThemes, searchMarketplaceThemes } from './vscode-marketplace'
 import { createWakeIndicatorWindowController } from './wake-indicator-window'
@@ -4840,7 +4841,40 @@ function writeDefaultProjectDir(dir) {
 
 const installedRuntimeGate = createInstalledRuntimeGate(process.env, rememberLog)
 
+let cliPathProvisioned = false
+
+/** First resolved backend publishes `hermes` for terminals opened after install. */
+function provisionDesktopCliOnce(backend: {
+  bootstrap: boolean
+  command: string | null
+  local?: string
+  root?: string
+}): void {
+  if (cliPathProvisioned || backend.bootstrap || !backend.command) {
+    return
+  }
+
+  if (backend.local !== 'bundled' && backend.local !== 'installed') {
+    return
+  }
+
+  cliPathProvisioned = true
+  const target = desktopCliTarget(backend)
+
+  if (target) {
+    // Off the boot critical path: the registry write runs once, on a later tick.
+    setImmediate(() => provisionUserCli(target, { log: rememberLog }))
+  }
+}
+
 async function resolveHermesBackend(backendArgs: string[], progress?: typeof advanceBootProgress): Promise<ResolvedHermesBackend> {
+  const backend = await resolveHermesBackendUncached(backendArgs, progress)
+  provisionDesktopCliOnce(backend)
+
+  return backend
+}
+
+async function resolveHermesBackendUncached(backendArgs: string[], progress?: typeof advanceBootProgress): Promise<ResolvedHermesBackend> {
   const payload = await runnableBundledPayload(rememberLog, progress)
 
   if (payload) {

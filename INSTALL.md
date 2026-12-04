@@ -60,6 +60,10 @@ Agent 跑在你机器上已有的 Kouri Harness 源码树 + venv 上。好处是
 4. Agent 的运行数据（配置、会话、记忆、笔记、日志、工具）落在 **`%LOCALAPPDATA%\hermes\`**，
    与安装包位置无关：
    `config.yaml`、`state.db`、`sessions\`、`memories\`、`notes\`、`logs\`、`tools\`。
+5. **首次启动自动注册 `hermes` 命令**（headless 与完整版相同）：桌面端解析到本地运行时后，
+   Windows 写入 `%LOCALAPPDATA%\hermes\bin\hermes.cmd` 并把该目录加入用户 PATH；macOS / Linux
+   写入 `~/.local/bin/hermes` 并在 shell rc 里加入 `~/.local/bin`。已有的 `hermes`（例如
+   `install.ps1` / `install.sh` 发布的）不会被覆盖。注册只在新开的终端里生效。
 
 ## 3. 补齐 Python 环境（必做）
 
@@ -176,7 +180,7 @@ set UV_INDEX_URL=https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
 
 ## 7. 装完自检
 
-- [ ] `cd /d D:\path\to\hermes-agent && .venv\Scripts\hermes.exe --version` 有版本输出
+- [ ] 新开一个终端，`hermes --version` 有版本输出（首次启动桌面端后自动注册；无需完整路径）
 - [ ] `.venv\Scripts\hermes.exe doctor` 无 FAIL，重点看 Required Packages、External Tools、
       Tool Availability 三节
 - [ ] 启动 `Kouri Harness.exe`（或开始菜单的「Kouri Harness」），`%LOCALAPPDATA%\hermes\logs\desktop.log` 里出现
@@ -191,7 +195,8 @@ set UV_INDEX_URL=https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
   不动 `memories\`、`notes\`、`config.yaml`、`state.db`，全程不需要卸载。
 - **没有自动更新**：fork 构建禁用了更新源与更新检查，不会在后台拉上游发布替换本包。
 - **卸载**：控制面板或安装目录的卸载器。删掉后 `%LOCALAPPDATA%\hermes\` 仍在，想留档就别动它；
-  真要清空是删这个目录，**不可撤销**，先备份。
+  真要清空是删这个目录，**不可撤销**，先备份。首启注册的 `hermes.cmd` 也在这个目录里，
+  不再使用命令行时把它删除，并从用户 PATH 移除 `%LOCALAPPDATA%\hermes\bin`。
 - **换机器**：拷源码树 + 设 `HERMES_DESKTOP_HERMES_ROOT` + 重跑 §3；工具层用 §5 的离线脚本带上
   `.cache\desktop-inputs\tools` 或直接复制 `%LOCALAPPDATA%\hermes\tools\`。
 
