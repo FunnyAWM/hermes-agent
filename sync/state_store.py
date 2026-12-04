@@ -20,7 +20,7 @@ import secrets
 import tempfile
 import threading
 import time
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
@@ -341,8 +341,3 @@ class SyncStateStore:
             return True
         except OSError:
             return False
-
-
-def with_fields(state: SyncState, **changes: Any) -> SyncState:
-    """Convenience wrapper over :func:`dataclasses.replace` for ``update`` transforms."""
-    return replace(state, **changes)

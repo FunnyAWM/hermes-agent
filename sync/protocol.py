@@ -37,9 +37,6 @@ TYPE_BYE = "bye"
 #: Fixed sync service port (Android VALIDATION §2); bound on all interfaces, LAN only.
 DEFAULT_PORT = 27890
 
-#: Per-read handshake wait ceiling so a half-open connection cannot hold a thread.
-HANDSHAKE_TIMEOUT_MS = 15_000
-
 NONCE_BYTES = 16
 
 _PROOF_DOMAIN = "kourichat-sync-v1"
