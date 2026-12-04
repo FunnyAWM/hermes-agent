@@ -120,32 +120,6 @@ def test_stale_documents_requires_desktop_provenance_and_threshold(tmp_path):
     assert old.exists() and recent.exists() and synced.exists() and unknown.exists()
 
 
-def test_delete_documents_archives_before_removing(tmp_path):
-    docs = tmp_path / "notes" / "docs" / "gone.md"
-    _write(docs, _note("删", body="原文"))
-    kept = _write(tmp_path / "notes" / "work" / "plan.md", _note("计划"))
-
-    assert lifecycle.delete_documents(tmp_path, ["notes/docs/gone.md", "notes/work/plan.md"]) == 1
-    assert not docs.exists()
-    assert kept.exists()
-    archived = list((tmp_path / ".versions").iterdir())
-    assert len(archived) == 1
-    assert "原文" in archived[0].read_text(encoding="utf-8")
-
-
-def test_failed_archive_keeps_document(tmp_path, monkeypatch):
-    docs = _write(tmp_path / "notes" / "docs" / "keep.md", _note("保留"))
-
-    def failing_archive(home, path):
-        raise OSError("read-only")
-
-    monkeypatch.setattr(lifecycle, "archive_note", failing_archive)
-    removed = lifecycle.delete_documents(tmp_path, ["notes/docs/keep.md"])
-
-    assert removed == 0
-    assert docs.exists()
-
-
 def test_archive_before_overwrite_covers_only_the_model_writable_surface(tmp_path):
     user = _write(tmp_path / "memories" / "USER.md", "旧用户\n")
     note = _write(tmp_path / "notes" / "work" / "plan.md", "旧笔记\n")

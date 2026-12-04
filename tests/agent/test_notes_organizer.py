@@ -43,9 +43,15 @@ def test_organizer_is_off_by_default_and_fires_on_interval(tmp_path, monkeypatch
     assert notes_organizer.should_organize(_agent(turns=4)) is False
     assert notes_organizer.should_organize(_agent(turns=5)) is True
     assert notes_organizer.should_organize(_agent(turns=10)) is True
-    assert notes_organizer.organizer_settings(_agent(turns=5)) == 5
-    settings(organize_turns=0)
-    assert notes_organizer.organizer_settings(_agent(turns=5)) is None
+
+
+def test_super_agent_turns_never_organize_bot_notes(tmp_path, monkeypatch, settings):
+    monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+    (tmp_path / "notes" / "work").mkdir(parents=True)
+    settings(organize_turns=5)
+    worker = _agent(turns=5)
+    worker.platform = "managed_worker"
+    assert notes_organizer.should_organize(worker) is False
 
 
 def test_organizer_skips_while_review_in_flight_and_without_notes(tmp_path, monkeypatch, settings):

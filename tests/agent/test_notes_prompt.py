@@ -33,12 +33,9 @@ def test_notes_store_validates_categories_and_renders_summary_only(tmp_path: Pat
     assert "LEGACY BODY" not in rendered
 
 
-def test_notes_index_is_after_user_block(tmp_path: Path, monkeypatch):
-    note = tmp_path / "notes" / "study" / "book.md"
-    note.parent.mkdir(parents=True)
-    note.write_text("---\nname: 书\ndescription: 摘要\n---\n正文\n", encoding="utf-8")
+def _prompt_agent(platform: str = "") -> SimpleNamespace:
     memory = SimpleNamespace(format_for_system_prompt=lambda target: {"memory": "MEMORY", "user": "USER"}.get(target))
-    agent = SimpleNamespace(
+    return SimpleNamespace(
         load_soul_identity=False,
         skip_context_files=True,
         valid_tool_names=[],
@@ -52,15 +49,49 @@ def test_notes_index_is_after_user_block(tmp_path: Path, monkeypatch):
         _user_profile_enabled=True,
         model="",
         provider="",
-        platform="",
+        platform=platform,
         pass_session_id=False,
         session_id="",
         _emit_status=lambda *_args, **_kwargs: None,
     )
+
+
+def test_notes_index_is_after_user_block(tmp_path: Path, monkeypatch):
+    note = tmp_path / "notes" / "study" / "book.md"
+    note.parent.mkdir(parents=True)
+    note.write_text("---\nname: 书\ndescription: 摘要\n---\n正文\n", encoding="utf-8")
+    agent = _prompt_agent()
     monkeypatch.setenv("HERMES_HOME", str(tmp_path))
     with patch("agent.system_prompt._skills_prompt", return_value="SKILLS"):
         volatile = build_system_prompt_parts(agent)["volatile"]
     assert volatile.index("USER") < volatile.index("NOTES INDEX") < volatile.index("SKILLS")
+
+
+def _write_note(root: Path, category: str, topic: str, name: str) -> None:
+    path = NotesStore(root).note_path(category, topic)
+    path.parent.mkdir(parents=True)
+    path.write_text(f"---\nname: {name}\ndescription: {name} summary\n---\n", encoding="utf-8")
+
+
+def test_super_agent_prompt_sees_only_its_own_notes_and_no_bot_memory(tmp_path: Path, monkeypatch):
+    _write_note(tmp_path, "work", "bot-plan", "BOTNOTE")
+    _write_note(tmp_path / "super-agent", "work", "sa-plan", "SANOTE")
+    monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+    with patch("agent.system_prompt._skills_prompt", return_value="SKILLS"):
+        volatile = build_system_prompt_parts(_prompt_agent("managed_worker"))["volatile"]
+    assert "SANOTE" in volatile
+    assert "BOTNOTE" not in volatile
+    assert "MEMORY" not in volatile and "USER" not in volatile
+
+
+def test_bot_prompt_never_lists_super_agent_notes(tmp_path: Path, monkeypatch):
+    _write_note(tmp_path, "work", "bot-plan", "BOTNOTE")
+    _write_note(tmp_path / "super-agent", "work", "sa-plan", "SANOTE")
+    monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+    with patch("agent.system_prompt._skills_prompt", return_value="SKILLS"):
+        volatile = build_system_prompt_parts(_prompt_agent())["volatile"]
+    assert "BOTNOTE" in volatile
+    assert "SANOTE" not in volatile
 
 
 def test_notes_index_lists_everything_until_a_hard_cap_is_set(tmp_path: Path):
@@ -78,7 +109,6 @@ def test_notes_index_announces_omitted_entries(tmp_path: Path):
     # PRD §7.4: 被截断的条数必须明示,不静默丢弃. 软上限本身不截断，硬上限才截断。
     store = NotesStore(tmp_path, soft_limit=10, hard_limit=10)
     assert store.render_index() == ""
-    assert store.omitted_count() == 0
     for index in range(12):
         path = store.note_path("other", f"note-{index}")
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -86,7 +116,6 @@ def test_notes_index_announces_omitted_entries(tmp_path: Path):
     rendered = store.render_index()
     assert "(-2 older notes beyond this index's 10-entry hard cap" in rendered
     assert len(store.list_entries()) == 10
-    assert store.omitted_count() == 2
 
 
 def test_notes_index_keeps_newest_note_even_when_path_sorts_last(tmp_path: Path):

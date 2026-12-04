@@ -603,10 +603,40 @@ def _timestamp_line(agent: Any) -> str:
     return timestamp_line + "".join(f"\n{label}: {value}" for label, value in trailer if value)
 
 
+def _notes_index(agent: Any) -> str:
+    """The index of the notes tree THIS role owns.
+
+    Bot chat reads ``<home>/notes``; Super Agent workers read their separate
+    ``<home>/super-agent/notes`` tree (``hermes_notes.scope``), so neither prompt
+    ever lists the other side's notes."""
+    try:
+        from hermes_constants import get_hermes_home
+        from hermes_notes import NotesStore, notes_home
+        from hermes_notes.settings import load_notes_settings
+
+        settings = load_notes_settings()
+        return NotesStore(
+            notes_home(get_hermes_home(), getattr(agent, "platform", "")),
+            soft_limit=settings.soft_limit, hard_limit=settings.hard_limit,
+        ).render_index()
+    except (ImportError, OSError, ValueError):
+        return ""
+
+
 def _memory_parts(agent: Any) -> list[str]:
     """Built-in memory/USER.md blocks plus the external provider block (gated on
     the same check ``inject_memory_provider_tools`` uses, so we never advertise
     tools the toolset config gated off)."""
+    try:
+        from hermes_notes import is_super_agent
+        super_agent = is_super_agent(getattr(agent, "platform", ""))
+    except ImportError:
+        super_agent = False
+    if super_agent:
+        # Super Agent workers share only SOUL.md with Bot: no Bot MEMORY.md/USER.md,
+        # external memory provider or notes, only their own notes index.
+        index = _notes_index(agent)
+        return [index] if index else []
     parts: list[str] = []
     if agent._memory_store:
         for enabled, kind in ((agent._memory_enabled, "memory"), (agent._user_profile_enabled, "user")):
@@ -616,16 +646,7 @@ def _memory_parts(agent: Any) -> list[str]:
     # External memory provider system prompt block (additive to built-in). Gated on the same check
     # ``inject_memory_provider_tools`` uses so we never advertise provider tools that the agent's toolset
     # configuration has already gated off (#81014).
-    try:
-        from hermes_notes import NotesStore
-        from hermes_notes.settings import load_notes_settings
-        from hermes_constants import get_hermes_home
-        settings = load_notes_settings()
-        notes_index = NotesStore(
-            get_hermes_home(), soft_limit=settings.soft_limit, hard_limit=settings.hard_limit,
-        ).render_index()
-    except (ImportError, OSError, ValueError):
-        notes_index = ""
+    notes_index = _notes_index(agent)
     if notes_index:
         parts.append(notes_index)
     if agent._memory_manager:

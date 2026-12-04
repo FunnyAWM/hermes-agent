@@ -272,28 +272,6 @@ def stale_documents(home: Path, *, turn: int, unused_turns: int) -> list[StaleDo
     return sorted(candidates, key=lambda item: item.unused_turns, reverse=True)
 
 
-def delete_documents(home: Path, paths: Iterable[str | Path]) -> int:
-    """User-confirmed removal: archive each document first; a failed archive keeps it."""
-    docs_root = _notes_root(home) / "docs"
-    removed = 0
-    for raw in paths:
-        note = _resolve_note(home, raw)
-        if note is None or note.parent != docs_root:
-            continue
-        try:
-            archive_note(home, note)
-        except OSError as error:
-            logger.warning("document kept %s: archive failed (%s)", note, error)
-            continue
-        try:
-            note.unlink()
-        except OSError as error:
-            logger.warning("document kept %s: delete failed (%s)", note, error)
-            continue
-        removed += 1
-    return removed
-
-
 def note_document_read(path: str | Path) -> None:
     """Record a model read of ``notes/docs`` for the current turn; a metrics miss is not fatal."""
     turn = current_turn()

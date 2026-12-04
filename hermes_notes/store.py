@@ -74,11 +74,6 @@ class NotesStore:
     def list_entries(self) -> list[NoteEntry]:
         return self._scan()[1]
 
-    def omitted_count(self) -> int:
-        """Notes beyond the index cap — the PRD §7.4 rule is “截断必须明示,不静默丢弃”."""
-        total, capped = self._scan()
-        return len(total) - len(capped)
-
     def _scan(self) -> tuple[list[NoteEntry], list[NoteEntry]]:
         if not self.root.is_dir():
             return [], []

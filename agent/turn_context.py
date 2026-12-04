@@ -842,6 +842,7 @@ def _tick_notes_lifecycle(agent: Any) -> None:
     deletes a note it could not archive first.
     """
     from hermes_notes.lifecycle import remove_expired_notes, set_current_turn
+    from hermes_notes.scope import notes_home
     from hermes_notes.settings import load_notes_settings
 
     set_current_turn(int(getattr(agent, "_user_turn_count", 0) or 0))
@@ -851,8 +852,9 @@ def _tick_notes_lifecycle(agent: Any) -> None:
         # ponytail: one O(n) scan per user turn; move to a background tick if a large
         # notes/ tree starts showing up in turn latency.
         settings = load_notes_settings()
+        # Each role expires only its own tree: a worker turn must never delete Bot notes.
         remove_expired_notes(
-            get_hermes_home(),
+            notes_home(get_hermes_home(), getattr(agent, "platform", "")),
             soft_limit=settings.soft_limit,
             enabled=settings.remove_expired_notes,
         )

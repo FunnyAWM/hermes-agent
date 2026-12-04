@@ -77,8 +77,12 @@ def _incomplete(agent: Any) -> bool:
 
 
 def should_organize(agent: Any) -> bool:
+    from hermes_notes.scope import is_super_agent
     from hermes_notes.settings import load_notes_settings
 
+    # A Super Agent turn neither organizes the Bot's notes nor rewrites its MEMORY.md.
+    if is_super_agent(getattr(agent, "platform", "")):
+        return False
     every = load_notes_settings().organize_turns
     if every <= 0:
         return False
@@ -186,7 +190,7 @@ def _notes_context(agent: Any) -> str:
     stale = stale_documents(home, turn=turn, unused_turns=load_notes_settings().document_unused_turns)
     lines = [index or "NOTES INDEX: empty"]
     if stale:
-        lines.append("STALE DOCUMENTS (user is asked separately; do not delete):")
+        lines.append("STALE DOCUMENTS (listed for the user; do not delete):")
         lines.extend(f"- {item.path} (unused for {item.unused_turns} turns)" for item in stale)
     memory = _read_memory(agent).strip()
     lines += ["", "CURRENT memories/MEMORY.md:", memory or "(empty)"]
@@ -294,12 +298,4 @@ def maybe_spawn(agent: Any) -> bool:
     return True
 
 
-def organizer_settings(agent: Any) -> Optional[int]:
-    """Effective interval in user turns, ``None`` when the organizer is off."""
-    from hermes_notes.settings import load_notes_settings
-
-    every = load_notes_settings().organize_turns
-    return every if every > 0 else None
-
-
-__all__ = ["ORGANIZER_PROMPT", "maybe_spawn", "organizer_settings", "should_organize"]
+__all__ = ["ORGANIZER_PROMPT", "maybe_spawn", "should_organize"]
