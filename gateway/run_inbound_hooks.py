@@ -411,7 +411,10 @@ class GatewayInboundHooksMixin:
         bot_chat = False
         if source.platform.value == "local" and session_entry is not None:
             def canonical():
-                store = self.session_store._persistence_for_key(session_entry.session_key)
+                sessions = getattr(self, "session_store", None)
+                if sessions is None:
+                    return False
+                store = sessions._persistence_for_key(session_entry.session_key)
                 return store is not None and is_bot_chat(store, session_entry.session_id)
             bot_chat = await asyncio.to_thread(canonical)
         call = functools.partial(

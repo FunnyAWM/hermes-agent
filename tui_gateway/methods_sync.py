@@ -11,6 +11,11 @@ from __future__ import annotations
 from sync.errors import SyncError
 
 from .method_ctx import HandlerRegistry, bind_module
+from typing import Any
+
+_ok: Any = None
+_profile_home: Any = None
+_session_profile_runtime_scope: Any = None
 
 _registry = HandlerRegistry()
 method = _registry.method

@@ -65,7 +65,7 @@ def check(repo: Path, *, rev: str | None = None, allow_distance: bool = False) -
         reasons.append(f"{PYPROJECT} has no version field")
     if json_version is None:
         reasons.append(f"{DESKTOP_PACKAGE} has no version field")
-    if reasons:
+    if reasons or py_version is None or json_version is None:
         return report
     try:
         parsed = fork_version.parse(py_version)

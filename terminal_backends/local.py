@@ -1775,7 +1775,7 @@ class LocalEnvironment(HostEnvShell):
         proc._hermes_command_file = command_file
         proc._hermes_secret_reader = secret_reader
         if run is not None:
-            proc._hermes_confined_run = run
+            proc._hermes_confined_run = run  # ty: ignore[missing-attribute]
         if not _IS_WINDOWS:
             # The command dies with this process however it dies: a SIGKILLed / OOM-killed host left a
             # running `npm run dev` or `sleep` on init. Released once the wait returns (see below).

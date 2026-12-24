@@ -129,9 +129,9 @@ def _handle_rpc_request(request: dict, *, allowed_tools: frozenset, tool_call_co
         # auto-review gate is on the far side of this RPC boundary. The ruling is
         # stamped so the tool's own command guards skip their second prompt; a
         # blocked call is logged and budgeted like any dispatched failure.
-        from tools.auto_review import gate_tool_call
+        from tools.auto_review import gate_tool_call  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
-        block_body, _error_type = gate_tool_call(tool_name, tool_args)
+        block_body, _error_type = gate_tool_call(tool_name, tool_args, messages=None)
         if block_body is not None:
             result = tool_error(
                 str(block_body.get("message") or "BLOCKED by automatic review."),

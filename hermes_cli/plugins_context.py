@@ -735,6 +735,30 @@ class PluginContext(PluginCapabilityCtxMixin, PluginIdleTaskCtxMixin):
         from hermes_cli.plugin_session import session_viewers
         return session_viewers()
 
+    def active_clients(self) -> list[dict]:
+        """Every live client connection on this gateway process (``plugin_session.active_clients``).
+        Under ``plugins.isolation: host`` this runs in the gateway, in the calling hook's context."""
+        from hermes_cli.plugin_session import active_clients
+        return active_clients()
+
+    def session_source(self) -> str:
+        """The label the calling local session was created with, or ``""`` (``plugin_session.session_source``).
+        Under ``plugins.isolation: host`` this runs in the gateway, in the calling hook's context."""
+        from hermes_cli.plugin_session import session_source
+        return session_source()
+
+    def in_delegated_child(self, *, include_subprocesses: bool = False) -> bool:
+        """Whether the calling code runs for a ``delegate_task`` child (``plugin_session.in_delegated_child``).
+        Under ``plugins.isolation: host`` this runs in the gateway, in the calling hook's context."""
+        from hermes_cli.plugin_session import in_delegated_child
+        return in_delegated_child(include_subprocesses=include_subprocesses)
+
+    def fork_origin(self) -> str:
+        """The detached fork's label, ``""`` for a regular agent (``plugin_session.fork_origin``).
+        Under ``plugins.isolation: host`` this runs in the gateway, in the calling hook's context."""
+        from hermes_cli.plugin_session import fork_origin
+        return fork_origin()
+
     async def in_gateway_chat(self, callback: Callable) -> Any:
         """Run an async chat-tool callback with the bound human input on its gateway's event loop."""
         import asyncio

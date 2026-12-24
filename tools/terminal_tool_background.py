@@ -113,7 +113,7 @@ def _spawn(process_registry, *, env, env_type, command, cwd, effective_task_id, 
                   owner_task_id=owner, session_key=session_key,
                   persist_on_release=persist_on_release)
     if env_type == "local":
-        from tools.environments import local_command_sandbox
+        from terminal_backends import local_command_sandbox  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
         if local_command_sandbox.active():
             # The tracked process is `sandctl run` itself: ending the session ends the sandbox
             # and everything inside it (measured), so a detached command cannot escape the

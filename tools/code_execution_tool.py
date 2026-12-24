@@ -778,7 +778,7 @@ def execute_code(
     # The local session kernel is a host Python process (arbitrary os.system/subprocess inside
     # cells), so it sits outside LocalEnvironment's sandctl gate; refuse rather than escape.
     if env_type == "local":
-        from tools.environments import local_command_sandbox
+        from terminal_backends import local_command_sandbox  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
         if local_command_sandbox.active():
             return tool_error(
                 "execute_code will not run while the command sandbox is enabled: its Python "

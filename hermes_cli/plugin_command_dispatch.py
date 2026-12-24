@@ -13,6 +13,8 @@ SIDE_QUESTION_TOKEN = "side_question_token"
 class PluginNotice(str):
     """A keyed, transient confirmation shown to the user outside the conversation."""
 
+    key: str
+
     def __new__(cls, text: str, key: str):
         notice = super().__new__(cls, text)
         notice.key = key

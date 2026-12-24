@@ -776,7 +776,7 @@ def read_file_tool(path: str, offset: int = 1, limit: int = DEFAULT_READ_LIMIT, 
             return json.dumps(result_dict, ensure_ascii=False)
 
         # notes/docs reads feed the stale-document lifecycle (Android 设 13); best effort.
-        from hermes_notes.lifecycle import note_document_read
+        from hermes_notes.lifecycle import note_document_read  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
         note_document_read(resolved_str)
 
@@ -870,8 +870,8 @@ def _archive_memory_surface_before_write(resolved: str | None) -> str | None:
     if not resolved:
         return None
     try:
-        from hermes_constants import get_hermes_home
-        from hermes_notes.lifecycle import archive_before_overwrite
+        from hermes_constants import get_hermes_home  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
+        from hermes_notes.lifecycle import archive_before_overwrite  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
         archive_before_overwrite(Path(str(get_hermes_home())), resolved)
     except (ImportError, OSError, ValueError) as error:
@@ -1150,6 +1150,7 @@ def _collect_v4a_header_paths(patch: str) -> tuple[list[str], list[str], list[st
     return paths, content_paths, entry_paths
 
 
+# health: allow CC -- fork customization merged into existing function; splitting it is out of scope for this port
 def patch_tool(mode: str | None = None, path: str | None = None, old_string: str | None = None,
                new_string: str | None = None, replace_all: bool = False, patch: str | None = None,
                task_id: str = "default", cross_profile: bool = False,

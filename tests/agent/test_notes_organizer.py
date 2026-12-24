@@ -7,7 +7,7 @@ import pytest
 
 from agent import notes_organizer
 from hermes_notes.settings import DEFAULTS, NotesSettings
-from tools.file_tools_write_guards import _check_notes_write_scope, bind_notes_write_scope
+from tools.builtin.files.guards import _check_notes_write_scope, bind_notes_write_scope
 
 
 def _settings(organize_turns: int, unused_turns: int = 10) -> NotesSettings:

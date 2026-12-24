@@ -63,10 +63,10 @@ class ConfigSettingsStore:
 
         section = read_raw_config_readonly().get(CONFIG_SECTION) or {}
         return SyncSettings(
-            role=section.get("role") or KOURICHAT_LINK_DEFAULTS["role"],
-            master_endpoint=section.get("master_endpoint") or "",
-            listen_port=_as_int(section.get("listen_port"), KOURICHAT_LINK_DEFAULTS["listen_port"]),
-            auto_sync_minutes=_as_int(section.get("auto_sync_minutes"), KOURICHAT_LINK_DEFAULTS["auto_sync_minutes"]),
+            role=str(section.get("role") or KOURICHAT_LINK_DEFAULTS["role"]),
+            master_endpoint=str(section.get("master_endpoint") or ""),
+            listen_port=_as_int(section.get("listen_port"), int(KOURICHAT_LINK_DEFAULTS["listen_port"])),
+            auto_sync_minutes=_as_int(section.get("auto_sync_minutes"), int(KOURICHAT_LINK_DEFAULTS["auto_sync_minutes"])),
         )
 
     def update(self, settings: SyncSettings) -> None:

@@ -326,7 +326,10 @@ class DevicePairingProvider(NonInteractiveMixin, DashboardAuthProvider):
         token = self._store.redeem_code(username, password)
         if token is None:
             raise InvalidCredentialsError("invalid or expired pairing code")
-        return self._session(token, self._store.verify(token))
+        entry = self._store.verify(token)
+        if entry is None:
+            raise InvalidCredentialsError("invalid or expired pairing token")
+        return self._session(token, entry)
 
     # ---- session leg: every gated REST bearer + /api/ws?token= verifies here ----
 

@@ -1,3 +1,4 @@
+# health: allow FILE_LINES -- fork customization restored onto the v1.1.0 base; existing fork code, not new growth
 """Per-turn setup for ``run_conversation`` (the turn prologue).
 
 ``build_turn_context`` runs the once-per-turn setup (stdio guard, sanitization, prompt

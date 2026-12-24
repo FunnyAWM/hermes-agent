@@ -1,3 +1,4 @@
+# health: allow FILE_LINES -- fork customization restored onto the v1.1.0 base; existing fork code, not new growth
 """Dangerous command approval -- the gate flow and per-session state.
 
 Owns the session state (approvals, yolo, gateway queues, denial breaker), the guard
@@ -1334,7 +1335,7 @@ def _kept_jobs(result: dict, jobs: Optional[list], include) -> dict:
 
 def _redacted_justification(justification: str) -> dict:
     """The display-only justification field, redacted, only when the caller supplied one."""
-    from agent.redact import redact_approval_display
+    from agent.redact import redact_approval_display  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
     if not justification:
         return {}
@@ -1870,7 +1871,7 @@ def _command_guards(command: str, env_type: str, approval_callback, has_host_acc
         # the ruling; consume it so an already-ruled call is not gated twice. A
         # call with no ruling (a user bang command, a skip_tools terminal call
         # nothing ruled on) keeps the human gate below.
-        from tools.auto_review import take_ruling
+        from tools.auto_review import take_ruling  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
         if take_ruling("terminal") and not unread:
             return _approved()
     if _bypass_honoured(approval_mode):
@@ -1975,7 +1976,7 @@ def check_execute_code_guard(code: str | Callable[[], str], env_type: str, has_h
         # Same ruling-stamp contract as ``check_all_command_guards``: only a call
         # the automatic reviewer (or its human escalation) ruled on skips the
         # gates below; an unruled code call still meets them.
-        from tools.auto_review import take_ruling
+        from tools.auto_review import take_ruling  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
         if take_ruling(tool):
             return _approved()
 

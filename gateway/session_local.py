@@ -320,6 +320,7 @@ def staged_creation_source(authority, actor, request_id, default):
     return source if isinstance(source, str) else default
 
 
+# health: allow CC -- fork customization merged into existing function; splitting it is out of scope for this port
 def stage_local_session(authority, actor, params, *, trusted_policy=None, trusted_secrets=None, skills_prompt=None,
                         client_local=False, desktop_local=False):
     """Everything before the creation commit: the existing session's ref on an exact retry, else the

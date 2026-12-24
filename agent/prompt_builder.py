@@ -1,3 +1,4 @@
+# health: allow FILE_LINES -- fork customization restored onto the v1.1.0 base; existing fork code, not new growth
 """System prompt assembly -- identity, platform hints, skills index, context files.
 
 All functions are stateless; AIAgent._build_system_prompt() combines the pieces

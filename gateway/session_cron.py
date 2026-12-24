@@ -61,7 +61,7 @@ async def admit_local_delivery(authority, chat_id, text, metadata, *, producer="
         # conversation's own turn there.
         adapter = (local_adapter_map(authority)[Platform.LOCAL] if source.platform == Platform.LOCAL
                    else authority.runner._adapter_for_source(source))
-        return await admit_route_wake(authority.runner, adapter, source, text, producer, metadata, delivery_id=delivery_id)
+        return await admit_route_wake(authority.runner, adapter, source, text, producer, metadata, request_id=delivery_id)
 
 
 def deliver_to_local_chat(home, chat_id, text, *, diagnostic=False):

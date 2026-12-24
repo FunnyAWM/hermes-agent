@@ -100,7 +100,7 @@ def _default_cwd() -> str:
 
 
 def _review_config() -> dict[str, Any]:
-    from tools.approval_context import _get_approval_config
+    from approval.context import _get_approval_config  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
     cfg = _get_approval_config().get("auto_review")
     return cfg if isinstance(cfg, dict) else {}
@@ -264,7 +264,7 @@ def parse_review_response(text: str) -> AutoReviewDecision:
 
 def _review_reasoning() -> dict | None:
     """No thinking unless the operator configured it for this task."""
-    from agent.auxiliary_task_config import _get_auxiliary_task_config
+    from agent.auxiliary_task_config import _get_auxiliary_task_config  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
     config = _get_auxiliary_task_config("auto_review")
     extra_body = config.get("extra_body")
@@ -275,8 +275,8 @@ def _review_reasoning() -> dict | None:
 
 def _hook_payload(tool: str, args: Any) -> dict | None:
     try:
-        from agent.redact import redact_sensitive_text
-        from tools.approval_context import get_current_session_key
+        from agent.redact import redact_sensitive_text  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
+        from approval.context import get_current_session_key  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
         preview = _call_text(tool, args, max_chars=_MAX_MESSAGE_CHARS)
         return {
@@ -297,12 +297,12 @@ def review_tool_call(tool: str, args: Any, *, messages: list | None, cwd: str) -
     config = _review_config()
     payload = _hook_payload(tool, args)
     if payload is not None:
-        from tools.approval_context import _fire_approval_hook
+        from approval.context import _fire_approval_hook  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
         _fire_approval_hook("pre_approval_request", **payload)
     decision = _run_reviewer(tool, args, messages=messages, cwd=cwd, config=config)
     if payload is not None:
-        from tools.approval_context import _fire_approval_hook
+        from approval.context import _fire_approval_hook  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
         _fire_approval_hook(
             "post_approval_response", **payload,
@@ -319,7 +319,7 @@ def gate_tool_call(tool: str, args: Any, *, messages: list | None, cwd: str | No
     gate (``serialize`` runs it under the executor's authorization lock), so an unattended
     run fails closed through that gate's own policy. ``high`` never asks a human.
     """
-    from tools.approval_context import _get_approval_mode
+    from approval.context import _get_approval_mode  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
     if _get_approval_mode() != "auto" or not should_review(tool):
         return None, None
@@ -334,7 +334,7 @@ def gate_tool_call(tool: str, args: Any, *, messages: list | None, cwd: str | No
                         "trust boundary. Do NOT retry or rephrase it."),
             "risk": decision.risk,
         }, "auto_review_high_risk"
-    from tools.approval import request_tool_approval
+    from approval.gate import request_tool_approval  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
     failed = decision.decision == FAILED
     reason = (f"automatic review could not produce a valid verdict ({decision.reason})"
@@ -370,7 +370,7 @@ def gate_tool_call(tool: str, args: Any, *, messages: list | None, cwd: str | No
 
 def _run_reviewer(tool: str, args: Any, *, messages: list | None, cwd: str, config: dict) -> AutoReviewDecision:
     try:
-        from agent.auxiliary_client import _get_task_timeout, call_llm
+        from agent.auxiliary_client import _get_task_timeout, call_llm  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
         prompt_messages = build_review_messages(
             tool, args, messages=messages, cwd=cwd,

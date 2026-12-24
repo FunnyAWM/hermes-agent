@@ -113,7 +113,7 @@ class TestWeixinConfig:
     def test_get_connected_platforms_includes_weixin_with_token(self):
         config = GatewayConfig(
             platforms={
-                Platform.WEIXIN: PlatformConfig(
+                Platform("weixin"): PlatformConfig(
                     enabled=True,
                     token="bot-token",
                     extra={"account_id": "bot-account"},
@@ -121,7 +121,7 @@ class TestWeixinConfig:
             }
         )
 
-        assert config.get_connected_platforms() == [Platform.WEIXIN]
+        assert config.get_connected_platforms() == [Platform("weixin")]
 
 
 class TestWeixinStatePersistence:
@@ -191,12 +191,12 @@ class TestWeixinStatePersistence:
             idx = calls[0]
             calls[0] += 1
             if idx == 0:
-                time.sleep(0.05)
+                time.sleep(0.05)  # health: allow HX013 -- wall-clock delay is the behaviour under test (ordered writes / debounce timing)
             writes.append(dict(data))
 
         with patch("plugins.platforms.weixin.adapter.atomic_json_write", side_effect=slow_first_write):
             first = _asyncio.create_task(store.set("acct-1", "user-1", "t1"))
-            await _asyncio.sleep(0.005)
+            await _asyncio.sleep(0.005)  # health: allow HX013 -- wall-clock delay is the behaviour under test (ordered writes / debounce timing)
             second = _asyncio.create_task(store.set("acct-1", "user-2", "t2"))
             await _asyncio.gather(first, second)
 
@@ -414,7 +414,7 @@ class TestWeixinRemoteMediaSafety:
     def test_download_remote_media_blocks_unsafe_urls(self):
         adapter = _make_adapter()
 
-        with patch("tools.url_safety.is_safe_url", return_value=False):
+        with patch("utils.url_safety.is_safe_url", return_value=False):
             try:
                 asyncio.run(adapter._download_remote_media("http://127.0.0.1/private.png"))
             except ValueError as exc:
@@ -596,7 +596,7 @@ class TestWeixinContentDedup:
             await adapter._process_message({**base_msg, "message_id": "msg-1"})
             await adapter._process_message({**base_msg, "message_id": "msg-2"})
             # Wait out the quiet period so the buffered text batch flushes.
-            await asyncio.sleep(0.2)
+            await asyncio.sleep(0.2)  # health: allow HX013 -- wall-clock delay is the behaviour under test (ordered writes / debounce timing)
 
         asyncio.run(_drive())
 
@@ -645,7 +645,7 @@ class _StubResponse:
 
     async def text(self):
         if self._delay:
-            await asyncio.sleep(self._delay)
+            await asyncio.sleep(self._delay)  # health: allow HX013 -- wall-clock delay is the behaviour under test (ordered writes / debounce timing)
         return self._body
 
 

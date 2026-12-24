@@ -91,7 +91,7 @@ def main() -> int:
 
         # The real index needs the whole skills subsystem; a marker keeps the
         # position observable without dragging in that dependency.
-        sp._skills_prompt = lambda agent: SKILLS_MARKER + " stub skill index"
+        sp._skills_prompt = lambda agent: SKILLS_MARKER + " stub skill index"  # ty: ignore[invalid-assignment]
 
         store = MemoryStore()
         store.load_from_disk()

@@ -30,10 +30,10 @@ def _decide(monkeypatch, decision, *, mode="auto", approved=False, tool="termina
         calls["rule_key"] = rule_key
         return {"approved": approved, "message": None if approved else "the user rejected the call"}
 
-    monkeypatch.setattr("tools.approval_context._get_approval_mode", lambda: mode)
+    monkeypatch.setattr("approval.context._get_approval_mode", lambda: mode)
     monkeypatch.setattr(ar, "review_tool_call", fake_review)
     monkeypatch.setattr(ar, "should_review", lambda name: name != "read_file")
-    monkeypatch.setattr("tools.approval.request_tool_approval", fake_approval)
+    monkeypatch.setattr("approval.gate.request_tool_approval", fake_approval)
     body, error_type = ar.gate_tool_call(
         tool, {"command": "rm -rf build"},
         messages=[{"role": "user", "content": "clean the build dir"}], cwd=".",

@@ -692,6 +692,7 @@ def _restore_unsubmitted_corrections(agent, messages, interrupted) -> None:
     take_back_undispatched_steers(agent, messages)
 
 
+# health: allow CC -- fork customization merged into existing function; splitting it is out of scope for this port
 def finalize_turn(
     agent, *, final_response, api_call_count, interrupted, failed, messages, conversation_history,
     effective_task_id, turn_id, user_message, original_user_message, _should_review_memory,

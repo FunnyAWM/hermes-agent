@@ -16,7 +16,7 @@ import pytest
 
 from agent.ssl_verify import install_truststore
 from sync.errors import SyncErrorCode
-from sync.manager import SyncManager
+from sync.manager import SyncManager, SyncSettings
 from sync.mnemonic import SyncMnemonic
 from tests.sync.conftest import MemoryMnemonicStore, MemorySettingsStore
 
@@ -29,7 +29,7 @@ def _truststore_injected():
 
 
 def _manager(home: Path) -> SyncManager:
-    return SyncManager(home, MemorySettingsStore(), MemoryMnemonicStore())
+    return SyncManager(home, MemorySettingsStore(SyncSettings(listen_port=0)), MemoryMnemonicStore())
 
 
 def test_full_pair_roundtrip_with_truststore_injected(tmp_path: Path):

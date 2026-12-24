@@ -10,7 +10,17 @@ from pathlib import Path
 
 import pytest
 
-from tools.environments import local_command_sandbox as gate
+from terminal_backends import local_command_sandbox as gate
+
+
+@pytest.fixture(autouse=True)
+def isolated_user_home(tmp_path, monkeypatch):
+    """Keep ``~`` expansions inside tmp so the home-I/O guard never stats the real home."""
+    home = tmp_path / "user-home"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("USERPROFILE", str(home))
+    return home
 
 
 @pytest.fixture()
@@ -72,7 +82,7 @@ def test_settings_read_from_config(hermes_home):
 
 def test_full_access_bypass_turns_the_gate_off(hermes_home, monkeypatch):
     _write_config(hermes_home, "terminal:\n  sandbox:\n    enabled: true\n")
-    monkeypatch.setattr("tools.approval.is_approval_bypass_active", lambda: True)
+    monkeypatch.setattr("approval.gate.is_approval_bypass_active", lambda: True)
     assert gate.settings().enabled is True
     assert gate.active() is False
 
@@ -155,7 +165,7 @@ def test_read_only_profile_refuses_file_tool_writes(hermes_home, tmp_path):
 
 
 def test_policy_path_is_isolated_per_profile(tmp_path, monkeypatch):
-    monkeypatch.setattr("tools.environments.base.get_sandbox_dir", lambda: tmp_path / "sandboxes")
+    monkeypatch.setattr("terminal_backends.environment.get_sandbox_dir", lambda: tmp_path / "sandboxes")
     one = gate.policy_path(cwd=str(tmp_path), scratch=str(tmp_path), backend="l1", profile="a")
     two = gate.policy_path(cwd=str(tmp_path), scratch=str(tmp_path), backend="l1", profile="b")
     assert one != two
@@ -204,7 +214,7 @@ def test_powershell_script_pins_utf8_output(tmp_path):
 
 def test_make_run_publishes_the_policy_outside_the_grants(tmp_path, monkeypatch):
     sandboxes = tmp_path / "sandboxes"
-    monkeypatch.setattr("tools.environments.base.get_sandbox_dir", lambda: sandboxes)
+    monkeypatch.setattr("terminal_backends.environment.get_sandbox_dir", lambda: sandboxes)
     cwd = tmp_path / "work"
     cwd.mkdir()
     run = gate.make_run(
@@ -229,7 +239,7 @@ def test_background_command_wraps_the_command_in_the_launcher(tmp_path, monkeypa
     monkeypatch.setattr(gate, "settings", lambda: gate.SandboxSettings(True, "sandctl", "l1", True))
     monkeypatch.setattr(gate, "resolve_binary", lambda cfg: "sandctl")
     monkeypatch.setattr(gate, "confined_shell", lambda: gate.SandboxShell("posix", "/bin/bash"))
-    monkeypatch.setattr("tools.environments.base.get_sandbox_dir", lambda: tmp_path / "sandboxes")
+    monkeypatch.setattr("terminal_backends.environment.get_sandbox_dir", lambda: tmp_path / "sandboxes")
     command = gate.background_command(command="echo hi", cwd=str(tmp_path), scratch=str(tmp_path))
     assert command.startswith("sandctl run")
     assert "/bin/bash" in command and "echo hi" in command
@@ -337,7 +347,7 @@ def test_bundled_binary_looks_beside_the_package(tmp_path, monkeypatch):
 
 
 def test_missing_binary_message_names_the_config_key(monkeypatch):
-    monkeypatch.setattr("tools.environments.local_command_sandbox.display_hermes_home", lambda: "~/.hermes")
+    monkeypatch.setattr("terminal_backends.local_command_sandbox.display_hermes_home", lambda: "~/.hermes")
     message = gate.missing_binary_message(gate.SandboxSettings(True, "sandctl", "l1", True))
     assert "terminal.sandbox.binary" in message
 
@@ -414,7 +424,7 @@ def test_policy_overlay_ignores_unknown_spec_keys(tmp_path):
 
 
 def test_profile_backend_overrides_the_global_backend_in_argv(tmp_path, monkeypatch):
-    monkeypatch.setattr("tools.environments.base.get_sandbox_dir", lambda: tmp_path / "sandboxes")
+    monkeypatch.setattr("terminal_backends.environment.get_sandbox_dir", lambda: tmp_path / "sandboxes")
     cwd = tmp_path / "work"
     cwd.mkdir()
     cfg = gate.SandboxSettings(

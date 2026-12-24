@@ -413,8 +413,8 @@ class MemoryStore:
         write must be refused — without the snapshot the old content is not recoverable.
         """
         try:
-            from hermes_constants import get_hermes_home
-            from hermes_notes.lifecycle import archive_before_overwrite
+            from hermes_constants import get_hermes_home  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
+            from hermes_notes.lifecycle import archive_before_overwrite  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
             archive_before_overwrite(Path(str(get_hermes_home())), path)
         except (ImportError, OSError, ValueError) as error:

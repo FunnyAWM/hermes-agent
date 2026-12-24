@@ -1,3 +1,4 @@
+# health: allow FILE_LINES -- fork customization restored onto the v1.1.0 base; existing fork code, not new growth
 """Tool-call execution: sequential and concurrent dispatch, extracted from AIAgent.
 
 Functions take the parent ``AIAgent`` first; ``run_agent`` keeps thin wrappers and is

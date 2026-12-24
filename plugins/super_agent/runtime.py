@@ -47,7 +47,8 @@ class SuperAgentRuntime:
         self._stopping: set[str] = set()
         self._last_prune = -math.inf
         get_config = getattr(ctx, "get_config", lambda _name, default=None: default)
-        self.watchdog_seconds = float(get_config("watchdog_seconds", DEFAULT_WATCHDOG_SECONDS))
+        watchdog_raw = get_config("watchdog_seconds", DEFAULT_WATCHDOG_SECONDS)
+        self.watchdog_seconds = float(DEFAULT_WATCHDOG_SECONDS if watchdog_raw is None else watchdog_raw)
         if not math.isfinite(self.watchdog_seconds) or self.watchdog_seconds <= 0:
             raise ValueError(t("super_agent.watchdog_config"))
         self.max_workers = self._worker_limit(get_config("max_concurrent_workers", str(MAX_WORKERS)))

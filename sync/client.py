@@ -15,7 +15,7 @@ from __future__ import annotations
 import socket
 import ssl
 from dataclasses import dataclass
-from typing import IO, Callable
+from typing import Any, IO, Callable
 
 from sync.errors import SyncErrorCode, SyncError
 from sync.identity import fingerprint_of_der, tofu_client_ssl_context
@@ -88,7 +88,7 @@ class SyncClient:
 
     def _sync_over(
         self,
-        stream: IO[bytes],
+        stream: IO[bytes] | ssl.SSLSocket,
         device_id: str,
         keys: SyncKeys,
         exchange: Callable[[list[SyncEnvelope]], list[SyncEnvelope]],
@@ -140,7 +140,7 @@ def _tofu_socket(raw: socket.socket, pinned_fingerprint: str | None) -> ssl.SSLS
     return stream
 
 
-def _observed_fingerprint(stream: ssl.SSLSocket) -> str:
+def _observed_fingerprint(stream: Any) -> str:
     der = stream.getpeercert(binary_form=True)
     if not der:
         raise SyncError(SyncErrorCode.VERIFY, "server certificate vanished mid-session")

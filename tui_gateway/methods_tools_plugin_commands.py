@@ -6,6 +6,9 @@ Bodies are rebound onto server.py's globals (method_ctx.bind_module) and referen
 from __future__ import annotations
 
 from .method_ctx import bind_module
+from typing import Any
+
+_emit: Any = None
 
 
 def _plugin_command_handler(name: str):

@@ -38,7 +38,9 @@ _PYTHON_PROBE = (
 
 def _version(text: str) -> tuple[int, int, int] | None:
     match = re.search(r"(?<!\d)(\d+)\.(\d+)(?:\.(\d+))?", text)
-    return tuple(int(part or 0) for part in match.groups()) if match else None
+    if not match:
+        return None
+    return int(match.group(1)), int(match.group(2)), int(match.group(3) or 0)
 
 
 def _compatible(name: str, version: str, pin: str) -> bool:

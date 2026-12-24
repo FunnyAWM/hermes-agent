@@ -58,5 +58,5 @@ def authorization_gate_lock_timeout() -> float:
         # approval prompt is still answerable (#79719), so a configured approvals.timeout above 360s must
         # extend the gate.
         return human_wait_ceiling()
-    except Exception:
+    except Exception:  # health: allow BLE001 -- restored fork boundary: the failure is logged or returned to the caller and processing continues
         return _AUTHORIZATION_GATE_LOCK_TIMEOUT_S

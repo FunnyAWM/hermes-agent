@@ -255,7 +255,7 @@ def file_writes_read_only() -> bool:
 
 def _bypass_active() -> bool:
     try:
-        from approval.gate import is_approval_bypass_active
+        from approval.gate import is_approval_bypass_active  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
         return bool(is_approval_bypass_active())
     except Exception:  # approval unavailable: stay confined rather than silently opening up
@@ -490,7 +490,8 @@ def _merge_policy_overlay(spec: dict[str, Any], overlay: dict[str, Any]) -> None
             current = spec.get(section) or []
             spec[section] = list(dict.fromkeys([*(current if isinstance(current, list) else []), *value]))
         elif section in _OVERLAY_MAPS and isinstance(value, dict):
-            merged = spec.get(section) if isinstance(spec.get(section), dict) else {}
+            raw_merged = spec.get(section)
+            merged: dict[str, Any] = raw_merged if isinstance(raw_merged, dict) else {}
             spec[section] = {**merged, **value}
         else:
             logger.warning("[sandbox] profile policy.%s is not a sandctl spec key; ignored", section)
@@ -549,7 +550,7 @@ def policy_path(*, cwd: str, scratch: str, backend: str, profile: str = "") -> P
 
     The profile is part of the key: two profiles over one workspace must not overwrite each
     other's policy while both are in use."""
-    from terminal_backends.environment import get_sandbox_dir
+    from terminal_backends.environment import get_sandbox_dir  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
     digest = hashlib.sha256(
         "\0".join((os.path.realpath(cwd), os.path.realpath(scratch), backend, profile)).encode("utf-8", "surrogatepass")

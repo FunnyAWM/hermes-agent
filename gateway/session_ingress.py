@@ -349,6 +349,7 @@ async def execute_admission(authority, ref, row):
         return await _execute_claimed(authority, ref, row)
 
 
+# health: allow CC -- fork customization merged into existing function; splitting it is out of scope for this port
 async def _execute_claimed(authority, ref, row):
     raw = authority.take_admission_raw(row['admission_id'])  # every path below ends the row
     from gateway.session_completion_notes import note_if_unviewed
@@ -450,7 +451,6 @@ async def _execute_claimed(authority, ref, row):
                     response = await route_bot_chat(authority, ref, event, local_policy)
                 if response is None:
                     response = await authority.runner._handle_message(event)
-                response = await authority.runner._handle_message(event)
             result = captured.get('terminal_result', captured.get('result'))
             if result is None:
                 # No TurnRunner result means the handler answered without executing the turn.

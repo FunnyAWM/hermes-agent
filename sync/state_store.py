@@ -28,13 +28,15 @@ from typing import Any, Callable
 # either backend the store degrades to in-process locking rather than failing
 # (cron/jobs.py's pattern).
 try:
-    import fcntl
+    import fcntl as _fcntl
 except ImportError:  # pragma: no cover - non-Unix
-    fcntl = None
+    _fcntl = None
 try:
-    import msvcrt
+    import msvcrt as _msvcrt
 except ImportError:  # pragma: no cover - non-Windows
-    msvcrt = None
+    _msvcrt = None
+fcntl: Any = _fcntl
+msvcrt: Any = _msvcrt
 
 from sync.clock import SyncClock
 from sync.keys import INITIAL_GENERATION

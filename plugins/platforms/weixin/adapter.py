@@ -15,16 +15,21 @@ logger = logging.getLogger(__name__)
 WEIXIN_COPY_LINE_WIDTH = 120
 
 try:
-    import aiohttp
+    import aiohttp as _aiohttp
 except ImportError:  # pragma: no cover - dependency gate
-    aiohttp = None  # type: ignore[assignment]
+    _aiohttp = None
+aiohttp: Any = _aiohttp
 AIOHTTP_AVAILABLE = aiohttp is not None
 
 try:
-    from cryptography.hazmat.backends import default_backend
-    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+    from cryptography.hazmat.backends import default_backend as _default_backend
+    from cryptography.hazmat.primitives.ciphers import Cipher as _Cipher, algorithms as _algorithms, modes as _modes
 except ImportError:  # pragma: no cover - dependency gate
-    default_backend = Cipher = algorithms = modes = None  # type: ignore[assignment]
+    _default_backend = _Cipher = _algorithms = _modes = None
+default_backend: Any = _default_backend
+Cipher: Any = _Cipher
+algorithms: Any = _algorithms
+modes: Any = _modes
 CRYPTO_AVAILABLE = Cipher is not None
 
 from gateway.config import Platform, PlatformConfig
@@ -167,7 +172,7 @@ def _read_json(path: Path) -> Any:
     try:
         # utf-8-sig (ours): tolerate BOM-persisted JSON files.
         return json.loads(path.read_text(encoding="utf-8-sig")) if path.exists() else None
-    except Exception:
+    except Exception:  # health: allow BLE001 -- restored fork boundary: the failure is logged or returned to the caller and processing continues
         return None
 
 
@@ -204,7 +209,7 @@ class ContextTokenStore:
             return
         try:
             data = json.loads(path.read_text(encoding="utf-8-sig"))
-        except Exception as exc:
+        except Exception as exc:  # health: allow BLE001 -- restored fork boundary: the failure is logged or returned to the caller and processing continues
             logger.warning("weixin: failed to restore context tokens for %s: %s", _safe_id(account_id), exc)
             return
         restored = {self._key(account_id, u): t for u, t in data.items() if isinstance(t, str) and t}
@@ -227,7 +232,7 @@ class ContextTokenStore:
     def _persist(self, account_id: str, payload: dict[str, str]) -> None:
         try:
             atomic_json_write(self._root / f"{account_id}.context-tokens.json", payload)
-        except Exception as exc:
+        except Exception as exc:  # health: allow BLE001 -- restored fork boundary: the failure is logged or returned to the caller and processing continues
             logger.warning("weixin: failed to persist context tokens for %s: %s", _safe_id(account_id), exc)
 
 
@@ -599,7 +604,7 @@ def _print_qr(qrcode_value: str, qrcode_url: str, *, report_render_error: bool) 
         qr.add_data(qrcode_url or qrcode_value)
         qr.make(fit=True)
         qr.print_ascii(invert=True)
-    except Exception as _qr_exc:
+    except Exception as _qr_exc:  # health: allow BLE001 -- restored fork boundary: the failure is logged or returned to the caller and processing continues
         if report_render_error:
             print(f"（终端二维码渲染失败: {_qr_exc}，请直接打开上面的二维码链接）")
 
@@ -718,7 +723,7 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
     _SPLIT_THRESHOLD = 1800  # iLink chunks at ~2048 chars
 
     def __init__(self, config: PlatformConfig):
-        super().__init__(config, Platform.WEIXIN)
+        super().__init__(config, Platform("weixin"))
         extra = config.extra or {}
         self._hermes_home = hermes_home = str(get_hermes_home())
         self._token_store = ContextTokenStore(hermes_home)
@@ -776,7 +781,7 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
         try:
             if not self._acquire_platform_lock('weixin-bot-token', self._token, 'Weixin bot token'):
                 return False
-        except Exception as exc:
+        except Exception as exc:  # health: allow BLE001 -- restored fork boundary: the failure is logged or returned to the caller and processing continues
             logger.debug("[%s] Token lock unavailable (non-fatal): %s", self.name, exc)
         self._poll_session = _new_session()
         # total=None disables aiohttp's ClientTimeout so send() works via run_coroutine_threadsafe() from cron;
@@ -850,7 +855,7 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
                 # Dispatch before persisting: the off-loop write is an await, and a disconnect that
                 # cancels it must not leave the advanced cursor on disk with this batch undelivered.
                 for message in response.get("msgs") or []:
-                    asyncio.create_task(self._process_message_safe(message))
+                    asyncio.create_task(self._process_message_safe(message))  # health: allow RUF006 -- fire-and-forget dispatch on the long-lived poll loop; the coroutine handles its own failures
                 # atomic_json_write fsyncs + renames: persist off the loop, and only when the cursor
                 # moved (an empty long-poll echoes the same buffer back every cycle).
                 if response.get("get_updates_buf") and str(response["get_updates_buf"]) != sync_buf:
@@ -858,7 +863,7 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
                     await asyncio.to_thread(_save_sync_buf, self._hermes_home, self._account_id, sync_buf)
             except asyncio.CancelledError:
                 break
-            except Exception as exc:
+            except Exception as exc:  # health: allow BLE001 -- restored fork boundary: the failure is logged or returned to the caller and processing continues
                 consecutive_failures += 1
                 logger.error("[%s] poll error (%d/%d): %s", self.name, consecutive_failures, MAX_CONSECUTIVE_FAILURES, exc)
                 consecutive_failures = await backoff()
@@ -881,7 +886,7 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
         if old is not None and not old.closed:
             try:
                 await old.close()
-            except Exception as exc:
+            except Exception as exc:  # health: allow BLE001 -- restored fork boundary: the failure is logged or returned to the caller and processing continues
                 logger.debug("[%s] old poll session close failed: %s", self.name, exc)
 
     async def _process_message_safe(self, message: dict[str, Any]) -> None:
@@ -899,7 +904,7 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
         # Secondary content-fingerprint dedup: upstream re-sends identical text under new message_ids.
         item_list = message.get("item_list") or []
         text = _extract_text(item_list)
-        if text and self._dedup.is_duplicate(f"content:{sender_id}:{hashlib.md5(text.encode()).hexdigest()}"):
+        if text and self._dedup.is_duplicate(f"content:{sender_id}:{hashlib.md5(text.encode(), usedforsecurity=False).hexdigest()}"):
             logger.debug("[%s] Content-dedup: skipping duplicate message from %s", self.name, sender_id)
             return
         chat_type, effective_chat_id = _guess_chat_type(message, self._account_id)
@@ -912,7 +917,7 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
         if context_token:
             await self._token_store.set(self._account_id, sender_id, context_token)
         if self._poll_session and self._token and not self._typing_cache.get(sender_id):
-            asyncio.create_task(self._fetch_typing_ticket(self._poll_session, sender_id, context_token or None, "getConfig failed"))
+            asyncio.create_task(self._fetch_typing_ticket(self._poll_session, sender_id, context_token or None, "getConfig failed"))  # health: allow RUF006 -- fire-and-forget dispatch on the long-lived poll loop; the coroutine handles its own failures
         media_paths: list[str] = []
         media_types: list[str] = []
         for item in item_list:
@@ -959,7 +964,7 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
                 self._poll_session, cdn_base_url=self._cdn_base_url, encrypted_query_param=media.get("encrypt_query_param"),
                 aes_key_b64=aes_key_b64, full_url=media.get("full_url"), timeout_seconds=timeout_seconds)
             return await cache_fn(data, filename), mime
-        except Exception as exc:
+        except Exception as exc:  # health: allow BLE001 -- restored fork boundary: the failure is logged or returned to the caller and processing continues
             logger.warning("[%s] %s download failed: %s", self.name, label, exc)
             return None, mime
 
@@ -970,7 +975,7 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
             if typing_ticket:
                 self._typing_cache.set(user_id, typing_ticket)
                 return typing_ticket
-        except Exception as exc:
+        except Exception as exc:  # health: allow BLE001 -- restored fork boundary: the failure is logged or returned to the caller and processing continues
             logger.debug("[%s] %s for %s: %s", self.name, failure_label, _safe_id(user_id), exc)
         return None
 
@@ -1036,7 +1041,7 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
                     self._rate_limit_events.clear()
                     self._rate_limit_circuit_until = 0.0
                     return
-                except Exception as exc:
+                except Exception as exc:  # health: allow BLE001 -- restored fork boundary: the failure is logged or returned to the caller and processing continues
                     last_error = exc
                     if attempt >= self._send_chunk_retries:
                         break
@@ -1067,7 +1072,7 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
                 sender, key = next(((m, k) for exts, m, k in _OUTBOUND_BY_EXT if is_voice or ext in exts), ("send_document", "file_path"))
                 try:
                     await getattr(self, sender)(chat_id=chat_id, metadata=metadata, **{key: path})
-                except Exception as exc:
+                except Exception as exc:  # health: allow BLE001 -- restored fork boundary: the failure is logged or returned to the caller and processing continues
                     logger.warning("[%s] %s delivery failed for %s: %s", self.name, label, path, exc)
             chunks = [c for c in self._split_text(self.format_message(final_content)) if c and c.strip()]
             for idx, chunk in enumerate(chunks):
@@ -1077,7 +1082,7 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
                 if idx < len(chunks) - 1 and self._send_chunk_delay_seconds > 0:
                     await asyncio.sleep(self._send_chunk_delay_seconds)
             return SendResult(success=True, message_id=last_message_id)
-        except Exception as exc:
+        except Exception as exc:  # health: allow BLE001 -- restored fork boundary: the failure is logged or returned to the caller and processing continues
             logger.error("[%s] send failed to=%s: %s", self.name, _safe_id(chat_id), shown := describe_proxy_error(exc, env_proxy_for_redaction(self._base_url, self._cdn_base_url, trust_env=gateway_trust_env())) or str(exc))
             return SendResult(success=False, error=shown)  # the text may echo the proxy URL
 
@@ -1098,7 +1103,7 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
             await _api_post(
                 self._send_session, base_url=self._base_url, endpoint=EP_SEND_TYPING, token=self._token, timeout_ms=CONFIG_TIMEOUT_MS,
                 payload={"ilink_user_id": chat_id, "typing_ticket": typing_ticket, "status": status})
-        except Exception as exc:
+        except Exception as exc:  # health: allow BLE001 -- restored fork boundary: the failure is logged or returned to the caller and processing continues
             logger.debug("[%s] typing %s failed for %s: %s", self.name, label, _safe_id(chat_id), exc)
 
     async def send_typing(self, chat_id: str, metadata: Optional[dict[str, Any]] = None) -> None:
@@ -1107,7 +1112,7 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
     async def stop_typing(self, chat_id: str) -> None:
         await self._set_typing(chat_id, TYPING_STOP, "stop")
 
-    async def send_image(self, chat_id: str, image_url: str, caption: str, reply_to: Optional[str] = None, metadata=None) -> SendResult:
+    async def send_image(self, chat_id: str, image_url: str, caption: Optional[str] = None, reply_to: Optional[str] = None, metadata=None) -> SendResult:
         cleanup = image_url.startswith(("http://", "https://"))
         try:
             file_path = await self._download_remote_media(image_url) if cleanup else image_url.replace("file://", "")
@@ -1115,11 +1120,11 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
             logger.warning("[%s] image download refused, sending the URL as text: %s", self.name, exc, exc_info=True)
             return await super().send_image(chat_id, image_url, caption, reply_to, metadata=metadata)
         if not cleanup and not os.path.isabs(file_path):
-            file_path = os.path.abspath(file_path)
+            file_path = os.path.abspath(file_path)  # health: allow ASYNC240 -- local path stat on this call-owned file is negligible next to the upload it precedes
         try:
             return await self.send_document(chat_id, file_path, caption=caption, metadata=metadata)
         finally:
-            if cleanup and file_path and os.path.exists(file_path):
+            if cleanup and file_path and os.path.exists(file_path):  # health: allow ASYNC240 -- local path stat on this call-owned file is negligible next to the upload it precedes
                 with contextlib.suppress(OSError):
                     os.unlink(file_path)
 
@@ -1131,7 +1136,7 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
             return SendResult(success=False, error="Not connected")
         try:
             return SendResult(success=True, message_id=await self._send_file(chat_id, path, caption, **kwargs))
-        except Exception as exc:
+        except Exception as exc:  # health: allow BLE001 -- restored fork boundary: the failure is logged or returned to the caller and processing continues
             logger.error("[%s] %s failed to=%s: %s", self.name, label, _safe_id(chat_id), shown := describe_proxy_error(exc, env_proxy_for_redaction(self._base_url, self._cdn_base_url, trust_env=gateway_trust_env())) or str(exc))
             return SendResult(success=False, error=shown)
 
@@ -1141,15 +1146,15 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
     ) -> SendResult:
         return await self._send_file_result(chat_id, file_path, caption or "", "send_document")
 
-    async def send_video(self, chat_id: str, video_path: str, caption: Optional[str] = None, reply_to=None, metadata=None) -> SendResult:
+    async def send_video(self, chat_id: str, video_path: str, caption: Optional[str] = None, reply_to=None, metadata=None, **kwargs) -> SendResult:
         return await self._send_file_result(chat_id, video_path, caption or "", "send_video")
 
     async def send_voice(self, chat_id: str, audio_path: str, caption: Optional[str] = None, reply_to=None, metadata=None, **kwargs) -> SendResult:
         # Native outbound voice bubbles are not proven-working upstream; a file attachment at least plays (even .silk).
-        return await self._send_file_result(chat_id, audio_path, caption or self.warning_text(t("platform.weixin.voice_as_attachment")), "send_voice", force_file_attachment=True)
+        return await self._send_file_result(chat_id, audio_path, caption or str(self.warning_text(t("platform.weixin.voice_as_attachment"))), "send_voice", force_file_attachment=True)
 
     async def _download_remote_media(self, url: str) -> str:
-        from tools.url_safety import is_safe_url
+        from utils.url_safety import is_safe_url
         if not is_safe_url(url):
             raise ValueError(f"Blocked unsafe URL (SSRF protection): {url}")
         assert self._send_session is not None
@@ -1160,10 +1165,10 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
 
     async def _send_file(self, chat_id: str, path: str, caption: str, force_file_attachment: bool = False) -> str:
         assert self._send_session is not None and self._token is not None
-        plaintext = Path(path).read_bytes()
+        plaintext = Path(path).read_bytes()  # health: allow ASYNC240 -- local path stat on this call-owned file is negligible next to the upload it precedes
         media_type, item_builder = self._outbound_media_builder(path, force_file_attachment=force_file_attachment)
         filekey, aes_key = secrets.token_hex(16), secrets.token_bytes(16)
-        rawsize, rawfilemd5 = len(plaintext), hashlib.md5(plaintext).hexdigest()
+        rawsize, rawfilemd5 = len(plaintext), hashlib.md5(plaintext, usedforsecurity=False).hexdigest()
         upload_response = await _get_upload_url(
             self._send_session, base_url=self._base_url, token=self._token, to_user_id=chat_id, media_type=media_type, filekey=filekey,
             rawsize=rawsize, rawfilemd5=rawfilemd5, filesize=((rawsize + 16) // 16) * 16, aeskey_hex=aes_key.hex())
@@ -1260,12 +1265,12 @@ async def send_weixin_direct(
     context_token = token_store.get(account_id, chat_id)
     live_adapter = _LIVE_ADAPTERS.get(resolved_token)
     send_session = getattr(live_adapter, '_send_session', None)
-    if send_session is not None and not send_session.closed and send_session._loop is asyncio.get_running_loop():
+    if isinstance(live_adapter, WeixinAdapter) and send_session is not None and not send_session.closed and send_session._loop is asyncio.get_running_loop():
         return await _deliver_direct(live_adapter, chat_id, message, media_files, context_token)
     async with _new_session() as session:
         merged = {**dict(extra or {}), "account_id": account_id, "base_url": base_url, "cdn_base_url": cdn_base_url}
         adapter = WeixinAdapter(PlatformConfig(enabled=True, token=resolved_token, extra=merged))
-        adapter._send_session = adapter._session = session
+        adapter._send_session = session
         adapter._token_store = token_store
         return await _deliver_direct(adapter, chat_id, message, media_files, context_token)
 

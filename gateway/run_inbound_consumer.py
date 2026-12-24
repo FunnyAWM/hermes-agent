@@ -104,17 +104,18 @@ async def record_channel_exchange(runner, event, reply, entry=None):
             store = sessions._persistence_for_key(owner.session_key)
             _append_exchange(store, sid, event, reply)
 
+    token = None
     try:
         if leases is not None:
             token = await leases.acquire(owner.session_id, owner_key=owner.session_key, generation=0)
         await asyncio.to_thread(persist)
     finally:
-        if token is not None:
+        if token is not None and leases is not None:
             leases.release(token)
 
 
 def is_bot_chat(store, session_id):
-    from tools.bot_mode_probe import BOT_CHAT_TITLE
+    from bots.roster_probe import BOT_CHAT_TITLE
     return (store.sessions.get_title(session_id) == BOT_CHAT_TITLE
             or store.sessions.resolve_by_title(BOT_CHAT_TITLE) == session_id)
 

@@ -212,12 +212,12 @@ def _run_notes_organizer(agent: Any) -> None:
     try:
         from agent.background_review import build_cache_parity_fork
         from hermes_cli.plugins import clear_thread_tool_whitelist, set_thread_tool_whitelist
-        from tools.file_tools_write_guards import bind_notes_write_scope
+        from tools.builtin.files.guards import bind_notes_write_scope
 
         fork, _rt, _routed = build_cache_parity_fork(
             agent, max_iterations=_MAX_ITERATIONS, write_origin="notes_organizer")
         set_thread_tool_whitelist(
-            _TOOL_NAMES,
+            set(_TOOL_NAMES),
             deny_msg_fmt=(
                 "Notes organizer denied tool: {tool_name}. Allowed here: read_file, search_files, "
                 "write_file and patch on notes/<category>/*.md only. Do not retry {tool_name}."),

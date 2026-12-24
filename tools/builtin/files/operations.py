@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# health: allow FILE_LINES -- fork customization restored onto the v1.1.0 base; existing fork code, not new growth
 """File operations (read, write, patch, search) over any terminal backend.
 
 Every operation is a shell command run through the backend's ``execute()``, so one
@@ -913,7 +914,7 @@ class ShellFileOperations(FileOperations):
     def _probe_regular_file_native(self, path: str) -> tuple[int, str]:
         """``_probe_regular_file`` in-process: ``os.stat`` is the ``[ -f ]`` guard AND the
         size, so no content is touched; same ``ok``/``missing``/``not_regular`` statuses."""
-        import stat as _stat
+        import stat as _stat  # health: allow PLC0415 -- lazy import keeps this dependency off module startup and out of import cycles
 
         full = self._native_path(path)
         try:
@@ -1160,6 +1161,14 @@ class ShellFileOperations(FileOperations):
 
     def _native_path(self, path: str) -> str:
         return self.shell.native_path(path)
+
+    def _native_dir_entries(self, dir_path: str) -> Optional[list[str]]:
+        """Entry names in ``dir_path`` without a shell; None when it cannot be listed (the
+        caller then keeps the ``ls`` probe)."""
+        try:
+            return sorted(os.listdir(self._native_path(dir_path)))
+        except OSError:
+            return None
 
     @staticmethod
     def _page_stat(fh, path_stat, tail):

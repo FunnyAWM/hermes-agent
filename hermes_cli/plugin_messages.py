@@ -126,7 +126,7 @@ def _local_bot_chat(ctx, runner):
     authority but no canonical Bot Chat accepts a local write grant yet can deliver nothing."""
     from gateway.session_authorities import authority_for_home
     from gateway.session_persistence import authority_persistence
-    from tools.bot_mode_probe import BOT_CHAT_TITLE
+    from bots.roster_probe import BOT_CHAT_TITLE
     owner = authority_for_home(runner, ctx._manager.home_path)
     if owner is None:
         return None, None
