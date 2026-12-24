@@ -1,0 +1,24 @@
+.bots-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--portal-page-header-gap);
+  height: 100%;
+  overflow-y: auto;
+  padding-block: var(--portal-page-top) var(--portal-page-end-space);
+}
+
+.bots-page-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bots-page-bot {
+  padding-inline: 0.5rem;
+}
+
+.bots-page-note {
+  color: var(--ui-text-tertiary);
+  font-size: 0.75rem;
+  padding-block: 1rem;
+}

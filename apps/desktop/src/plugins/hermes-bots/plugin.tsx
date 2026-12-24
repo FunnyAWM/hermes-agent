@@ -16,13 +16,18 @@
  */
 
 import {
+  $portalPreferred,
   CHAT_EMPTY_AREA,
   CHAT_HEADER_IDENTITY_AREA,
   COMPOSER_AREAS,
   host,
   LocalizedTabTitle,
   PALETTE_AREA,
+  type RouteContribution,
+  ROUTES_AREA,
+  SIDEBAR_NAV_AREA,
   SIDEBAR_PROFILE_GROUP_HEADER_AREA,
+  type SidebarNavContribution,
   translateNow
 } from '@hermes/plugin-sdk'
 import type { ChatEmptyProps, PluginContext, ProfileGroupRoute } from '@hermes/plugin-sdk'
@@ -38,6 +43,7 @@ import {
   $selectedRosterKey,
   focusedMentionProfile
 } from './bot-state'
+import { BotsPage } from './bots-page'
 import { $botsPaneHosted } from './bots-pane-host'
 import { isCanonicalChatOnScreen, openBotCanonicalChat } from './canonical-chat'
 import { BotChatEmpty } from './chat-empty'
@@ -555,6 +561,43 @@ export default {
       disposeBotsPane?.()
       disposeScreenPortal?.()
       stopRosterPublisher?.()
+    })
+
+    // The redesign hosts Bots inside its Agents page, which lists every agent; the fork's
+    // single-assistant Bots section gets its own portal page and rail entry instead.
+    const registerBotsPage = () =>
+      ctx.registerMany([
+        {
+          id: 'page',
+          area: ROUTES_AREA,
+          title: ctx.i18n.t('roster.title'),
+          data: { path: '/bots' } satisfies RouteContribution,
+          render: () => <BotsPage />
+        },
+        {
+          id: 'nav',
+          area: SIDEBAR_NAV_AREA,
+          order: 40,
+          data: {
+            codicon: 'hubot',
+            label: ctx.i18n.t('roster.title'),
+            path: '/bots'
+          } satisfies SidebarNavContribution
+        }
+      ])
+
+    let disposeBotsPage: (() => void) | undefined
+    const stopBotsPage = $portalPreferred.subscribe(portal => {
+      if (portal) {
+        disposeBotsPage ??= registerBotsPage()
+      } else {
+        disposeBotsPage?.()
+        disposeBotsPage = undefined
+      }
+    })
+    ctx.onDispose?.(() => {
+      stopBotsPage()
+      disposeBotsPage?.()
     })
 
     // Routines — its OWN tiling pane splitting the workspace's right edge

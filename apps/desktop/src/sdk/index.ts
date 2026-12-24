@@ -1540,6 +1540,9 @@ export {
   PanelSectionLabel
 } from '@/app/overlays/panel'
 export { OVERVIEW_STATUS_LABELS, type OverviewStatus } from '@/app/redesign/overview-status'
+/** Portal page chrome: the shared page header, section and card containers. */
+export { PageHeader } from '@/app/redesign/page-header'
+export { PageCard, PageSection } from '@/app/redesign/page-section'
 export {
   type ProfileGroupHeaderContribution,
   type ProfileGroupRoute,
@@ -1888,7 +1891,7 @@ export {
   setBotChatUnreadOwners,
   waitForBotChatReply
 } from '@/store/session-unread'
-export { usePortalShell } from '@/store/shell-variant'
+export { $portalPreferred, usePortalShell } from '@/store/shell-variant'
 /** `sidebarNav.prefs`: hide / re-order the sidebar's nav rows by CONTRIBUTING a
  *  preference (union of hides, `capabilities` never hidden; the first order
  *  in registry area order — lowest `order`, then registration — wins). A
