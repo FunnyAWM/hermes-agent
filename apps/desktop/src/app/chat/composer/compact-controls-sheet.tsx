@@ -292,6 +292,7 @@ function useCompactControlsSummary({
   const approvalLabels: Record<ApprovalMode, string> = {
     manual: t.shell.approvalMode.manual,
     smart: t.shell.approvalMode.smart,
+    auto: t.shell.approvalMode.auto,
     off: t.shell.approvalMode.off
   }
 

@@ -38,7 +38,7 @@ import { broadcastSessionsChanged, onSessionsChanged } from '@/store/session-syn
 import { forgetSessionUnread } from '@/store/session-unread'
 import { usePortalShell } from '@/store/shell-variant'
 import { $archivedSessions, listEveryArchivedSession } from '@/store/sidebar-archive'
-import type { HermesConfigRecord, SessionInfo } from '@/types/hermes'
+import type { SessionInfo } from '@/types/hermes'
 
 import { AUTO_ARCHIVE_PERIODS, useAutoArchiveConfig } from './auto-archive'
 import { EmptyState, ListRow, SectionHeading, SettingsContent, SettingsSkeleton, ToggleRow } from './primitives'

@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
-import { $onboardingChatOpener, type OnboardingRequest, type OnboardingResume } from '@/store/onboarding-run'
 import { markOnboardingDecided } from '@/store/onboarding-presence'
+import { $onboardingChatOpener, type OnboardingRequest, type OnboardingResume } from '@/store/onboarding-run'
 import { isMainWindow } from '@/store/windows'
 
 // First-run onboarding no longer opens on its own: this fork boots straight into the main chat, so the

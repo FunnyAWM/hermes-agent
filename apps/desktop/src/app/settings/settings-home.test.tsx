@@ -178,6 +178,7 @@ describe('the full-page Settings home (HADESK-440)', () => {
         id: 'weather',
         key: 'weather',
         kind: 'desktop',
+        location: 'plugins',
         order: 0,
         pluginId: 'weather',
         render: () => null,

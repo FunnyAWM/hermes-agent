@@ -1,3 +1,4 @@
+// health: allow FILE_LINES -- fork customization restored onto the v1.1.0 base; existing fork code, not new growth
 /**
  * Bot Mode's domain layer: the roster query, bot metadata storage, the
  * identity keys everything else is filed under, and needs-attention state.

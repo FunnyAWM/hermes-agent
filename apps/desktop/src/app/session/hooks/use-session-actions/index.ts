@@ -124,7 +124,6 @@ import type { SessionCreateResponse, SessionMessagesResponse, SessionResumeResul
 
 import { navigateToWorkspacePage, NEW_CHAT_ROUTE, routeSessionOwnerFromHash, sessionRoute, SETTINGS_ROUTE } from '../../../routes'
 import type { ClientSessionState, SidebarNavItem } from '../../../types'
-import { type FreshSessionDraftOptions, normalizeNewChatWorkspaceTarget } from '../../workspace-session-target'
 import {
   pinStoredSessionForOwner,
   releaseStoredSessionPins,
@@ -2662,6 +2661,7 @@ export function useSessionActions({
       creatingSessionRef,
       ensureSessionState,
       navigate,
+      releaseCreatingSessionGuard,
       requestGateway,
       resumeSession,
       selectedStoredSessionIdRef,

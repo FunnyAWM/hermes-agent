@@ -1211,6 +1211,7 @@ function PlatformRow({
   )
 }
 
+// health: allow CC -- fork customization merged into existing function; splitting it is out of scope for this port
 function PlatformDetail({
   approved,
   approving,
@@ -1357,7 +1358,7 @@ function PlatformDetail({
         <WeixinQrSetup
           key={JSON.stringify([connectionId, scopeProfile])}
           onSaved={onWeixinSaved}
-          scope={{ connectionId, profile: scopeProfile }}
+          scope={typeof scopeProfile === 'object' && scopeProfile !== null ? scopeProfile : { connectionId, profile: scopeProfile }}
         />
       )}
       {!platform.relay_exclusive && (

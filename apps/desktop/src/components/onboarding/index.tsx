@@ -204,6 +204,7 @@ function useApiKeyCatalog(scope: OnboardingContext['scope']): ApiKeyOption[] {
 // → surface-out (520ms, held back by [transition-delay:660ms]). Finalize after.
 const ONBOARDING_EXIT_MS = 1180
 
+// health: allow CC -- fork customization merged into existing function; splitting it is out of scope for this port
 export function DesktopOnboardingOverlay({
   enabled,
   onCompleted,

@@ -116,7 +116,7 @@ describe('useChatBarState sandbox scope', () => {
   })
 
   it('turns Auto Review on and restores the mode it replaced', async () => {
-    $approvalModes.set({ default: 'manual' })
+    $approvalModes.set({ 'local::default': 'manual' })
     const { result } = renderHook(() => useChatBarState(baseOptions), { wrapper })
 
     expect(result.current.sandbox?.approvalMode).toBe('manual')

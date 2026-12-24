@@ -324,12 +324,11 @@ interface AgentProviderSettingsProps extends SettingsPageProps {
   onViewChange: (view: ProviderView) => void
 }
 
-// Providers & Keys (Figma 895:21016): accounts, then API keys, then custom endpoints under Advanced.
-const PROVIDER_SECTIONS = ['accounts', 'keys'] as const
+// Providers & Keys (Figma 895:21016): API keys, then custom endpoints under Advanced.
+const PROVIDER_SECTIONS = ['keys'] as const
 
 function AgentProviderSettings({
   params,
-  onClose,
   onConfigSaved,
   onMainModelChanged,
   onViewChange
@@ -341,26 +340,11 @@ function AgentProviderSettings({
   const known = !requested || PROVIDER_VIEWS.includes(requested as ProviderView)
 
   const titles: Record<(typeof PROVIDER_SECTIONS)[number], string> = {
-    accounts: t.settings.nav.providerAccounts,
     keys: t.settings.nav.providerApiKeys
   }
 
-  // Every view is on this page, so a cross-link ("Have an API key instead?") moves to its section;
-  // local models keep their own global page.
-  const showView = (view: ProviderView) =>
-    view === 'local'
-      ? onViewChange(view)
-      : document.getElementById(`agent-providers-${view}`)?.scrollIntoView({ block: 'start' })
-
   const providers = (view: ProviderView) => (
-    <ProvidersSettings
-      embedded
-      onClose={onClose}
-      onConfigSaved={onConfigSaved}
-      onMainModelChanged={onMainModelChanged}
-      onViewChange={showView}
-      view={view}
-    />
+    <ProvidersSettings onConfigSaved={onConfigSaved} onMainModelChanged={onMainModelChanged} view={view} />
   )
 
   if (!known) {

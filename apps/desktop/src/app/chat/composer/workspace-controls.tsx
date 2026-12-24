@@ -316,17 +316,18 @@ export function ComposerApprovalPill({
   }, [disabled])
 
   const labels = useMemo<Record<ApprovalMode, string>>(
-    () => ({ manual: copy.manual, smart: copy.smart, off: copy.off }),
-    [copy.manual, copy.off, copy.smart]
+    () => ({ manual: copy.manual, smart: copy.smart, auto: copy.auto, off: copy.off }),
+    [copy.auto, copy.manual, copy.off, copy.smart]
   )
 
   const descriptions = useMemo<Record<ApprovalMode, string>>(
     () => ({
       manual: copy.manualDescription,
       smart: copy.smartDescription,
+      auto: copy.autoDescription,
       off: copy.offDescription
     }),
-    [copy.manualDescription, copy.offDescription, copy.smartDescription]
+    [copy.autoDescription, copy.manualDescription, copy.offDescription, copy.smartDescription]
   )
 
   const setMenuOpen = (next: boolean) => {

@@ -26,6 +26,7 @@ import { ChatView } from '../chat'
 import { ChatSidebar } from '../chat/sidebar'
 import { PortalSidebar } from '../chat/sidebar/portal/portal-sidebar'
 import { SplashCoveredRoutes } from '../discovery/splash-layer'
+import { MemoryView } from '../memory'
 import { type PageFrameKind, WorkspacePageFallback } from '../overlays/page-header-skeleton'
 import {
   ArtifactsView,
@@ -35,7 +36,6 @@ import {
   InboxView,
   MessagingView
 } from '../page-views'
-import { MemoryView } from '../memory'
 import { PortalStatusBarItems, PortalSystemStatus } from '../redesign/portal-status-bar'
 import { TerminalPaneChrome } from '../right-sidebar/terminal/chrome'
 import {

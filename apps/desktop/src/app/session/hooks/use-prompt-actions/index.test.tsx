@@ -1,3 +1,4 @@
+// health: allow FILE_LINES -- fork customization restored onto the v1.1.0 base; existing fork code, not new growth
 import { type GatewayEventName, JsonRpcGatewayError } from '@hermes/shared'
 import { act, cleanup, render, waitFor } from '@testing-library/react'
 import type { MutableRefObject } from 'react'
@@ -140,6 +141,7 @@ describe('durable submit acknowledgement', () => {
             throw Object.assign(new Error('ENOSPC: no space left on device'), { code: 'ENOSPC' })
           }
           entries.set(key, entry)
+        }
       }
     }
     const ids: unknown[] = []

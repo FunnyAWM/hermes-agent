@@ -74,25 +74,19 @@ function openRouterKey(patch: Partial<EnvVarInfo> = {}): EnvVarInfo {
 
 // A mounted render of the redesign's API-keys view with OpenRouter configured. A provider with no
 // key yet lives behind the card's "+ Add key" row, so the unset case opens it.
-async function renderKeys(
-  patch: Partial<EnvVarInfo> = {},
-  { revealUnset = false }: { revealUnset?: boolean } = {}
-) {
+async function renderKeys(patch: Partial<EnvVarInfo> = {}) {
   getEnvVars.mockResolvedValue({ OPENROUTER_API_KEY: openRouterKey(patch) })
   let result: ReturnType<typeof render>
   await act(async () => {
-    result = render(<ProvidersSettings onClose={vi.fn()} onViewChange={vi.fn()} view="keys" />)
+    result = render(<ProvidersSettings view="keys" />)
   })
-  if (revealUnset) {
-    fireEvent.click(await screen.findByRole('button', { name: /add key/i }))
-  }
   await screen.findByText('OpenRouter')
   return result!.container
 }
 
 const row = (container: HTMLElement) => container.querySelector('.portal-credential-row') as HTMLElement
 const field = (container: HTMLElement) =>
-  container.querySelector('.provider-keys-card input[data-slot="input"]') as HTMLInputElement
+  container.querySelector('input[data-slot="input"]') as HTMLInputElement
 
 beforeEach(() => {
   $shellChoice.set(true)
@@ -120,7 +114,7 @@ describe('Providers & Keys row grammar', () => {
   })
 
   it('renders a real field, never ghost text, for a key that is not set', async () => {
-    const container = await renderKeys({ is_set: false, redacted_value: null }, { revealUnset: true })
+    const container = await renderKeys({ is_set: false, redacted_value: null })
 
     const input = field(container)
     expect(input).toBeTruthy()

@@ -32,7 +32,6 @@ import {
 import { clearSessionControl } from '@/store/session-control'
 import { type CapturedPinSync, capturePinEdits, forgetPinSyncState } from '@/store/session-pin-sync'
 import { beginSessionMutation, tombstoneSessions, untombstoneSessions } from '@/store/session-removal'
-import { broadcastSessionsChanged } from '@/store/session-sync'
 import {
   profileScopeForSessionOwner,
   sessionOwnerRouteFromRow,
@@ -45,6 +44,7 @@ import {
   dropSessionState,
   runtimeSessionOwner
 } from '@/store/session-states'
+import { broadcastSessionsChanged } from '@/store/session-sync'
 import { sameSessionOwner } from '@/store/session-tile-identity'
 import { forgetSessionUnread } from '@/store/session-unread'
 import { $deleteKeepsNotifications, $sessionListSpansProfiles } from '@/store/shell-policy'

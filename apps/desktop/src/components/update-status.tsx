@@ -112,6 +112,7 @@ function availableLine(
   return behind > 0 ? u.updateReady(behind) : u.updateReadyUnknown
 }
 
+// health: allow CC -- fork customization merged into existing function; splitting it is out of scope for this port
 function ordinaryUpdateStatus({
   apply,
   checking,

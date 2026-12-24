@@ -12,8 +12,10 @@ import { requestGatewayForActiveRoute } from '@/store/active-route-request'
 import {
   $approvalModes,
   type ApprovalMode,
+  approvalModeIn,
   type ApprovalModeRequester,
-  setApprovalModeForProfile
+  type ApprovalOwner,
+  setApprovalModeForOwner
 } from '@/store/approval-mode'
 
 import { hermesConfigCacheWriter, useHermesConfigRecord } from '../hooks/use-config-record'
@@ -99,8 +101,12 @@ export function useChatBarState({
   // pill only toggles it, and remembers the mode it replaced so switching back
   // restores what the user ran before (this profile only — modes are per profile).
   const approvalProfile = modelOptionsProfile || activeGatewayProfile
+  const approvalOwner = useMemo<ApprovalOwner>(
+    () => ({ connectionId: modelOptionsOwnerConnectionId ?? null, profile: approvalProfile.trim() || 'default' }),
+    [modelOptionsOwnerConnectionId, approvalProfile]
+  )
   const approvalModes = useStore($approvalModes)
-  const approvalMode: ApprovalMode = approvalModes[approvalProfile.trim() || 'default'] ?? 'smart'
+  const approvalMode: ApprovalMode = approvalModeIn(approvalModes, approvalOwner)
   const previousApprovalModes = useRef<Record<string, ApprovalMode>>({})
 
   const requestApprovalMode = useCallback<ApprovalModeRequester>(
@@ -117,18 +123,18 @@ export function useChatBarState({
           previousApprovalModes.current[key] = approvalMode
         }
 
-        await setApprovalModeForProfile(requestApprovalMode, approvalProfile, 'auto')
+        await setApprovalModeForOwner(requestApprovalMode, approvalOwner, 'auto')
 
         return
       }
 
-      await setApprovalModeForProfile(
+      await setApprovalModeForOwner(
         requestApprovalMode,
-        approvalProfile,
+        approvalOwner,
         previousApprovalModes.current[key] ?? 'smart'
       )
     },
-    [approvalMode, approvalProfile, requestApprovalMode]
+    [approvalMode, approvalOwner, approvalProfile, requestApprovalMode]
   )
 
   const sandbox = useMemo<ChatBarState['sandbox']>(() => {

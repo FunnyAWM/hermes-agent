@@ -610,14 +610,16 @@ export function GroupChatWorkspace(props: GroupChatWorkspaceProps) {
 
   // The in-panel fallback has no tab to close, so leaving deselects the room, as in the legacy view.
   if (binding && (!owner || (binding.connectionId === owner.connectionId && binding.profile === owner.profile && binding.roomId === owner.roomId))) {
-    return <div className="flex h-full min-h-0 flex-col">
-      {canonicalGroupKeyRoute(props.group, props.origin ?? 'name') === null && !!record?.log?.length &&
-        <details className="max-h-64 shrink-0 overflow-y-auto p-3">
-          <summary className="cursor-pointer text-xs">{b.canonical.earlierMessages}</summary>
-          <GateEarlierMessages labels={b.canonical} room={record} />
-        </details>}
-      <div className="min-h-0 flex-1">
-        <CanonicalGroupWorkspace binding={binding} onBack={props.inMainTab ? undefined : (props.onBack ?? (() => $groupChatWorkspace.set(null)))} onReplaced={key => openGroupChat(key, 'key')} paneId={props.paneId} visible={props.visible} />
+    return (
+      <div className="flex h-full min-h-0 flex-col">
+        {canonicalGroupKeyRoute(props.group, props.origin ?? 'name') === null && !!record?.log?.length &&
+          <details className="max-h-64 shrink-0 overflow-y-auto p-3">
+            <summary className="cursor-pointer text-xs">{b.canonical.earlierMessages}</summary>
+            <GateEarlierMessages labels={b.canonical} room={record} />
+          </details>}
+        <div className="min-h-0 flex-1">
+          <CanonicalGroupWorkspace binding={binding} onBack={props.inMainTab ? undefined : (props.onBack ?? (() => $groupChatWorkspace.set(null)))} onReplaced={key => openGroupChat(key, 'key')} paneId={props.paneId} visible={props.visible} />
+        </div>
       </div>
     )
   }

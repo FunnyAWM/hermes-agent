@@ -19,7 +19,7 @@ import type {
   WebhooksResponse
 } from '@/types/webhooks'
 
-import { capabilityScoped, hermesApi, type ProfileScope, profileScoped } from './client'
+import { capabilityScoped, hermesApi, type ProfileScope } from './client'
 
 export function getMessagingPlatforms(profile?: ProfileScope): Promise<MessagingPlatformsResponse> {
   return hermesApi<MessagingPlatformsResponse>({
