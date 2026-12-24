@@ -1,4 +1,4 @@
-// Fork packaging overlay — Windows via NSIS/portable instead of MSIX.
+// Fork packaging overlay — Windows via NSIS/portable, Linux via deb/rpm.
 //
 // Kept as a separate file on purpose: `electron-builder.config.cjs` is upstream's
 // only build config and is consumed verbatim by the upstream release workflow
@@ -6,9 +6,11 @@
 // Editing it in place would conflict on every upstream tag sync. A new file that
 // upstream does not have can never conflict.
 //
-// The fork uses NSIS and portable targets with the same lossless resource copy as upstream.
+// The fork uses NSIS/portable on Windows and deb/rpm on Linux, with the same
+// lossless resource copy as upstream.
 //   pnpm run build
 //   pnpm run builder:fork --win nsis --x64
+//   ../../scripts/build-full.sh
 //
 // @ts-check
 'use strict'
@@ -25,15 +27,34 @@ module.exports = {
   // upstream releases as "updates" and silently replace this fork.
   publish: null,
 
-  // The command-sandbox launcher ships with the app: a confined local command runs
-  // through it, and `resolve_binary` falls back to this copy when `sandctl` is not on
-  // PATH. `from` is relative to apps/desktop, where this config lives.
+  // electron-builder v27 hardcodes /opt and derives the directory from
+  // productName. A kebab productName is what puts Linux files under
+  // /opt/kouri-harness; keep the display name on other platforms.
+  productName: process.platform === 'linux' ? 'kouri-harness' : base.productName,
+
+  // The command-sandbox launcher ships with the app on both desktop platforms:
+  // Linux resolves resources/sandctl/sandctl, Windows resources/sandctl/sandctl.exe.
+  // `from` is relative to apps/desktop, where this config lives.
   extraResources: [
     ...base.extraResources,
     ...(process.platform === 'win32'
       ? [{ from: '../../vendor/sandctl/sandctl.exe', to: 'sandctl/sandctl.exe' }]
-      : [])
+      : [{ from: '../../vendor/sandctl/sandctl', to: 'sandctl/sandctl' }])
   ],
+
+  linux: {
+    ...base.linux,
+    executableName: 'kouri-harness',
+    target: ['deb', 'rpm'],
+    // v27 derives the .desktop `Name` from productName, which must stay kebab-case
+    // for the /opt/kouri-harness path. Override only the launcher display name.
+    desktop: { entry: { Name: 'Kouri Harness' } }
+  },
+
+  // v27 moved per-format options out of `linux` and dropped `deb.prefix` /
+  // `rpm.prefix`; the install path comes from productName above.
+  deb: { packageName: 'kouri-harness' },
+  rpm: { packageName: 'kouri-harness' },
 
   win: {
     ...base.win,

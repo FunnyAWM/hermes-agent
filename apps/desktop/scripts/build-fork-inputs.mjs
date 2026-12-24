@@ -53,11 +53,12 @@ export function buildForkInputs(source, { rebuildPayload = false, env = process.
 
 if (isMain(import.meta.url)) {
   const { values } = parseArgs({ options: { 'rebuild-payload': { type: 'boolean' } } })
+  const pnpm = process.platform === 'win32' ? 'pnpm.exe' : 'pnpm'
   const versions = [process.versions.node, execFileSync(process.env.HERMES_PYTHON, ['-VV'], { encoding: 'utf8' }).trim(),
-    execFileSync('pnpm.exe', ['--version'], { encoding: 'utf8' }).trim()]
+    execFileSync(pnpm, ['--version'], { encoding: 'utf8' }).trim()]
   const source = path.resolve(import.meta.dirname, '../../..')
   buildForkInputs(source, {
     rebuildPayload: values['rebuild-payload'], versions,
-    run: script => execFileSync('pnpm.exe', ['run', script], { cwd: path.join(source, 'apps/desktop'), stdio: 'inherit' })
+    run: script => execFileSync(pnpm, ['run', script], { cwd: path.join(source, 'apps/desktop'), stdio: 'inherit' })
   })
 }

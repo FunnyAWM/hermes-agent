@@ -204,6 +204,7 @@
 | `tools/terminal_tool.py`、`tools/environments/local_command_sandbox.py` | 为受管 Worker 强制本地 sandctl 与 Router 指定的 `read-only` / `workspace-write` / `workspace-exec`；模型不能覆盖档位，`full-access`、未知或失效 Session 均拒绝 | 用户指令 2026-11-26（T-50）；Super Agent Worker 隔离 | 高：terminal 是执行安全边界；任何后端或参数变更都必须重跑三档强制、降级绕过和沙箱不可用的失败关闭测试 |
 | `hermes_cli/{plugins_manifest,plugins_settings}.py`、`tui_gateway/{methods_tools.py,contracts/tools_mcp_plugins.py}`、`apps/shared/src/gateway-contract.*`、`apps/desktop/src/{store/agent-plugins.ts,contrib/settings-pages.ts,app/settings/{index,plugin-settings}.tsx}` | 原生插件可用通用 `settings_page.location: root` 元数据把既有 `config_schema` 表单提升为 Desktop 一级设置菜单。模型字段通过 `model_provider_key` 关联提供商字段，从当前配置档目录选择提供商和模型。未声明菜单及旧后端继续归入「设置 → 插件」，core 不判断具体插件名 | 用户指令 2026-11-26（T-50）；Super Agent 设置 | 低：新增可选 wire 字段与纯展示元数据；上游改插件设置列表、设置导航或生成契约时按行 rebase，并保留旧后端回落行为 |
 | `gateway/platform_registry.py`、`hermes_cli/web_routers/messaging*.py`、`plugins/platforms/weixin/adapter.py`、`apps/shared/src/weixin-onboarding.ts`、桌面与网页渠道页 | 微信 OpenClaw 在渠道页显示二维码。手机确认后，服务端将凭据写入发起配对的配置档，启用渠道并通知网关应用配置 | 用户指令 2026-11-26，微信扫码连接 | 升级时复验配对归属、既有授权保留、热加载和重启提示 |
+| `scripts/build-full.sh`、`apps/desktop/electron-builder.fork.cjs`、`apps/desktop/scripts/build-fork-inputs.mjs`、`pm/bundle_mirror.py` | Linux 完整版从同一密封 payload 产出 `.deb` / `.rpm`，程序文件安装到 `/opt/kouri-harness`，用户数据仍走 `HERMES_HOME`；构建入口与 Windows 的 `build-full.ps1` 同目录，复用 payload 缓存与构建锁；入口准备脚本按平台选择 `pnpm` / `pnpm.exe`；桌面启动器显示名为 `Kouri Harness`（`linux.desktop.entry.Name`），不改变 `/opt/kouri-harness` 安装路径；Linux 包随附从 `/home/funnyawm/GoWorkspace/sandctl` 源码编译的 `sandctl`（`resources/sandctl/sandctl`），缺少时构建失败；构建走国内镜像：清华 PyPI（保留 PM 发布时间查询）、npmmirror、gh-proxy，签名由锁文件 SHA256 决定 | 用户指令 2026-12-04（T-51）；§5.5 | 低：只改 Linux fork 覆盖层、构建入口与镜像选择，上游主配置不动；升级 electron-builder 后复验包前缀与桌面启动器 |
 
 每条补丁的底线要求：
 
@@ -221,8 +222,13 @@
 | 平台 | 目标 | 说明 |
 |---|---|---|
 | Windows | `nsis` + `portable` | NSIS 为 per-user 安装，不需要管理员权限；`portable` 供试跑 |
-| Linux | `AppImage` | 上游已如此，不改 |
+| Linux | `deb` + `rpm` | fork 完整版交付；程序文件安装到 `/opt/kouri-harness`，数据留在 `HERMES_HOME`；随包 `sandctl` 供本地命令沙箱使用 |
 | macOS | `dmg` + `zip` | 上游已如此，本期不验收 |
+
+Linux 完整版的构建入口是 `scripts/build-full.sh`，与 Windows 的 `scripts/build-full.ps1` 同目录。
+它复用 `bundled` 变体与密封 payload（`HERMES_BUNDLE_TOOLS=python,uv`），只通过
+`electron-builder.fork.cjs` 覆盖 Linux 打包目标，产物写入 `apps/desktop/release-full/`。
+`deb` / `rpm` 的包名与安装前缀均为 `kouri-harness` / `/opt/kouri-harness`；升级靠换包，不覆盖用户数据。
 
 三条理由：
 
@@ -772,3 +778,4 @@ headless 后端只出现回环 TCP，`evidence/t11.md`、`evidence/t11-desktop.j
 | v0.31 | 2026-11-17 | **Auto Review 失效与沙箱提权引导（用户指令 2026-11-17 / T-42）**：Auto Review 的 `{"enabled": false}` 在 custom 端点被投影成 `reasoning_effort: none`，serde 枚举拒绝的措辞未被 `agent/error_classifier.py` 识别 → 每次审查 400 → FAILED → 转人工；补 `unknown variant` / `expected one of` 进 closed-level-set 标记。沙箱提权机制（`terminal(sandbox=…)` + 人工审批 + 单次生效）本已存在；阻断反馈只指 config.yaml，模型改用更严档位，`failure_note` 补模型可执行的提权路径。`approvals.mode: auto` 下提权改由 auto review 决定（与其对危险命令已有的 `auto → approved` 语义一致），`REVIEW_POLICY` 明确 `sandbox` 请求按该档位下的实际副作用定级；`skip_tools` 含 terminal 时无审查，仍人工 |
 | v0.30 | 2026-11-17 | **完整版安装时长异常（用户指令 2026-11-17 / T-41）**：实测安装包 583 MB / 展开 2.2 GB / 7.6 万文件，超 T-38 设计 3 倍；根因是密封子集 venv 仍 `--all-extras`（49 个可选集成）。改为 `--extra all`（政策 9 个常驻 extras，其余在密封包内不可用——与只读语义一致）；`.pyc` 保留（`bake_bytecode` 覆盖率断言是防冷编译停顿的性能契约）。§5.4 T-38 行补记 |
 | v0.29 | 2026-11-17 | **整理时机对齐手机（用户指令 2026-11-17 / T-40）**：审计确认窗口（设 08）与 Android `ChatFrozenWindow` 逐轮调度一致，无需改动；整理（记 06）两处纠正——触发从 turn prologue 移到回答交付后（`turn_finalizer`，对齐 `finishStream`，错误/中止/拦截轮丢弃名额），并引入 `notes/.organize-incomplete` 补做标记（对齐 `MemoryOrganizer` 的 mark/commit/retry，取代 T-29 的「无标记」实现）。§5.4 该行改写 + T-40 登记 |
+| v0.38 | 2026-12-04 | **Linux 完整版 deb/rpm 构建（用户指令 2026-12-04 / T-51）**：新增 `scripts/build-full.sh`，与 Windows 构建入口同目录，复用密封 payload 与构建锁；Linux fork 覆盖层改为 `deb` + `rpm`，包名/安装前缀 `kouri-harness` / `/opt/kouri-harness`，桌面启动器显示名 `Kouri Harness`，桌面数据仍在 `HERMES_HOME`，sandctl 从用户源码库编译后随 Linux 包分发（2026-12-07 补充）；§5.4 登记表补登，§5.5 更新 Linux 交付形态 |
