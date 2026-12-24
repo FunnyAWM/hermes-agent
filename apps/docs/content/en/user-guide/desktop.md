@@ -115,7 +115,7 @@ For a named agent, run `hermes -p work webapp`. Agents served by the default gat
 - **OS-level link protection:** On Linux, the gateway verifies that the browser connection belongs to your OS user. On Windows, the link travels only in the browser launcher's command line, which other standard users cannot read. On macOS, BSDs, and illumos, `hermes webapp` writes the link to an owner-only HTML file in the gateway home's `webapp` folder so the launcher only sees a file path.
 - **Headless / SSH / WSL:** When `hermes webapp` cannot open a browser (`--no-open`, SSH on BSDs/illumos, or WSL where the Windows browser connects through WSL's relay), it prints the one-use link instead. On macOS over SSH, a browser may open on the Mac's local display; run `hermes webapp --no-open` to print the link in your terminal. Keep printed links private until used.
 - **Signing out (`hermes webapp --sign-out`):** Closes all active Webapp sockets (including Agent Screen viewers), invalidates one-use links, and signs out every browser authenticated through the sign-in gate. Account tokens stored in browser cookies work on the Webapp only as that browser login (the gateway refuses them as standalone bearer tokens, query tokens, or refresh tokens), so signing out ends them completely. Native Kouri Harness apps that signed in on their own stay signed in.
-- **Deployment session tokens:** When `HERMES_DASHBOARD_SESSION_TOKEN` is provisioned and the `session-token` provider is enabled, that token is also accepted on its own as a bearer token, in the `X-Kouri Harness-Session-Token` header (used by Desktop on REST), or on a WebSocket URL. See [Deployment session token](./features/webapp-auth.md#deployment-session-token).
+- **Deployment session tokens:** When `HERMES_DASHBOARD_SESSION_TOKEN` is provisioned and the `session-token` provider is enabled, that token is also accepted on its own as a bearer token, in the `X-Hermes-Session-Token` header (used by Desktop on REST), or on a WebSocket URL. See [Deployment session token](./features/webapp-auth.md#deployment-session-token).
 
 ### Opening the Webapp from another machine
 
@@ -220,7 +220,7 @@ set up again.
 Each saved machine joins the Webapp's machine switcher and the sidebar's machine groups. The
 browser still talks only to the machine serving the page. That machine sends each request and socket
 on to the saved one, with the credential saved for it, exactly as the native app would: the session
-token in the `X-Kouri Harness-Session-Token` header, or the bearer token of a sign-in, plus any extra
+token in the `X-Hermes-Session-Token` header, or the bearer token of a sign-in, plus any extra
 headers saved with the connection. The other machine needs no setting of its own.
 
 Anyone who can sign in to this Webapp can use every machine saved on this one, as whoever the

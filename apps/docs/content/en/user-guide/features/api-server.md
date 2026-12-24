@@ -810,7 +810,7 @@ curl http://localhost:8642/v1/toolsets \
 
 ## Long-term memory scoping (`X-Hermes-Session-Key`)
 
-Multi-user frontends like Open WebUI need a stable per-channel identifier for long-term memory (Honcho, etc.) that is **independent** of the transcript-scoped `X-Kouri Harness-Session-Id` (which rotates on `/new`). Pass `X-Kouri Harness-Session-Key` on `/v1/chat/completions`, `/v1/responses`, or `/v1/runs` and Kouri Harness threads it through to `AIAgent(gateway_session_key=...)`, where the Honcho memory provider uses it to derive a stable scope.
+Multi-user frontends like Open WebUI need a stable per-channel identifier for long-term memory (Honcho, etc.) that is **independent** of the transcript-scoped `X-Hermes-Session-Id` (which rotates on `/new`). Pass `X-Hermes-Session-Key` on `/v1/chat/completions`, `/v1/responses`, or `/v1/runs` and Kouri Harness threads it through to `AIAgent(gateway_session_key=...)`, where the Honcho memory provider uses it to derive a stable scope.
 
 ```http
 POST /v1/chat/completions HTTP/1.1

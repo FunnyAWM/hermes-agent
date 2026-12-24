@@ -82,7 +82,7 @@ def _resolve_checkpoint_base() -> Path:
 _STORE_DIRNAME = "store"
 _REFS_PREFIX = "refs/hermes"
 # Commit-body line carrying a snapshot's exact take time (listings read only the subject).
-TAKEN_AT_TRAILER = "Kouri Harness-Taken-At"
+TAKEN_AT_TRAILER = "Hermes-Taken-At"
 _INDEXES_DIRNAME = "indexes"
 _PROJECTS_DIRNAME = "projects"
 _LEDGERS_DIRNAME = "ledgers"
