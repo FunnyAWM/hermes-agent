@@ -16,6 +16,7 @@ import { zhErrorCodes } from './zh_error_codes'
 import { zhFirstRun } from './zh_first_run'
 import { zhGatewayHost } from './zh_gateway_host'
 import { zhInbox } from './zh_inbox'
+import { zhLinkSync } from './zh_link_sync'
 import { zhLocalModels } from './zh_local_models'
 import { zhMemoryLayers } from './zh_memory_layers'
 import { zhModelMenu } from './zh_model_menu'
@@ -34,7 +35,6 @@ import { zhSharedMetrics } from './zh_shared_metrics'
 import { zhThemePicker } from './zh_theme_picker'
 import { zhUpdateChannel } from './zh_update_channel'
 import { zhUpdateWait } from './zh_update_wait'
-import { zhLinkSync } from './zh_link_sync'
 
 export const zhOverrides = {
   githubPrLink: {

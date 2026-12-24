@@ -281,7 +281,7 @@ function errorAndCause(error: unknown): unknown[] {
 
 // Main names a stopped or failed Cloud machine (its listing's lifecycle; no dial wakes it) in this
 // sentence; an IPC rejection wraps it, so it is matched out of the message.
-const CLOUD_NOT_RUNNING = /This Hermes Cloud machine is [a-z]+\. Start it in Hermes Cloud, then try again\./
+const CLOUD_NOT_RUNNING = /This Kouri Harness Cloud machine is [a-z]+\. Start it in Kouri Harness Cloud, then try again\./
 
 function cloudMachineNotRunningReason(error: unknown): null | string {
   const message = error instanceof Error ? error.message : typeof error === 'string' ? error : ''
@@ -289,7 +289,7 @@ function cloudMachineNotRunningReason(error: unknown): null | string {
   return message.match(CLOUD_NOT_RUNNING)?.[0] ?? null
 }
 
-/** A Hermes Cloud machine's refused Nous login (the host's `CloudSignInRequiredError`, read by name
+/** A Kouri Harness Cloud machine's refused Nous login (the host's `CloudSignInRequiredError`, read by name
  *  across realms): the host already shows its one Sign in again prompt for it. */
 function isCloudSignInRefusal(error: unknown): boolean {
   return (error as { name?: unknown } | null)?.name === 'CloudSignInRequiredError'

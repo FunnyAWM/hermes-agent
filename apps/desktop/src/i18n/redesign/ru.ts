@@ -15,11 +15,11 @@ export const ruRedesign: RedesignOverlay = {
     collectedMilestones:
       'Настройка: какие шаги завершены, подключения провайдеров, сколько навыков, плагинов и регулярных задач',
     sending:
-      'Если вы делитесь, Hermes раз в день отправляет статистику в Nous со случайным идентификатором этого агента. Кроме разовой отметки об установке Hermes, статистика до вашего согласия никогда не отправляется. Изменить это можно в любой момент в настройках.',
+      'Если вы делитесь, Kouri Harness раз в день отправляет статистику в Nous со случайным идентификатором этого агента. Кроме разовой отметки об установке Kouri Harness, статистика до вашего согласия никогда не отправляется. Изменить это можно в любой момент в настройках.',
     sendDesc:
       'Только счётчики, раз в день со случайным идентификатором этого агента. Никогда — ваши сообщения, файлы, пути или тексты ошибок.',
     consentBody:
-      'Hermes может подсчитывать, как вы им пользуетесь: длительность чатов, какие модели и инструменты запускаются и когда что-то идёт не так. Он никогда не записывает ваши сообщения, файлы, пути или тексты ошибок.',
+      'Kouri Harness может подсчитывать, как вы им пользуетесь: длительность чатов, какие модели и инструменты запускаются и когда что-то идёт не так. Он никогда не записывает ваши сообщения, файлы, пути или тексты ошибок.',
     collectedActivity: 'Чаты: длительность, результат, тип ошибки, активное время за день'
   },
   firstRun: {
@@ -28,7 +28,7 @@ export const ruRedesign: RedesignOverlay = {
     },
     guide: {
       upgradeRequired:
-        'Для настройки без чата необходимо обновить Hermes на этом компьютере. Выполните на нём hermes update, перезапустите Hermes и повторите попытку. Ваши чаты не изменены.'
+        'Для настройки без чата необходимо обновить Kouri Harness на этом компьютере. Выполните на нём hermes update, перезапустите Kouri Harness и повторите попытку. Ваши чаты не изменены.'
     }
   },
   common: {
@@ -45,7 +45,7 @@ export const ruRedesign: RedesignOverlay = {
     },
     failure: {
       description:
-        'Фоновая служба Hermes не запустилась. Попробуйте один из шагов восстановления ниже. Ничто из этого не удаляет ваши чаты и настройки.',
+        'Фоновая служба Kouri Harness не запустилась. Попробуйте один из шагов восстановления ниже. Ничто из этого не удаляет ваши чаты и настройки.',
       remoteTitle: 'Требуется вход на удалённый компьютер',
       remoteDescription:
         'Сессия на удалённом компьютере истекла. Войдите снова, чтобы переподключиться. Ничто из этого не удаляет ваши чаты и настройки.',
@@ -84,7 +84,7 @@ export const ruRedesign: RedesignOverlay = {
         'Меняйте настройки в «Настройках» или редактируйте config.yaml командой `hermes config edit` на подключённом компьютере.',
       historyHermes: 'Агент',
       saveLegacyRefused:
-        'Не сохранено: Hermes на этом компьютере не умеет экспортировать скрытую, именованную или не-JSON копию. Обновите Hermes или выполните /save без параметров, чтобы записать исходный JSON на подключённом компьютере.',
+        'Не сохранено: Kouri Harness на этом компьютере не умеет экспортировать скрытую, именованную или не-JSON копию. Обновите Kouri Harness или выполните /save без параметров, чтобы записать исходный JSON на подключённом компьютере.',
       savedOnHost: (path: string) => `Сохранено на подключённом компьютере: ${path}`,
       exportRemote:
         '/export упаковывает агента с подключённого компьютера, а не с этого устройства. Выполните `hermes profile export` на подключённом компьютере.',
@@ -199,13 +199,13 @@ export const ruRedesign: RedesignOverlay = {
       channel: {
         backendTitle: 'Канал обновлений компьютера',
         heldBody: (v: string) =>
-          `Эта сборка новее релиза ${v}, и ваши чаты уже используют её среду выполнения Hermes, которую ${v} не может открыть. Hermes останется на этой сборке до выхода нового релиза.`
+          `Эта сборка новее релиза ${v}, и ваши чаты уже используют её среду выполнения Kouri Harness, которую ${v} не может открыть. Kouri Harness останется на этой сборке до выхода нового релиза.`
       }
     },
     connections: {
       title: 'Зарегистрированные компьютеры',
       intro:
-        'Управляйте этим устройством и всеми компьютерами с Hermes, доступными через удалённые, SSH или Cloud-соединения.',
+        'Управляйте этим устройством и всеми компьютерами с Kouri Harness, доступными через удалённые, SSH или Cloud-соединения.',
       stagedNote:
         'Все компьютеры остаются подключёнными. Агенты, чаты, мессенджеры и регулярные задачи остаются на своих компьютерах, а «Чаты» могут показывать их все сразу.',
       launchModeTitle: 'При запуске возвращаться к «Чатам» на последнем компьютере',
@@ -213,11 +213,11 @@ export const ruRedesign: RedesignOverlay = {
       searchPlaceholder: 'Поиск компьютеров…',
       noSearchResults: 'Компьютеры, подходящие под поиск, не найдены.',
       kindRemote: 'Удалённый компьютер',
-      kindRemoteDesc: 'Компьютер с Hermes, доступный по HTTP(S) — LAN, Tailscale или интернет.',
+      kindRemoteDesc: 'Компьютер с Kouri Harness, доступный по HTTP(S) — LAN, Tailscale или интернет.',
       urlTitle: 'URL компьютера',
       headersTitle: 'Дополнительные заголовки соединения',
       headersDesc:
-        'Отправляются с каждым HTTP- и WebSocket-запросом к этому компьютеру — например, для прокси доступа вроде Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Значения хранятся зашифрованными. Заголовки, которыми управляет Hermes (Authorization, Cookie, Host…), игнорируются.',
+        'Отправляются с каждым HTTP- и WebSocket-запросом к этому компьютеру — например, для прокси доступа вроде Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Значения хранятся зашифрованными. Заголовки, которыми управляет Kouri Harness (Authorization, Cookie, Host…), игнорируются.',
       duplicateUrl: label => `Соединение с этим URL компьютера уже есть («${label}»).`
     },
     gateway: {
@@ -225,34 +225,34 @@ export const ruRedesign: RedesignOverlay = {
       unavailableTitle: 'Настройки компьютера недоступны',
       unavailableDesc: 'IPC-мост приложения не предоставляет настройки компьютера.',
       webappHostDesc:
-        'Webapp всегда работает на компьютере, который её обслуживает. Сохранённые подключения ниже — список этого компьютера, общий с приложением Hermes Desktop; другие компьютеры доступны через этот.',
+        'Webapp всегда работает на компьютере, который её обслуживает. Сохранённые подключения ниже — список этого компьютера, общий с приложением Kouri Harness Desktop; другие компьютеры доступны через этот.',
       webappOauthPaste: {
         description:
-          'Если вкладка входа остановилась на адресе, который не открывается (этот браузер не на компьютере с Hermes), вставьте этот адрес сюда.'
+          'Если вкладка входа остановилась на адресе, который не открывается (этот браузер не на компьютере с Kouri Harness), вставьте этот адрес сюда.'
       },
       webAccess: {
-        pendingOn: 'Сохранено. Hermes откроет доступ к веб-приложению после перезапуска.',
-        pendingOff: 'Выключено, но Hermes продолжает предоставлять доступ к веб-приложению до перезапуска.',
-        unavailableDetail: reason => `Hermes не удалось открыть доступ к веб-приложению: ${reason}`,
+        pendingOn: 'Сохранено. Kouri Harness откроет доступ к веб-приложению после перезапуска.',
+        pendingOff: 'Выключено, но Kouri Harness продолжает предоставлять доступ к веб-приложению до перезапуска.',
+        unavailableDetail: reason => `Kouri Harness не удалось открыть доступ к веб-приложению: ${reason}`,
         restartBusy:
-          'Сохранено. Идёт чат, поэтому Hermes не перезапущен. Когда чат закончится, нажмите «Перезапустить Hermes».',
+          'Сохранено. Идёт чат, поэтому Kouri Harness не перезапущен. Когда чат закончится, нажмите «Перезапустить Kouri Harness».',
         restartFailed:
-          'Сохранено, но Hermes не удалось перезапустить. Нажмите «Перезапустить Hermes», чтобы попробовать снова.',
-        restartFailedBecause: reason => `Не удалось перезапустить Hermes: ${reason}`,
-        startTimedOut: 'Hermes не открыл доступ к веб-приложению за 90 секунд.',
-        stopTimedOut: 'Hermes не прекратил предоставлять доступ к веб-приложению за 90 секунд.',
+          'Сохранено, но Kouri Harness не удалось перезапустить. Нажмите «Перезапустить Kouri Harness», чтобы попробовать снова.',
+        restartFailedBecause: reason => `Не удалось перезапустить Kouri Harness: ${reason}`,
+        startTimedOut: 'Kouri Harness не открыл доступ к веб-приложению за 90 секунд.',
+        stopTimedOut: 'Kouri Harness не прекратил предоставлять доступ к веб-приложению за 90 секунд.',
         startStages: {
-          restarting: 'Перезапускаем Hermes, чтобы открыть веб-приложение.'
+          restarting: 'Перезапускаем Kouri Harness, чтобы открыть веб-приложение.'
         },
-        restartGateway: 'Перезапустить Hermes'
+        restartGateway: 'Перезапустить Kouri Harness'
       },
       title: 'Подключение компьютера',
       intro:
-        'По умолчанию — локальный. Используйте удалённый, когда приложение должно управлять бэкендом Hermes в другом месте. Подключения компьютеров сохраняются на этом устройстве; агенты обнаруживаются на подключённых компьютерах.',
+        'По умолчанию — локальный. Используйте удалённый, когда приложение должно управлять бэкендом Kouri Harness в другом месте. Подключения компьютеров сохраняются на этом устройстве; агенты обнаруживаются на подключённых компьютерах.',
       localTitle: 'Локальный компьютер',
-      localDesc: 'Hermes работает на этом компьютере.',
+      localDesc: 'Kouri Harness работает на этом компьютере.',
       cloudDesc: 'Размещено для вас. Ничего не нужно устанавливать.',
-      remoteDesc: 'Hermes на сервере, которым управляете вы.',
+      remoteDesc: 'Kouri Harness на сервере, которым управляете вы.',
       sshDesc: 'Подключение к компьютеру по SSH.',
       remoteTitle: 'Удалённый компьютер',
       remoteAuthHint:
@@ -266,7 +266,7 @@ export const ruRedesign: RedesignOverlay = {
       authNeedsOauth: provider =>
         `Этот компьютер использует OAuth. Войдите через ${provider}, чтобы авторизовать это приложение.`,
       plainTextConfirmTitle: 'Хранить токен подключения в открытом виде?',
-      diagnosticsDesc: 'Показать desktop.log в файловом менеджере — полезно, если Hermes не запускается.',
+      diagnosticsDesc: 'Показать desktop.log в файловом менеджере — полезно, если Kouri Harness не запускается.',
       incompleteTitle: 'Настройки удалённого компьютера неполные',
       restartingTitle: 'Восстановление подключения к компьютеру',
       savedTitle: 'Настройки компьютера сохранены',
@@ -276,7 +276,7 @@ export const ruRedesign: RedesignOverlay = {
       testFailed: 'Проверка подключения к удалённому компьютеру не удалась',
       applyFailed: 'Не удалось применить настройки компьютера',
       saveFailed: 'Не удалось сохранить настройки компьютера',
-      webappHostTitle: 'Компьютер Hermes',
+      webappHostTitle: 'Компьютер Kouri Harness',
       plainTextConfirmDesc:
         'Служба системного хранилища ключей на этом компьютере не найдена, поэтому токен будет сохранён без шифрования в файле настроек соединения приложения, и его сможет прочитать любой процесс, работающий от вашего имени. Для шифрованного хранилища установите и включите системное хранилище ключей (в Linux — GNOME Keyring или KWallet).'
     },
@@ -353,7 +353,7 @@ export const ruRedesign: RedesignOverlay = {
     plugins: {
       halfAgentIn: (profile: string) => `Агент: ${profile}`,
       autoUpdateTip: (hours: number) =>
-        `Автоматически применять обновления плагинов при проверке Hermes (каждые ${hours} ч). Новый код загружается в новых чатах.`
+        `Автоматически применять обновления плагинов при проверке Kouri Harness (каждые ${hours} ч). Новый код загружается в новых чатах.`
     },
     remotePluginHint:
       'Откройте этого агента на его компьютере, чтобы управлять плагинами. Для установки плагинов используется подключённый компьютер.',
@@ -381,11 +381,11 @@ export const ruRedesign: RedesignOverlay = {
     },
     gatewayRunning: 'Обмен сообщениями работает',
     gatewayStopped: 'Обмен сообщениями остановлен',
-    restartGateway: 'Перезапустить Hermes',
-    gatewayRestartFailed: 'Не удалось перезапустить Hermes.',
-    sharedGatewayRestartTitle: 'Перезапустить Hermes для всех агентов?',
+    restartGateway: 'Перезапустить Kouri Harness',
+    gatewayRestartFailed: 'Не удалось перезапустить Kouri Harness.',
+    sharedGatewayRestartTitle: 'Перезапустить Kouri Harness для всех агентов?',
     sharedGatewayRestartDescription: bots => `Все агенты на этом устройстве переподключатся: ${bots}`,
-    sharedGatewayRestarted: count => `Hermes перезапущен (агентов: ${count})`,
+    sharedGatewayRestarted: count => `Kouri Harness перезапущен (агентов: ${count})`,
     searchPlaceholder: 'Поиск чатов, представлений и действий',
     goToSession: 'Перейти к чату',
     newSessionInProject: project => `Новый чат в ${project}`,
@@ -407,7 +407,7 @@ export const ruRedesign: RedesignOverlay = {
     exportSession: 'Экспортировать чат',
     deleteSession: 'Удалить чат',
     noSessions: 'Чатов пока нет.',
-    hermesActiveSessions: (version, count) => `Hermes ${version} · Активные чаты: ${count}`,
+    hermesActiveSessions: (version, count) => `Kouri Harness ${version} · Активные чаты: ${count}`,
     statSessions: 'Чаты',
     maintenance: {
       backupDesc: 'Сжатие конфигурации, памяти, навыков и чатов в zip',
@@ -418,23 +418,23 @@ export const ruRedesign: RedesignOverlay = {
     states: {
       gateway_stopped: 'Обмен сообщениями остановлен'
     },
-    hintPendingRestart: 'Перезапустите Hermes из строки состояния, чтобы применить это изменение.',
-    sharedListenerUrl: 'Обслуживается общим слушателем Hermes по адресу',
-    hintGatewayStopped: 'Запустите Hermes из строки состояния для подключения.',
+    hintPendingRestart: 'Перезапустите Kouri Harness из строки состояния, чтобы применить это изменение.',
+    sharedListenerUrl: 'Обслуживается общим слушателем Kouri Harness по адресу',
+    hintGatewayStopped: 'Запустите Kouri Harness из строки состояния для подключения.',
     gatewayStopped: 'Обмен сообщениями остановлен',
-    restartToApply: 'Это изменение вступит в силу после перезапуска Hermes.',
-    restartToReconnect: 'Новые учётные данные вступят в силу после перезапуска Hermes.',
-    appliedLive: 'Применено к работающему Hermes.',
-    connectingLive: 'Hermes подключается с новыми учётными данными.',
-    restartNeeded: 'Сохранено. Перезапустите Hermes, чтобы применить новые настройки.',
-    restartFailedManual: 'Не удалось перезапустить Hermes — перезапустите его вручную и проверьте журналы.',
+    restartToApply: 'Это изменение вступит в силу после перезапуска Kouri Harness.',
+    restartToReconnect: 'Новые учётные данные вступят в силу после перезапуска Kouri Harness.',
+    appliedLive: 'Применено к работающему Kouri Harness.',
+    connectingLive: 'Kouri Harness подключается с новыми учётными данными.',
+    restartNeeded: 'Сохранено. Перезапустите Kouri Harness, чтобы применить новые настройки.',
+    restartFailedManual: 'Не удалось перезапустить Kouri Harness — перезапустите его вручную и проверьте журналы.',
     relayLink: {
       managedNote: (platform: string) =>
-        `На этом экземпляре сообщения идут через Team Gateway, поэтому Hermes отключает прямое подключение ${platform} при каждом запуске. Чтобы использовать его вместе с ретранслятором, задайте GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true в окружении Hermes (прямое подключение не даёт экземпляру масштабироваться до нуля и может доставлять сообщения дважды).`
+        `На этом экземпляре сообщения идут через Team Gateway, поэтому Kouri Harness отключает прямое подключение ${platform} при каждом запуске. Чтобы использовать его вместе с ретранслятором, задайте GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true в окружении Kouri Harness (прямое подключение не даёт экземпляру масштабироваться до нуля и может доставлять сообщения дважды).`
     },
     telegramQr: {
-      savedRestarting: 'Telegram сохранён; Hermes перезапускается…',
-      savedRestartFailed: detail => `Telegram сохранён; перезапуск Hermes не удался${detail}`
+      savedRestarting: 'Telegram сохранён; Kouri Harness перезапускается…',
+      savedRestartFailed: detail => `Telegram сохранён; перезапуск Kouri Harness не удался${detail}`
     },
     fieldCopy: {
       DISCORD_HOME_CHANNEL: {
@@ -447,12 +447,12 @@ export const ruRedesign: RedesignOverlay = {
   },
   webhooks: {
     disabledBody:
-      'Вебхуки — это отдельная платформа Hermes. Включите их здесь, чтобы принимать входящие HTTP-события; чат-каналы нужны только когда подписка доставляет в Telegram, Discord, Slack или другой канал.',
-    restarting: 'Перезапуск Hermes...',
-    restartNeeded: 'Вебхуки включены, но Hermes всё ещё нужно перезапустить, чтобы приёмник заработал.',
-    restartGateway: 'Перезапустить Hermes',
-    restartFailed: detail => `Не удалось перезапустить Hermes${detail}`,
-    enabledRestarting: 'Вебхуки включены; Hermes перезапускается...'
+      'Вебхуки — это отдельная платформа Kouri Harness. Включите их здесь, чтобы принимать входящие HTTP-события; чат-каналы нужны только когда подписка доставляет в Telegram, Discord, Slack или другой канал.',
+    restarting: 'Перезапуск Kouri Harness...',
+    restartNeeded: 'Вебхуки включены, но Kouri Harness всё ещё нужно перезапустить, чтобы приёмник заработал.',
+    restartGateway: 'Перезапустить Kouri Harness',
+    restartFailed: detail => `Не удалось перезапустить Kouri Harness${detail}`,
+    enabledRestarting: 'Вебхуки включены; Kouri Harness перезапускается...'
   },
   profiles: {
     close: 'Закрыть агентов',
@@ -468,13 +468,13 @@ export const ruRedesign: RedesignOverlay = {
     failedImport: 'Не удалось импортировать агента',
     failedExport: 'Не удалось экспортировать агента',
     exportNeedsHost: name =>
-      `Браузер не может сохранить архив агента. На компьютере с Hermes выполните: hermes profile export ${name}`,
+      `Браузер не может сохранить архив агента. На компьютере с Kouri Harness выполните: hermes profile export ${name}`,
     allProfiles: 'Все агенты',
     showAllProfiles: 'Показать всех агентов',
     manageProfiles: 'Управлять агентами…',
     connectGateway: 'Управлять компьютерами…',
     defaultProfile: 'Агент по умолчанию',
-    defaultDescription: 'Используется при запуске Hermes и для новых чатов. Агенты существующих чатов не меняются.',
+    defaultDescription: 'Используется при запуске Kouri Harness и для новых чатов. Агенты существующих чатов не меняются.',
     failedSetDefault: 'Не удалось установить агента по умолчанию',
     noProfiles: 'Агентов пока нет.',
     selectPrompt: 'Выберите агента, чтобы посмотреть его детали.',
@@ -502,9 +502,9 @@ export const ruRedesign: RedesignOverlay = {
     failedCreate: 'Не удалось создать агента',
     failedRename: 'Не удалось переименовать агента',
     fleet: {
-      localDevice: 'Это устройство (локальный бэкенд — установит Hermes, если его нет, иначе откроет новый чат)',
+      localDevice: 'Это устройство (локальный бэкенд — установит Kouri Harness, если его нет, иначе откроет новый чат)',
       installDeviceDesc:
-        'Hermes будет установлен локально, затем откроется новый чат на этом компьютере. Установка не начнётся, пока вы не подтвердите.'
+        'Kouri Harness будет установлен локально, затем откроется новый чат на этом компьютере. Установка не начнётся, пока вы не подтвердите.'
     }
   },
   cron: {
@@ -618,7 +618,7 @@ export const ruRedesign: RedesignOverlay = {
     },
     attachUrlDesc: 'Агент загрузит страницу и добавит её как контекст для этого хода.',
     queueLostDiscardTip:
-      'Hermes перезапустился посреди хода и не может его завершить. Отбросьте его, чтобы очередь продолжилась.',
+      'Kouri Harness перезапустился посреди хода и не может его завершить. Отбросьте его, чтобы очередь продолжилась.',
     newSessionPlaceholders: [
       'Что будем делать?',
       'Дайте агенту задачу',
@@ -647,23 +647,23 @@ export const ruRedesign: RedesignOverlay = {
   },
   updates: {
     bundleOutOfSyncDesc:
-      'Рантайм Hermes обновлён, но само приложение — ещё старая сборка: новые функции интерфейса (например, режим агента) не появятся до обновления. Запустите обновление ниже, чтобы пересобрать приложение. Если предупреждение не исчезнет, переустановите с последнего установщика.',
+      'Рантайм Kouri Harness обновлён, но само приложение — ещё старая сборка: новые функции интерфейса (например, режим агента) не появятся до обновления. Запустите обновление ниже, чтобы пересобрать приложение. Если предупреждение не исчезнет, переустановите с последнего установщика.',
     applyStatus: {
       noReturn:
-        'Бэкенд не вернулся в сеть. Обновление могло не завершиться — проверьте компьютер, на котором работает Hermes.'
+        'Бэкенд не вернулся в сеть. Обновление могло не завершиться — проверьте компьютер, на котором работает Kouri Harness.'
     }
   },
   install: {
     setupChoiceDesc:
-      'Подключите это приложение к компьютеру, на котором уже работает Hermes, или установите Hermes локально на этот компьютер.',
-    remoteSetupDesc: 'Введите URL вашего компьютера. Hermes Desktop определит, нужен токен или вход через браузер.',
+      'Подключите это приложение к компьютеру, на котором уже работает Kouri Harness, или установите Kouri Harness локально на этот компьютер.',
+    remoteSetupDesc: 'Введите URL вашего компьютера. Kouri Harness Desktop определит, нужен токен или вход через браузер.',
     remoteUrlTitle: 'URL компьютера',
-    remoteUrlDesc: 'Используйте базовый URL Hermes на компьютере, включая https:// для удалённых подключений.',
+    remoteUrlDesc: 'Используйте базовый URL Kouri Harness на компьютере, включая https:// для удалённых подключений.',
     probing: 'Определяем способ аутентификации на компьютере...',
-    probeError: 'Не удалось подключиться к этому компьютеру с Hermes.',
+    probeError: 'Не удалось подключиться к этому компьютеру с Kouri Harness.',
     authNeedsOauth: provider => `Сначала войдите через ${provider}, чтобы проверить подключение к этому компьютеру.`,
     enterUrlFirst: 'Сначала введите URL компьютера.',
-    tokenDesc: 'Вставьте сессионный токен из файла .env Hermes на удалённом компьютере.',
+    tokenDesc: 'Вставьте сессионный токен из файла .env Kouri Harness на удалённом компьютере.',
     incompleteSignInTest: 'Войдите, чтобы проверить подключение с OAuth-защитой к этому компьютеру.',
     incompleteTokenTest: 'Введите сессионный токен, чтобы проверить подключение к этому компьютеру.',
     connectExistingDesc:
@@ -684,10 +684,10 @@ export const ruRedesign: RedesignOverlay = {
       gateway: 'Компьютер',
       reconnectGateway: 'Переподключить компьютер',
       machineSettings: 'Компьютеры',
-      restartTitle: 'Перезапустить Hermes на этом компьютере?',
+      restartTitle: 'Перезапустить Kouri Harness на этом компьютере?',
       switchToMachine: 'Переключиться на этот компьютер',
       restartBody:
-        'Выполняющиеся ответы на этом компьютере остановятся. Через несколько секунд Hermes вернётся и переподключится сам.'
+        'Выполняющиеся ответы на этом компьютере остановятся. Через несколько секунд Kouri Harness вернётся и переподключится сам.'
     },
     approvalMode: {
       perProfile: 'Для каждого агента',
@@ -696,7 +696,7 @@ export const ruRedesign: RedesignOverlay = {
     statusbar: {
       gateway: 'Компьютер',
       messagingStopped: 'обмен сообщениями остановлен',
-      gatewayRestarting: 'перезапуск Hermes…',
+      gatewayRestarting: 'перезапуск Kouri Harness…',
       gatewayTitle: 'Компьютер',
       cron: 'Регулярные задачи',
       openCron: 'Открыть регулярные задачи',
@@ -710,7 +710,7 @@ export const ruRedesign: RedesignOverlay = {
       'Компьютер, на котором работал этот терминал, удалён, поэтому терминал нельзя открыть снова. Закройте эту вкладку.',
     terminalGatewayNoShellBody:
       'На этом компьютере нет доступа к оболочке, поэтому терминал нельзя открыть снова. Закройте эту вкладку.',
-    terminalGatewayTooOldBody: 'Hermes на этом компьютере слишком старый для удалённых терминалов. Обновите там Hermes и откройте новый терминал.',
+    terminalGatewayTooOldBody: 'Kouri Harness на этом компьютере слишком старый для удалённых терминалов. Обновите там Kouri Harness и откройте новый терминал.',
     terminalGatewayUnresolvedBody: 'Desktop не смог загрузить сохранённые компьютеры, поэтому этот терминал пока не может открыться. Он откроется, как только они загрузятся.'
   },
   preview: {
@@ -758,19 +758,19 @@ export const ruRedesign: RedesignOverlay = {
     },
     approval: {
       access: {
-        alwaysDescription: 'Папка добавляется в песочницу этого агента. Hermes больше не спросит о ней ни в одном чате.'
+        alwaysDescription: 'Папка добавляется в песочницу этого агента. Kouri Harness больше не спросит о ней ни в одном чате.'
       },
       network: {
         alwaysDescription:
-          'Сайт добавляется в разрешённые сайты этого агента. Hermes больше не спросит о нём ни в одном чате.'
+          'Сайт добавляется в разрешённые сайты этого агента. Kouri Harness больше не спросит о нём ни в одном чате.'
       },
-      gatewayDisconnected: 'Hermes не подключён',
+      gatewayDisconnected: 'Kouri Harness не подключён',
       alwaysDescription: pattern =>
         `Это добавит паттерн «${pattern}» в ваш постоянный список разрешений (~/.hermes/config.yaml). Агент больше не будет спрашивать о подобных командах — ни в этом чате, ни в будущих.`,
       allowSession: 'Разрешить в этом чате'
     },
     clarify: {
-      gatewayDisconnected: 'Hermes не подключён'
+      gatewayDisconnected: 'Kouri Harness не подключён'
     },
     themePicker: {
       basicDetail: 'Для общения с агентом.'
@@ -779,7 +779,7 @@ export const ruRedesign: RedesignOverlay = {
       targetProfile: profile => `Установка для вашего агента ${profile}`
     },
     mcpSetup: {
-      gatewayDisconnected: 'Hermes не подключён',
+      gatewayDisconnected: 'Kouri Harness не подключён',
       reloadFailed: 'Сервер сохранён, но перезагрузка MCP-инструментов не удалась — они загрузятся в следующем чате'
     },
     tool: {
@@ -811,7 +811,7 @@ export const ruRedesign: RedesignOverlay = {
     }
   },
   prompts: {
-    gatewayDisconnected: 'Hermes не подключён',
+    gatewayDisconnected: 'Kouri Harness не подключён',
     sudoInstallDesc:
       'Нужен ваш пароль sudo, чтобы установить пакеты экрана агента (TigerVNC + Xfce) на подключённом компьютере. Он отправляется только на этот компьютер.',
     secretDesc: 'Агенту нужны учётные данные, чтобы продолжить.',
@@ -826,11 +826,11 @@ export const ruRedesign: RedesignOverlay = {
     newChatsProfile: name => `Новые чаты будут использовать агента ${name}.`,
     setProfileFailed: 'Не удалось выбрать агента',
     resumeStrandedBody:
-      'Соединение с этим чатом оборвалось, и автоматические повторные попытки исчерпаны. Проверьте, что Hermes работает на компьютере, и попробуйте снова.',
+      'Соединение с этим чатом оборвалось, и автоматические повторные попытки исчерпаны. Проверьте, что Kouri Harness работает на компьютере, и попробуйте снова.',
     poolSlotTimeoutBody:
       'Все слоты локальных бэкендов агентов заняты. Увеличьте лимит готовых бэкендов агентов в «Настройки» → «Дополнительно» или повторите попытку после освобождения неактивного бэкенда.',
     handoff: {
-      timedOut: 'Превышено время ожидания Hermes. Выполняется ли `hermes gateway`?'
+      timedOut: 'Превышено время ожидания Kouri Harness. Выполняется ли `hermes gateway`?'
     },
     sessionUnavailable: 'Чат недоступен',
     createSessionFailed: 'Не удалось создать новый чат',
@@ -854,7 +854,7 @@ export const ruRedesign: RedesignOverlay = {
     emptyHelp: 'Здесь появятся чаты Claude Code и Codex с этого компьютера.',
     searchHelp: 'Попробуйте другой заголовок или папку либо загрузите ещё чаты.',
     more: 'Загрузить ещё чаты',
-    chooseHelp: 'Выберите чат, чтобы прочитать историю перед импортом в Hermes.'
+    chooseHelp: 'Выберите чат, чтобы прочитать историю перед импортом в Kouri Harness.'
   },
   titlebar: {
     searchTitle: 'Поиск чатов, видов и действий',

@@ -14,8 +14,8 @@ import { zhHantConnectors } from './zh-hant_connectors'
 import { zhHantDiagnostics } from './zh-hant_diagnostics'
 import { zhHantFirstRun } from './zh-hant_first_run'
 import { zhHantInbox } from './zh-hant_inbox'
-import { zhHantSettings } from './zh-hant_settings'
 import { zhHantLinkSync } from './zh-hant_link_sync'
+import { zhHantSettings } from './zh-hant_settings'
 
 export const zhHantOverrides = {
   githubPrLink: {

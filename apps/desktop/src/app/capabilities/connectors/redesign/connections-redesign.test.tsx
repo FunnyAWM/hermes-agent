@@ -546,7 +546,7 @@ describe('ConnectionSheet', () => {
 
     await openAccountMenu()
     const confirm = screen.getByRole('alertdialog', { name: 'Remove “Work”?' })
-    expect(confirm.textContent).toContain('Disconnecting deletes nothing in Hermes')
+    expect(confirm.textContent).toContain('Disconnecting deletes nothing in Kouri Harness')
     fireEvent.click(within(confirm).getByRole('button', { name: 'Remove' }))
 
     expect(onRemoveAccount).toHaveBeenCalledWith(WORK)
@@ -568,7 +568,7 @@ describe('ConnectionSheet', () => {
     expect(within(alert).getByRole('button', { name: 'Try again' })).toBeTruthy()
   })
 
-  it('names every account a disconnect signs out, says Hermes deletes nothing, and offers removing just one', () => {
+  it('names every account a disconnect signs out, says Kouri Harness deletes nothing, and offers removing just one', () => {
     const personal: AccountRow = { ...WORK, active: false, alias: 'Personal', connection_id: 'ca_personal' }
     const onDisconnectApp = vi.fn(ok)
     renderSheet({
@@ -580,7 +580,7 @@ describe('ConnectionSheet', () => {
 
     const confirm = screen.getByRole('alertdialog', { name: 'Disconnect Gmail?' })
     expect(confirm.textContent).toContain('Accounts that stop working: “Work” and “Personal”.')
-    expect(confirm.textContent).toContain('Disconnecting deletes nothing in Hermes')
+    expect(confirm.textContent).toContain('Disconnecting deletes nothing in Kouri Harness')
     expect(confirm.textContent).not.toMatch(/erased|wiped|history (is|was) deleted/i)
 
     fireEvent.click(within(confirm).getByRole('button', { name: 'Remove one account instead' }))

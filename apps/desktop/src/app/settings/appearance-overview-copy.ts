@@ -18,7 +18,7 @@ interface AppearanceOverviewCopy {
 
 const COPY: Record<BundledLocale, AppearanceOverviewCopy> = {
   en: {
-    intro: 'Choose how Hermes looks. Every appearance setting is on this page.',
+    intro: 'Choose how Kouri Harness looks. Every appearance setting is on this page.',
     reading: 'Reading & display',
     size: 'Text size',
     sizeDescription: 'Scales chat text and the composer.',
@@ -32,7 +32,7 @@ const COPY: Record<BundledLocale, AppearanceOverviewCopy> = {
     switchToPortal: 'Switch to Portal'
   },
   zh: {
-    intro: '选择 Hermes 的外观。所有外观设置都在此页面上。',
+    intro: '选择 Kouri Harness 的外观。所有外观设置都在此页面上。',
     reading: '阅读与显示', size: '文字大小',
     sizeDescription: '调整对话文字和消息输入框的大小。',
     defaultBadge: '默认',
@@ -44,7 +44,7 @@ const COPY: Record<BundledLocale, AppearanceOverviewCopy> = {
     switchToPortal: '切换到 Portal'
   },
   'zh-hant': {
-    intro: '選擇 Hermes 的外觀。所有外觀設定都在此頁面上。',
+    intro: '選擇 Kouri Harness 的外觀。所有外觀設定都在此頁面上。',
     reading: '閱讀與顯示', size: '文字大小',
     sizeDescription: '調整對話文字和訊息輸入框的大小。',
     defaultBadge: '預設',
@@ -56,7 +56,7 @@ const COPY: Record<BundledLocale, AppearanceOverviewCopy> = {
     switchToPortal: '切換到 Portal'
   },
   ja: {
-    intro: 'Hermes の外観を選びます。外観の設定はすべてこのページにあります。',
+    intro: 'Kouri Harness の外観を選びます。外観の設定はすべてこのページにあります。',
     reading: '文字と表示', size: '文字サイズ',
     sizeDescription: 'チャットと入力欄の文字サイズを変更します。',
     defaultBadge: '標準',
@@ -68,7 +68,7 @@ const COPY: Record<BundledLocale, AppearanceOverviewCopy> = {
     switchToPortal: 'Portal に切り替える'
   },
   ar: {
-    intro: 'اختر مظهر Hermes. كل إعدادات المظهر في هذه الصفحة.',
+    intro: 'اختر مظهر Kouri Harness. كل إعدادات المظهر في هذه الصفحة.',
     reading: 'القراءة والعرض', size: 'حجم النص',
     sizeDescription: 'يضبط حجم نص المحادثة ومحرر الرسائل.',
     defaultBadge: 'افتراضي',
@@ -80,7 +80,7 @@ const COPY: Record<BundledLocale, AppearanceOverviewCopy> = {
     switchToPortal: 'التبديل إلى Portal'
   },
   ru: {
-    intro: 'Выберите внешний вид Hermes. Все параметры оформления — на этой странице.',
+    intro: 'Выберите внешний вид Kouri Harness. Все параметры оформления — на этой странице.',
     reading: 'Чтение и отображение', size: 'Размер текста',
     sizeDescription: 'Изменяет размер текста чата и поля ввода.',
     defaultBadge: 'Стандартный',
@@ -92,7 +92,7 @@ const COPY: Record<BundledLocale, AppearanceOverviewCopy> = {
     switchToPortal: 'Переключиться на Portal'
   },
   fr: {
-    intro: 'Choisissez l’apparence de Hermes. Tous les réglages d’apparence sont sur cette page.',
+    intro: 'Choisissez l’apparence de Kouri Harness. Tous les réglages d’apparence sont sur cette page.',
     reading: 'Lecture et affichage', size: 'Taille du texte',
     sizeDescription: 'Ajuste le texte des conversations et de la saisie.',
     defaultBadge: 'Par défaut',
@@ -104,7 +104,7 @@ const COPY: Record<BundledLocale, AppearanceOverviewCopy> = {
     switchToPortal: 'Passer à Portal'
   },
   de: {
-    intro: 'Wähle das Aussehen von Hermes. Alle Darstellungsoptionen findest du auf dieser Seite.',
+    intro: 'Wähle das Aussehen von Kouri Harness. Alle Darstellungsoptionen findest du auf dieser Seite.',
     reading: 'Lesen und Anzeige', size: 'Textgröße',
     sizeDescription: 'Skaliert den Chattext und die Nachrichteneingabe.',
     defaultBadge: 'Standard',
@@ -116,7 +116,7 @@ const COPY: Record<BundledLocale, AppearanceOverviewCopy> = {
     switchToPortal: 'Zu Portal wechseln'
   },
   es: {
-    intro: 'Elige el aspecto de Hermes. Todos los ajustes de apariencia están en esta página.',
+    intro: 'Elige el aspecto de Kouri Harness. Todos los ajustes de apariencia están en esta página.',
     reading: 'Lectura y visualización', size: 'Tamaño del texto',
     sizeDescription: 'Ajusta el texto del chat y del editor de mensajes.',
     defaultBadge: 'Predeterminado',

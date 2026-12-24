@@ -32,7 +32,7 @@ interface ScreenInstallCardProps {
 }
 
 /**
- * The pane for a host without the screen packages. Hermes Cloud ships Screen in the image of
+ * The pane for a host without the screen packages. Kouri Harness Cloud ships Screen in the image of
  * its larger sizes; a smaller bot's image leaves it out, and packages installed by hand would
  * not survive the next update, so only a self-managed host is offered the install.
  */

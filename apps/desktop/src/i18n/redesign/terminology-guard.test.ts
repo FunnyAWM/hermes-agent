@@ -148,6 +148,39 @@ const REDESIGN_KEEPS: Record<string, string> = {
     'messaging.relayLink.managed',
     'messaging.relayLink.managedNote'
   ),
+  // Fork-added settings/copy keys outside the redesign vocabulary (sandbox profiles, conversation
+  // windows, Kouri Harness Link, shared-profile notice): classic labels name the profile/session on purpose.
+  ...keep(
+    'fork-added copy outside the redesign vocabulary',
+    'notifications.sharedProfileWarning',
+    'settings.fieldLabels.context.sessionWindowTurns',
+    'settings.fieldDescriptions.terminal.sandbox.enabled',
+    'settings.fieldDescriptions.terminal.sandbox.escalation',
+    'settings.fieldDescriptions.terminal.sandbox.backend',
+    'settings.fieldDescriptions.context.sessionWindowTurns',
+    'settings.fieldDescriptions.context.frozenWindowTurns',
+    'settings.gateway.cloudSignedInDesc',
+    'settings.gateway.cloudSavedTitle',
+    'settings.gateway.cloudSavedDesc',
+    'settings.gateway.cloudUseSaved',
+    'settings.gateway.cloudSignedOutMessage',
+    'settings.sandboxProfiles.title',
+    'settings.sandboxProfiles.activeTitle',
+    'settings.sandboxProfiles.activeDesc',
+    'settings.sandboxProfiles.profileName',
+    'settings.sandboxProfiles.addProfile',
+    'settings.sandboxProfiles.deleteProfile',
+    'settings.sandboxProfiles.readDirectoriesDesc',
+    'settings.sandboxProfiles.writeDirectoriesDesc',
+    'settings.sandboxProfiles.policy.allowedHostsDesc',
+    'settings.sandboxProfiles.policy.allowedCidrsDesc',
+    'settings.sandboxProfiles.policy.allowedSecretsDesc',
+    'composer.sandboxProfile',
+    'composer.sandboxProfileHint',
+    'composer.sandboxProfileSaveFailed',
+    'composer.sandboxProfileFullAccessDesc',
+    'linkSync.notPairedDesc'
+  ),
   // A routine HAS a schedule; "cron" names the expression syntax its input accepts.
   ...keep(
     'cron expression syntax',
@@ -223,6 +256,8 @@ const REDESIGN_TERMS = /\b(routines?|library|machines?)\b/i
 
 /** Classic keys whose `main` wording already used one of those words, in another sense. */
 const CLASSIC_KEEPS: Record<string, string> = {
+  'settings.sandboxProfiles.fullAccess.description': 'a computer ("runs commands on this machine")',
+  'composer.sandboxProfileFullAccessDesc': 'a computer ("anywhere on the machine")',
   'settings.localModels.sideloadAlreadyPresent': "a local model already downloaded ('in your library')",
   // `main` says "machine" for a computer (this one, or the one a backend runs on), never for a gateway.
   ...keep(

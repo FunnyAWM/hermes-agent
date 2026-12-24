@@ -41,7 +41,7 @@ export interface DiscoveryCopy {
   updateItem: { title: string; description: string; action: string }
   /** A routine finished with a result: the card's title is the routine's name, this its line. */
   routineResult: { description: (agent: string, when: string) => string; action: string }
-  /** Hermes Mobile is out. The Cloud lines show only to a person on a paid Nous Portal plan. */
+  /** Kouri Harness Mobile is out. The Cloud lines show only to a person on a paid Nous Portal plan. */
   mobileApp: {
     title: string
     description: string
@@ -96,36 +96,36 @@ const en: DiscoveryCopy = {
     unread: 'Unread',
     notifications: count => `${count} ${count === 1 ? 'notification' : 'notifications'}`,
     appUpdates: 'App updates',
-    fromHermes: 'From Hermes',
+    fromHermes: 'From Kouri Harness',
     opensInNewTab: 'opens in a new tab',
     openIntroduction: 'Open introduction'
   },
   renameItem: {
-    title: 'Hermes got a new look',
+    title: 'Kouri Harness got a new look',
     description: 'See the new names and where your work lives',
     action: 'Open'
   },
   updateItem: { title: 'Update available', description: 'Install when you’re ready', action: 'Update' },
   routineResult: { description: (agent, when) => `${agent} · finished ${when}`, action: 'Open' },
   mobileApp: {
-    title: 'Hermes on your phone',
+    title: 'Kouri Harness on your phone',
     description: 'Scan with your phone camera to get the app for iOS or Android.',
     action: 'Get the app',
-    cloudDescription: 'Chat with your agents from your phone. Your plan includes Hermes Cloud: copy your agents there and they’re always on, ready in the app.',
-    cloudAction: 'Transfer your agents to Hermes Cloud',
-    qrLabel: 'QR code to download the Hermes mobile app'
+    cloudDescription: 'Chat with your agents from your phone. Your plan includes Kouri Harness Cloud: copy your agents there and they’re always on, ready in the app.',
+    cloudAction: 'Transfer your agents to Kouri Harness Cloud',
+    qrLabel: 'QR code to download the Kouri Harness mobile app'
   },
   newVersion: {
     eyebrow: 'Update ready',
-    title: 'A new version of Hermes is ready',
+    title: 'A new version of Kouri Harness is ready',
     description: 'It loads when you start a new chat. Nothing you’re doing is lost.',
-    notice: 'A new Hermes is ready. It loads when you start a new chat.',
+    notice: 'A new Kouri Harness is ready. It loads when you start a new chat.',
     refresh: 'Refresh now',
     later: 'Later'
   },
   renameSplash: {
     eyebrow: 'Welcome back / What moved',
-    title: 'Hermes got a new look',
+    title: 'Kouri Harness got a new look',
     subtitle: 'New names, familiar concepts. Select a row to find its new home.',
     listLabel: 'What was renamed',
     renamed: (classic, current) => `${classic}, now ${current}`,
@@ -162,36 +162,36 @@ const fr: DiscoveryCopy = {
     unread: 'Non lu',
     notifications: count => `${count} notification${count === 1 ? '' : 's'}`,
     appUpdates: 'Mises à jour de l’app',
-    fromHermes: 'De Hermes',
+    fromHermes: 'De Kouri Harness',
     opensInNewTab: 's’ouvre dans un nouvel onglet',
     openIntroduction: 'Ouvrir la présentation'
   },
   renameItem: {
-    title: 'Hermes fait peau neuve',
+    title: 'Kouri Harness fait peau neuve',
     description: 'Voyez les nouveaux noms et où se trouve votre travail',
     action: 'Ouvrir'
   },
   updateItem: { title: 'Mise à jour disponible', description: 'Installez quand vous voulez', action: 'Mettre à jour' },
   routineResult: { description: (agent, when) => `${agent} · terminé ${when}`, action: 'Ouvrir' },
   mobileApp: {
-    title: 'Hermes sur votre téléphone',
+    title: 'Kouri Harness sur votre téléphone',
     description: 'Scannez avec l’appareil photo de votre téléphone pour obtenir l’app pour iOS ou Android.',
     action: 'Obtenir l’app',
-    cloudDescription: 'Discutez avec vos agents depuis votre téléphone. Votre abonnement inclut Hermes Cloud : copiez-y vos agents, ils restent toujours actifs, prêts dans l’app.',
-    cloudAction: 'Transférer vos agents vers Hermes Cloud',
-    qrLabel: 'Code QR pour télécharger l’app mobile Hermes'
+    cloudDescription: 'Discutez avec vos agents depuis votre téléphone. Votre abonnement inclut Kouri Harness Cloud : copiez-y vos agents, ils restent toujours actifs, prêts dans l’app.',
+    cloudAction: 'Transférer vos agents vers Kouri Harness Cloud',
+    qrLabel: 'Code QR pour télécharger l’app mobile Kouri Harness'
   },
   newVersion: {
     eyebrow: 'Mise à jour prête',
-    title: 'Une nouvelle version de Hermes est prête',
+    title: 'Une nouvelle version de Kouri Harness est prête',
     description: 'Elle se charge quand vous lancez une nouvelle discussion. Rien de ce que vous faites n’est perdu.',
-    notice: 'Une nouvelle version de Hermes est prête. Elle se charge quand vous lancez une nouvelle discussion.',
+    notice: 'Une nouvelle version de Kouri Harness est prête. Elle se charge quand vous lancez une nouvelle discussion.',
     refresh: 'Actualiser',
     later: 'Plus tard'
   },
   renameSplash: {
     eyebrow: 'Bon retour / Ce qui a changé',
-    title: 'Hermes fait peau neuve',
+    title: 'Kouri Harness fait peau neuve',
     subtitle: 'Nouveaux noms, concepts familiers. Choisissez une ligne pour trouver sa nouvelle place.',
     listLabel: 'Ce qui a été renommé',
     renamed: (classic, current) => `${classic}, désormais ${current}`,
@@ -228,36 +228,36 @@ const de: DiscoveryCopy = {
     unread: 'Ungelesen',
     notifications: count => `${count} Benachrichtigung${count === 1 ? '' : 'en'}`,
     appUpdates: 'App-Updates',
-    fromHermes: 'Von Hermes',
+    fromHermes: 'Von Kouri Harness',
     opensInNewTab: 'öffnet in einem neuen Tab',
     openIntroduction: 'Einführung öffnen'
   },
   renameItem: {
-    title: 'Hermes sieht jetzt neu aus',
+    title: 'Kouri Harness sieht jetzt neu aus',
     description: 'Sieh dir die neuen Namen an und wo deine Arbeit liegt',
     action: 'Öffnen'
   },
   updateItem: { title: 'Update verfügbar', description: 'Installier es, wann du willst', action: 'Aktualisieren' },
   routineResult: { description: (agent, when) => `${agent} · fertig ${when}`, action: 'Öffnen' },
   mobileApp: {
-    title: 'Hermes auf deinem Handy',
+    title: 'Kouri Harness auf deinem Handy',
     description: 'Scanne mit der Kamera deines Handys, um die App für iOS oder Android zu holen.',
     action: 'App holen',
-    cloudDescription: 'Chatte mit deinen Agenten auf deinem Handy. Dein Tarif enthält Hermes Cloud: Kopiere deine Agenten dorthin, dann sind sie immer an und in der App bereit.',
-    cloudAction: 'Agenten in die Hermes Cloud übertragen',
-    qrLabel: 'QR-Code zum Herunterladen der Hermes Mobile App'
+    cloudDescription: 'Chatte mit deinen Agenten auf deinem Handy. Dein Tarif enthält Kouri Harness Cloud: Kopiere deine Agenten dorthin, dann sind sie immer an und in der App bereit.',
+    cloudAction: 'Agenten in die Kouri Harness Cloud übertragen',
+    qrLabel: 'QR-Code zum Herunterladen der Kouri Harness Mobile App'
   },
   newVersion: {
     eyebrow: 'Update bereit',
-    title: 'Eine neue Version von Hermes ist bereit',
+    title: 'Eine neue Version von Kouri Harness ist bereit',
     description: 'Sie lädt, wenn du einen neuen Chat startest. Nichts, woran du arbeitest, geht verloren.',
-    notice: 'Eine neue Version von Hermes ist bereit. Sie lädt, wenn du einen neuen Chat startest.',
+    notice: 'Eine neue Version von Kouri Harness ist bereit. Sie lädt, wenn du einen neuen Chat startest.',
     refresh: 'Jetzt neu laden',
     later: 'Später'
   },
   renameSplash: {
     eyebrow: 'Willkommen zurück / Was sich geändert hat',
-    title: 'Hermes sieht jetzt neu aus',
+    title: 'Kouri Harness sieht jetzt neu aus',
     subtitle: 'Neue Namen, vertraute Konzepte. Wähl eine Zeile, um zu sehen, wo sie jetzt liegt.',
     listLabel: 'Was umbenannt wurde',
     renamed: (classic, current) => `${classic}, jetzt ${current}`,
@@ -294,36 +294,36 @@ const es: DiscoveryCopy = {
     unread: 'No leído',
     notifications: count => `${count} ${count === 1 ? 'notificación' : 'notificaciones'}`,
     appUpdates: 'Actualizaciones de la app',
-    fromHermes: 'De Hermes',
+    fromHermes: 'De Kouri Harness',
     opensInNewTab: 'se abre en una pestaña nueva',
     openIntroduction: 'Abrir la presentación'
   },
   renameItem: {
-    title: 'Hermes tiene un nuevo aspecto',
+    title: 'Kouri Harness tiene un nuevo aspecto',
     description: 'Mira los nuevos nombres y dónde está tu trabajo',
     action: 'Abrir'
   },
   updateItem: { title: 'Actualización disponible', description: 'Instálala cuando quieras', action: 'Actualizar' },
   routineResult: { description: (agent, when) => `${agent} · terminado ${when}`, action: 'Abrir' },
   mobileApp: {
-    title: 'Hermes en tu teléfono',
+    title: 'Kouri Harness en tu teléfono',
     description: 'Escanea con la cámara de tu teléfono para obtener la app para iOS o Android.',
     action: 'Obtener la app',
-    cloudDescription: 'Chatea con tus agentes desde tu teléfono. Tu plan incluye Hermes Cloud: copia allí tus agentes y estarán siempre activos, listos en la app.',
-    cloudAction: 'Transferir tus agentes a Hermes Cloud',
-    qrLabel: 'Código QR para descargar la app móvil de Hermes'
+    cloudDescription: 'Chatea con tus agentes desde tu teléfono. Tu plan incluye Kouri Harness Cloud: copia allí tus agentes y estarán siempre activos, listos en la app.',
+    cloudAction: 'Transferir tus agentes a Kouri Harness Cloud',
+    qrLabel: 'Código QR para descargar la app móvil de Kouri Harness'
   },
   newVersion: {
     eyebrow: 'Actualización lista',
-    title: 'Hay una nueva versión de Hermes lista',
+    title: 'Hay una nueva versión de Kouri Harness lista',
     description: 'Se carga cuando empiezas un chat nuevo. No se pierde nada de lo que estás haciendo.',
-    notice: 'Hay una nueva versión de Hermes lista. Se carga cuando empiezas un chat nuevo.',
+    notice: 'Hay una nueva versión de Kouri Harness lista. Se carga cuando empiezas un chat nuevo.',
     refresh: 'Actualizar ahora',
     later: 'Más tarde'
   },
   renameSplash: {
     eyebrow: 'Bienvenido de nuevo / Qué ha cambiado',
-    title: 'Hermes tiene un nuevo aspecto',
+    title: 'Kouri Harness tiene un nuevo aspecto',
     subtitle: 'Nombres nuevos, conceptos conocidos. Elige una fila para ver dónde está ahora.',
     listLabel: 'Qué cambió de nombre',
     renamed: (classic, current) => `${classic}, ahora ${current}`,
@@ -360,36 +360,36 @@ const ja: DiscoveryCopy = {
     unread: '未読',
     notifications: count => `${count} 件の通知`,
     appUpdates: 'アプリのアップデート',
-    fromHermes: 'Hermes から',
+    fromHermes: 'Kouri Harness から',
     opensInNewTab: '新しいタブで開きます',
     openIntroduction: '紹介を開く'
   },
   renameItem: {
-    title: 'Hermes が新しくなりました',
+    title: 'Kouri Harness が新しくなりました',
     description: '新しい名前と、作業の置き場所を確認',
     action: '開く'
   },
   updateItem: { title: 'アップデートあり', description: '準備ができたらインストール', action: 'アップデート' },
   routineResult: { description: (agent, when) => `${agent} · ${when} 完了`, action: '開く' },
   mobileApp: {
-    title: 'Hermes をスマートフォンで',
+    title: 'Kouri Harness をスマートフォンで',
     description: 'スマートフォンのカメラでスキャンして、iOS または Android 用のアプリを入手できます。',
     action: 'アプリを入手',
-    cloudDescription: 'スマートフォンからエージェントとチャットできます。プランには Hermes Cloud が含まれています。エージェントをコピーすれば常時稼働し、アプリですぐに使えます。',
-    cloudAction: 'エージェントを Hermes Cloud に転送',
-    qrLabel: 'Hermes モバイルアプリをダウンロードする QR コード'
+    cloudDescription: 'スマートフォンからエージェントとチャットできます。プランには Kouri Harness Cloud が含まれています。エージェントをコピーすれば常時稼働し、アプリですぐに使えます。',
+    cloudAction: 'エージェントを Kouri Harness Cloud に転送',
+    qrLabel: 'Kouri Harness モバイルアプリをダウンロードする QR コード'
   },
   newVersion: {
     eyebrow: 'アップデート準備完了',
-    title: 'Hermes の新しいバージョンの準備ができました',
+    title: 'Kouri Harness の新しいバージョンの準備ができました',
     description: '新しいチャットを始めたときに読み込まれます。作業中の内容は失われません。',
-    notice: 'Hermes の新しいバージョンの準備ができました。新しいチャットを始めると読み込まれます。',
+    notice: 'Kouri Harness の新しいバージョンの準備ができました。新しいチャットを始めると読み込まれます。',
     refresh: '今すぐ更新',
     later: 'あとで'
   },
   renameSplash: {
     eyebrow: 'おかえりなさい / 変わったところ',
-    title: 'Hermes が新しくなりました',
+    title: 'Kouri Harness が新しくなりました',
     subtitle: '名前は新しく、考え方はそのまま。行を選ぶと新しい場所がわかります。',
     listLabel: '名前が変わったもの',
     renamed: (classic, current) => `${classic} は ${current} になりました`,
@@ -426,36 +426,36 @@ const zh: DiscoveryCopy = {
     unread: '未读',
     notifications: count => `${count} 条通知`,
     appUpdates: '应用更新',
-    fromHermes: '来自 Hermes',
+    fromHermes: '来自 Kouri Harness',
     opensInNewTab: '在新标签页中打开',
     openIntroduction: '打开介绍'
   },
   renameItem: {
-    title: 'Hermes 换了新面貌',
+    title: 'Kouri Harness 换了新面貌',
     description: '看看新名字，以及你的工作在哪里',
     action: '打开'
   },
   updateItem: { title: '有可用更新', description: '准备好时再安装', action: '更新' },
   routineResult: { description: (agent, when) => `${agent} · ${when} 完成`, action: '打开' },
   mobileApp: {
-    title: 'Hermes 就在你手机上',
+    title: 'Kouri Harness 就在你手机上',
     description: '用手机相机扫描，获取 iOS 或 Android 应用。',
     action: '获取应用',
-    cloudDescription: '在手机上与你的智能体聊天。你的套餐包含 Hermes Cloud：把智能体复制过去，即可始终在线，在应用中随时可用。',
-    cloudAction: '将智能体转移到 Hermes Cloud',
-    qrLabel: '下载 Hermes 移动应用的二维码'
+    cloudDescription: '在手机上与你的智能体聊天。你的套餐包含 Kouri Harness Cloud：把智能体复制过去，即可始终在线，在应用中随时可用。',
+    cloudAction: '将智能体转移到 Kouri Harness Cloud',
+    qrLabel: '下载 Kouri Harness 移动应用的二维码'
   },
   newVersion: {
     eyebrow: '更新已就绪',
-    title: 'Hermes 新版本已就绪',
+    title: 'Kouri Harness 新版本已就绪',
     description: '开始新对话时就会加载。你正在做的事不会丢失。',
-    notice: 'Hermes 新版本已就绪。开始新对话时就会加载。',
+    notice: 'Kouri Harness 新版本已就绪。开始新对话时就会加载。',
     refresh: '立即刷新',
     later: '稍后'
   },
   renameSplash: {
     eyebrow: '欢迎回来 / 有哪些变化',
-    title: 'Hermes 换了新面貌',
+    title: 'Kouri Harness 换了新面貌',
     subtitle: '名字是新的，概念还是熟悉的。选择一行，看看它的新位置。',
     listLabel: '改名的内容',
     renamed: (classic, current) => `${classic}，现在叫 ${current}`,
@@ -492,36 +492,36 @@ const zhHant: DiscoveryCopy = {
     unread: '未讀',
     notifications: count => `${count} 則通知`,
     appUpdates: '應用程式更新',
-    fromHermes: '來自 Hermes',
+    fromHermes: '來自 Kouri Harness',
     opensInNewTab: '在新分頁中開啟',
     openIntroduction: '開啟介紹'
   },
   renameItem: {
-    title: 'Hermes 換了新面貌',
+    title: 'Kouri Harness 換了新面貌',
     description: '看看新名稱，以及你的工作在哪裡',
     action: '開啟'
   },
   updateItem: { title: '有可用更新', description: '準備好時再安裝', action: '更新' },
   routineResult: { description: (agent, when) => `${agent} · ${when} 完成`, action: '開啟' },
   mobileApp: {
-    title: 'Hermes 就在你手機上',
+    title: 'Kouri Harness 就在你手機上',
     description: '用手機相機掃描，取得 iOS 或 Android 應用程式。',
     action: '取得應用程式',
-    cloudDescription: '在手機上與你的代理程式聊天。你的方案包含 Hermes Cloud：把代理程式複製過去，就能隨時在線，在應用程式中隨時可用。',
-    cloudAction: '將代理程式轉移到 Hermes Cloud',
-    qrLabel: '下載 Hermes 行動應用程式的 QR 碼'
+    cloudDescription: '在手機上與你的代理程式聊天。你的方案包含 Kouri Harness Cloud：把代理程式複製過去，就能隨時在線，在應用程式中隨時可用。',
+    cloudAction: '將代理程式轉移到 Kouri Harness Cloud',
+    qrLabel: '下載 Kouri Harness 行動應用程式的 QR 碼'
   },
   newVersion: {
     eyebrow: '更新已就緒',
-    title: 'Hermes 新版本已就緒',
+    title: 'Kouri Harness 新版本已就緒',
     description: '開始新對話時就會載入。你正在做的事不會遺失。',
-    notice: 'Hermes 新版本已就緒。開始新對話時就會載入。',
+    notice: 'Kouri Harness 新版本已就緒。開始新對話時就會載入。',
     refresh: '立即重新整理',
     later: '稍後'
   },
   renameSplash: {
     eyebrow: '歡迎回來 / 有哪些變化',
-    title: 'Hermes 換了新面貌',
+    title: 'Kouri Harness 換了新面貌',
     subtitle: '名稱是新的，概念還是熟悉的。選一列，看看它的新位置。',
     listLabel: '改名的內容',
     renamed: (classic, current) => `${classic}，現在叫 ${current}`,
@@ -559,36 +559,36 @@ const ru: DiscoveryCopy = {
     notifications: count =>
       `${count} ${count === 1 ? 'уведомление' : count >= 2 && count <= 4 ? 'уведомления' : 'уведомлений'}`,
     appUpdates: 'Обновления приложения',
-    fromHermes: 'От Hermes',
+    fromHermes: 'От Kouri Harness',
     opensInNewTab: 'открывается в новой вкладке',
     openIntroduction: 'Открыть знакомство'
   },
   renameItem: {
-    title: 'Hermes выглядит по-новому',
+    title: 'Kouri Harness выглядит по-новому',
     description: 'Новые названия и где теперь ваша работа',
     action: 'Открыть'
   },
   updateItem: { title: 'Доступно обновление', description: 'Установите, когда будете готовы', action: 'Обновить' },
   routineResult: { description: (agent, when) => `${agent} · завершено ${when}`, action: 'Открыть' },
   mobileApp: {
-    title: 'Hermes на вашем телефоне',
+    title: 'Kouri Harness на вашем телефоне',
     description: 'Отсканируйте камерой телефона, чтобы получить приложение для iOS или Android.',
     action: 'Скачать приложение',
-    cloudDescription: 'Общайтесь со своими агентами с телефона. Ваш тариф включает Hermes Cloud: скопируйте туда агентов — они всегда будут на связи и готовы в приложении.',
-    cloudAction: 'Перенести агентов в Hermes Cloud',
-    qrLabel: 'QR-код для загрузки мобильного приложения Hermes'
+    cloudDescription: 'Общайтесь со своими агентами с телефона. Ваш тариф включает Kouri Harness Cloud: скопируйте туда агентов — они всегда будут на связи и готовы в приложении.',
+    cloudAction: 'Перенести агентов в Kouri Harness Cloud',
+    qrLabel: 'QR-код для загрузки мобильного приложения Kouri Harness'
   },
   newVersion: {
     eyebrow: 'Обновление готово',
-    title: 'Новая версия Hermes готова',
+    title: 'Новая версия Kouri Harness готова',
     description: 'Она загрузится, когда вы начнёте новый чат. Ничего из того, что вы делаете, не потеряется.',
-    notice: 'Новая версия Hermes готова. Она загрузится, когда вы начнёте новый чат.',
+    notice: 'Новая версия Kouri Harness готова. Она загрузится, когда вы начнёте новый чат.',
     refresh: 'Обновить сейчас',
     later: 'Позже'
   },
   renameSplash: {
     eyebrow: 'С возвращением / Что изменилось',
-    title: 'Hermes выглядит по-новому',
+    title: 'Kouri Harness выглядит по-новому',
     subtitle: 'Новые названия, знакомые понятия. Выберите строку, чтобы найти её новое место.',
     listLabel: 'Что переименовано',
     renamed: (classic, current) => `${classic}, теперь ${current}`,
@@ -625,36 +625,36 @@ const ar: DiscoveryCopy = {
     unread: 'غير مقروء',
     notifications: count => (count === 1 ? 'إشعار واحد' : `${count} إشعارات`),
     appUpdates: 'تحديثات التطبيق',
-    fromHermes: 'من Hermes',
+    fromHermes: 'من Kouri Harness',
     opensInNewTab: 'يفتح في علامة تبويب جديدة',
     openIntroduction: 'فتح التعريف'
   },
   renameItem: {
-    title: 'Hermes بشكل جديد',
+    title: 'Kouri Harness بشكل جديد',
     description: 'اطّلع على الأسماء الجديدة وأين يوجد عملك',
     action: 'فتح'
   },
   updateItem: { title: 'تحديث متاح', description: 'ثبّته عندما تكون جاهزًا', action: 'تحديث' },
   routineResult: { description: (agent, when) => `${agent} · اكتمل ${when}`, action: 'فتح' },
   mobileApp: {
-    title: 'Hermes على هاتفك',
+    title: 'Kouri Harness على هاتفك',
     description: 'امسح بالكاميرا في هاتفك للحصول على تطبيق iOS أو Android.',
     action: 'احصل على التطبيق',
-    cloudDescription: 'تحدث مع وكلائك من هاتفك. خطتك تتضمن Hermes Cloud: انسخ وكلاءك إليه ليبقوا يعملون دائمًا وجاهزين في التطبيق.',
-    cloudAction: 'انقل وكلاءك إلى Hermes Cloud',
-    qrLabel: 'رمز QR لتنزيل تطبيق Hermes للجوال'
+    cloudDescription: 'تحدث مع وكلائك من هاتفك. خطتك تتضمن Kouri Harness Cloud: انسخ وكلاءك إليه ليبقوا يعملون دائمًا وجاهزين في التطبيق.',
+    cloudAction: 'انقل وكلاءك إلى Kouri Harness Cloud',
+    qrLabel: 'رمز QR لتنزيل تطبيق Kouri Harness للجوال'
   },
   newVersion: {
     eyebrow: 'التحديث جاهز',
-    title: 'إصدار جديد من Hermes جاهز',
+    title: 'إصدار جديد من Kouri Harness جاهز',
     description: 'يُحمَّل عندما تبدأ محادثة جديدة. لن يضيع شيء مما تعمل عليه.',
-    notice: 'إصدار جديد من Hermes جاهز. يُحمَّل عندما تبدأ محادثة جديدة.',
+    notice: 'إصدار جديد من Kouri Harness جاهز. يُحمَّل عندما تبدأ محادثة جديدة.',
     refresh: 'التحديث الآن',
     later: 'لاحقًا'
   },
   renameSplash: {
     eyebrow: 'مرحبًا بعودتك / ما الذي تغيّر',
-    title: 'Hermes بشكل جديد',
+    title: 'Kouri Harness بشكل جديد',
     subtitle: 'أسماء جديدة، ومفاهيم مألوفة. اختر صفًا لتجد مكانه الجديد.',
     listLabel: 'ما الذي تغيّر اسمه',
     renamed: (classic, current) => `${classic}، أصبحت ${current}`,

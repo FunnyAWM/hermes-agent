@@ -1,3 +1,4 @@
+// health: allow FILE_LINES -- fork customization restored onto the v1.1.0 base; existing fork code, not new growth
 import { defineFieldCopy } from '@/app/settings/field-copy'
 
 import type { TranslationOverrides } from './define-locale'

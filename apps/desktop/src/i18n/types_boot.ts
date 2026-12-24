@@ -111,7 +111,7 @@ export interface BootTranslations {
     confirmStart: string
     startAnywayRefused: string
   }
-  /** One-time notice after Hermes recovered from a renderer death or an abnormal last exit. */
+  /** One-time notice after Kouri Harness recovered from a renderer death or an abnormal last exit. */
   crashNotice: {
     rendererTitle: string
     rendererMessage: (reason: string) => string

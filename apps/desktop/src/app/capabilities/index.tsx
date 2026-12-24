@@ -33,8 +33,8 @@ import { prefetchCatalogWhenIdle } from './catalog/catalog-data'
 import { CatalogSkeleton } from './catalog/catalog-skeleton'
 import { ConnectorsTab } from './connectors/connectors-tab'
 import { type ConnectionsCopy, useConnectionsCopy } from './connectors/redesign/connections-copy'
-import { useCapabilitiesPageCopy } from './page-copy'
 import { LinkTab } from './link/link-tab'
+import { useCapabilitiesPageCopy } from './page-copy'
 import { PluginsTab } from './plugins/plugins-tab'
 import {
   type CapabilityScope,
@@ -628,11 +628,11 @@ function capabilitiesShellMeta({
   }
 
   return {
-    // Hermes Market's category page draws the HADESK-387 breadcrumb/H1 itself, like Connections'
+    // Kouri Harness Market's category page draws the HADESK-387 breadcrumb/H1 itself, like Connections'
     // category page; the shell hides its header and tabs while it is open.
     hideHeader: catalogDrilldown,
     pageDescription: presentation.pageTitle && !catalogDrilldown ? description : undefined,
-    pageTitle: presentation.pageTitle && !catalogDrilldown ? 'Hermes Market' : undefined,
+    pageTitle: presentation.pageTitle && !catalogDrilldown ? 'Kouri Harness Market' : undefined,
     tabs
   }
 }

@@ -151,6 +151,9 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     }
     card: {
       kindManaged: string
+      kindCatalog: string
+      hostedTwin: string
+      alsoLocal: string
       kindCustom: string
       kindPlugin: (plugin: string) => string
       inCatalog: string
@@ -187,6 +190,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
         stopWaiting: string
         tryAgain: string
         turnBackOn: string
+        install: string
       }
       reason: {
         finishSignIn: string
@@ -272,6 +276,11 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       usesPerMonth: string
       advanced: string
       advancedHint: string
+      waysTitle: (name: string) => string
+      wayNotConnected: (name: string) => string
+      wayHosted: string
+      bothOn: (name: string) => string
+      turnOffLocal: string
     }
     accounts: ConnectorAccountsTranslations
     tools: {
@@ -325,6 +334,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       discard: string
       save: string
       saving: string
+      notInstalledBody: string
     }
     vocabulary: Record<
       | 'facetDestructive'
@@ -447,6 +457,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
   boot: BootTranslations
 
   notifications: {
+    sharedProfileWarning: string
     region: string
     hide: string
     show: string
@@ -693,6 +704,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     }
     nav: {
       providers: string
+      providerAccounts: string
       providerApiKeys: string
       providerCustomEndpoints: string
       providerLocalModels: string
@@ -1371,7 +1383,34 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       remoteAuthHint: string
       cloudTitle: string
       cloudDesc: string
+      cloudSignInTitle: string
+      cloudSignIn: string
+      cloudSignedIn: string
+      cloudNeedsSignIn: string
+      cloudSignedInDesc: string
+      cloudAgentsTitle: string
+      cloudOrgPickerTitle: string
+      cloudOrgSelect: string
+      cloudOrgChange: string
+      cloudOrgRole: (role: string) => string
+      cloudLoadingAgents: string
+      cloudNoAgents: { before: string; linkText: string; after: string }
+      cloudRefresh: string
+      cloudConnect: string
+      cloudSavedTitle: string
+      cloudSavedDesc: string
+      cloudUseSaved: string
+      cloudActive: string
+      cloudConnecting: string
+      cloudDiscoverFailed: string
       cloudConnectFailed: string
+      cloudSignedOutTitle: string
+      cloudSignedOutMessage: string
+      cloudConnectedTitle: string
+      cloudConnectedPill: string
+      cloudConnectedTo: (name: string) => string
+      cloudAgentProvisioning: string
+      cloudStatusLabel: (status: string) => string
       cloudSignInFailed: string
       remoteUrlTitle: string
       remoteUrlDesc: string
@@ -1502,6 +1541,9 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       serverJson: string
       remove: string
       test: string
+      catalogLoading: string
+      catalogInstallFailed: (name: string) => string
+      catalogEnvRequired: string
       capabilitySummary: (tools: number, prompts: number, resources: number) => string
       costTokens: (tokens: string) => string
       usage30d: (uses: string) => string
@@ -1887,6 +1929,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       }
     }
     providers: {
+      loading: string
       connectAccount: string
       haveApiKey: string
       intro: string
@@ -2569,6 +2612,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       debugShareConfirmDesc: string
       debugShareSend: string
       debugShareRunning: string
+      debugShareLinks: string
       debugShareSent: string
       debugShareSentDesc: string
       debugShareViewLink: string
@@ -4028,6 +4072,8 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     limitThenWaitLarge: string
     percentUsed: (percent: string) => string
     resetsIn: (duration: string) => string
+    usageLevels: { free: string; top_tier: string }
+    largeFootnote: string
     /** Window plans: the chip on a $0 row (every other row shows the gateway's multiplier, e.g. `3×`). */
     usageFree: string
     /** Window plans: the muted line naming the base model every multiplier is against. */

@@ -98,7 +98,7 @@ describe('Web Access (Portal shell)', () => {
     expect(await screen.findByRole('link', { name: /192\.168\.1\.50:9120/ })).toBeTruthy()
 
     const description = container.querySelector('[data-slot="page-description"]')
-    expect(description?.textContent).toContain('Open Hermes on this computer from your phone')
+    expect(description?.textContent).toContain('Open Kouri Harness on this computer from your phone')
 
     expect(screen.getByText('Running')).toBeTruthy()
   })
@@ -120,7 +120,7 @@ describe('WebAccessSettings', () => {
     renderPane({ ...SERVING, gateway: { ...SERVING.gateway, multi_account_sign_in: ['self-hosted'] } })
 
     expect(await screen.findByText(/Sign-in through self-hosted can let in more than one account/)).toBeTruthy()
-    const link = screen.getByRole('link', { name: /One owner per Hermes/ })
+    const link = screen.getByRole('link', { name: /One owner per Kouri Harness/ })
     expect(link.getAttribute('href')).toContain('#one-owner-per-hermes')
   })
 

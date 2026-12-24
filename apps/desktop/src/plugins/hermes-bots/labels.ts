@@ -85,7 +85,7 @@ export function displayName(bot: Partial<RosterRow>, meta?: BotMeta | null): str
   // An untitled "default" reads as the name of the machine its row lives on —
   // the active gateway's own included (a Webapp on "Spark" shows "Spark", as
   // the fleet's other machines do) — but only when that label is a real name,
-  // never "This device" or a raw address, which would replace "Hermes" with
+  // never "This device" or a raw address, which would replace "Kouri Harness" with
   // something no person named (community report, Aug 17 2026). Annotated
   // active rows carry sourceScoped too, so this keys off the label itself. A
   // name its own backend reports is a real name, never traded for a label.

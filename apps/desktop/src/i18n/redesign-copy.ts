@@ -4,7 +4,7 @@
  * Those modules keep one dictionary per bundled locale instead of catalog keys. `redesignCopy`
  * wraps such a dictionary in a resolver that also layers every registered pack's
  * `redesign.<namespace>.*` strings over it (`<lang>.desktop.yaml`, `registerAppLocale`), so a
- * pack translates the redesign the way it translates the catalog. A language Hermes does not
+ * pack translates the redesign the way it translates the catalog. A language Kouri Harness does not
  * bundle starts from English. Only keys the English copy has are taken; a pack string where
  * English has a function becomes a positional `{0}`/`{1}` formatter, and an indexed key
  * (`rows.0`) replaces that tuple slot. Each resolver carries its namespace and English copy so
