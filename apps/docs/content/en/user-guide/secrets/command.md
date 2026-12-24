@@ -1,6 +1,6 @@
 # Command Helper Secret Source
 
-Resolve credentials by running your own helper command at startup — any secret store with a CLI works: `keepassxc-cli`, `secret-tool` (GNOME Keyring), `pass`, `gpg`, Vaultwarden's CLI, or a script that cats a tmpfs env file. The helper prints `KEY=VALUE` lines on stdout; Hermes applies them through the same orchestrator as [Bitwarden](./bitwarden) and [1Password](./onepassword), so you can enable any combination of sources simultaneously.
+Resolve credentials by running your own helper command at startup — any secret store with a CLI works: `keepassxc-cli`, `secret-tool` (GNOME Keyring), `pass`, `gpg`, Vaultwarden's CLI, or a script that cats a tmpfs env file. The helper prints `KEY=VALUE` lines on stdout; Kouri Harness applies them through the same orchestrator as [Bitwarden](./bitwarden) and [1Password](./onepassword), so you can enable any combination of sources simultaneously.
 
 ## How it works
 
@@ -31,7 +31,7 @@ secrets:
 
 - The helper command string is YOUR configuration — same trust level as the `.env` file you control.
 - Output is hard-capped at 1 MiB; a runaway helper can't wedge startup (process group killed on timeout).
-- The helper's **stderr is discarded** — vault CLI diagnostics can carry secret material, so they never reach Hermes' output. Failures log structured fields only (exit code / signal / errno), never the command string.
+- The helper's **stderr is discarded** — vault CLI diagnostics can carry secret material, so they never reach Kouri Harness' output. Failures log structured fields only (exit code / signal / errno), never the command string.
 - Whitespace-only values are treated as "no value" — a placeholder entry never flows into an Authorization header.
 - POSIX-only (needs `/bin/sh`). On Windows the source reports itself unconfigured and startup continues.
 
@@ -42,7 +42,7 @@ Startup is never blocked. Errors print one line plus a `→` remediation hint:
 | Symptom | Cause | Fix |
 |---|---|---|
 | `secrets.command.command is empty` | Enabled without a command | Set `secrets.command.command` in config.yaml |
-| `helper command failed` | Non-zero exit, timeout, spawn failure | Run the helper manually in a shell to see its real error (Hermes discards its stderr on purpose) |
+| `helper command failed` | Non-zero exit, timeout, spawn failure | Run the helper manually in a shell to see its real error (Kouri Harness discards its stderr on purpose) |
 | `helper output was not a KEY=VALUE map` | Helper printed a bare value or garbage | Make the helper emit dotenv-shaped lines |
 
 ## When to use this vs a plugin

@@ -10,7 +10,7 @@ If an [agent](./profiles.md) lives on one machine, a distribution is that agent 
 
 ## Two ways to share an agent [#two-ways-to-share-a-profile]
 
-Hermes has two sharing paths, and they answer different questions. Distributions are the durable one; export files are the quick one.
+Kouri Harness has two sharing paths, and they answer different questions. Distributions are the durable one; export files are the quick one.
 
 | | **Distribution** (git repo) | **Export file** (`.tar.gz`) |
 |---|---|---|
@@ -30,7 +30,7 @@ The two aren't exclusive. Plenty of authors dogfood an agent, `/backup export` i
 
 ## What this means
 
-Before distributions, sharing a Hermes agent meant sending someone:
+Before distributions, sharing a Kouri Harness agent meant sending someone:
 
 1. Your SOUL.md
 2. A list of skills to install
@@ -72,7 +72,7 @@ We considered tarballs, HTTP archives, a custom format. None of them beat git:
 - **Private repos work for free.** SSH keys, `git credential` helpers, GitHub CLI stored credentials — whatever auth your terminal is already set up for applies transparently.
 - **Reproducibility is a commit SHA.** The same thing pip and npm record.
 
-The tradeoff: recipients need git installed. On any machine running Hermes in 2026, that's already true.
+The tradeoff: recipients need git installed. On any machine running Kouri Harness in 2026, that's already true.
 
 ## When should you use a distribution?
 
@@ -91,7 +91,7 @@ Not a fit:
 - **You want to share memories / sessions / conversation history.** Those are user data, not distribution content. Never shipped. (Export files are different here — read [what an export contains](#what-an-export-file-contains) before sending one.)
 
 :::caution
-**Hermes does not control git.** The file exclusions described on this page are applied by the **installer** when someone runs `hermes profile install` or `hermes profile update`. They are **not** applied when you run `git add` or `git commit`.
+**Kouri Harness does not control git.** The file exclusions described on this page are applied by the **installer** when someone runs `hermes profile install` or `hermes profile update`. They are **not** applied when you run `git add` or `git commit`.
 :::
 
 ## The lifecycle: author to installer to update
@@ -212,7 +212,7 @@ skills/.*
 
 This mirrors the [hard-excluded paths](#whats-not-in-a-distribution-ever) that the installer strips on its end. Anything else you want to keep out of the repo (scratch files, large assets, local-only skills) should also go in here.
 
-For cron, commit only `cron/jobs.json`. Hermes treats every other entry under `cron/` as runtime state (locks, ledgers, output, suggestions, and future scheduler sidecars) and never installs or replaces it from a distribution. Root-level hidden entries under `skills/` are likewise local Hermes bookkeeping; hidden files inside an authored skill directory remain part of that skill.
+For cron, commit only `cron/jobs.json`. Kouri Harness treats every other entry under `cron/` as runtime state (locks, ledgers, output, suggestions, and future scheduler sidecars) and never installs or replaces it from a distribution. Root-level hidden entries under `skills/` are likewise local Kouri Harness bookkeeping; hidden files inside an authored skill directory remain part of that skill.
 
 A shipped job can pin its own `timezone` (for example a 09:00 `America/New_York` market update that every installer gets at the same instant) while the others follow each user's own timezone. See [Pinned and local-time jobs in a shipped agent](./features/cron.md#pinned-and-local-time-jobs-in-a-shipped-profile).
 
@@ -349,7 +349,7 @@ hermes profile install github.com/acme/support-bot --name support-eu --alias
 After install, the agent's directory contains a `.env.EXAMPLE`:
 
 ```
-# Environment variables required by this Hermes distribution.
+# Environment variables required by this Kouri Harness distribution.
 # Copy to `.env` and fill in your own values before running.
 
 # OpenAI API key (for model access)
@@ -383,7 +383,7 @@ Distribution: research-bot
 Version:      1.0.0
 Description:  Autonomous research assistant with arXiv and web tools
 Author:       Your Name
-Requires:     Hermes >=0.12.0
+Requires:     Kouri Harness >=0.12.0
 Source:       https://github.com/you/research-bot
 Installed:    2026-05-08T17:04:32+00:00
 
@@ -510,7 +510,7 @@ Tweet the install command. People who try it send you issues and PRs. If someone
 
 ### Product: ship an opinionated agent
 
-You built Hermes-on-top — maybe a compliance-monitoring harness, a customer-support stack, a domain-specific research platform. You want to distribute it as a product.
+You built Kouri Harness-on-top — maybe a compliance-monitoring harness, a customer-support stack, a domain-specific research platform. You want to distribute it as a product.
 
 ```yaml
 # distribution.yaml
@@ -638,11 +638,11 @@ In the CLI, TUI, or desktop chat:
 /export research-bot -o ~/Desktop/research-bot.tar.gz
 ```
 
-Without `-o`, the CLI and TUI place the archive in Hermes's managed
-`profile-exports/` directory under the default Hermes home, not in the current
+Without `-o`, the CLI and TUI place the archive in Kouri Harness's managed
+`profile-exports/` directory under the default Kouri Harness home, not in the current
 working directory. This keeps routine exports out of source checkouts and
 prevents a generated agent snapshot from being mistaken for a repository
-source file. If the Hermes home itself lives inside a Git checkout (some
+source file. If the Kouri Harness home itself lives inside a Git checkout (some
 Docker/custom deployments), the archive goes to `~/.hermes-profile-exports/`
 or, failing that, a per-user directory under the OS temp dir — never into
 the checkout. If no safe automatic location exists at all (every candidate
@@ -761,6 +761,6 @@ The short version:
 - [Agent Commands reference](../reference/profile-commands.md) — every flag, every option
 - [`hermes profile export` / `import`](../reference/profile-commands.md#hermes-profile-export) — the CLI form of [export files](#export-and-import-a-profile-file)
 - [Slash Commands reference](../reference/slash-commands.md) — `/backup export`, `/backup import`, and every other in-chat command
-- [Using SOUL with Hermes](../guides/use-soul-with-hermes.md) — authoring personalities
+- [Using SOUL with Kouri Harness](../guides/use-soul-with-hermes.md) — authoring personalities
 - [Personality & SOUL](./features/personality.md) — how SOUL fits into the agent
 - [Skills catalog](../reference/skills-catalog.md) — skills you can bundle

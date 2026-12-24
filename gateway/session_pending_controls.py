@@ -74,6 +74,8 @@ class PendingControls:
                 prompt['why'] = _redact_approval_command(data['why'])
             if (effect := redact_effect(data.get('effect'))) is not None:
                 prompt['effect'] = effect
+            if data.get('justification'):
+                prompt['justification'] = _redact_approval_command(data['justification'])
             if 'edit' in data:
                 prompt['edit'] = deepcopy(data['edit'])
                 prompt['choices'] = ['once', 'deny']

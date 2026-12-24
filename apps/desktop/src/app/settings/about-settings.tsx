@@ -5,6 +5,7 @@ import { UpdateStatusCard, VersionBundleNotice, VersionHero } from '@/components
 import { hasVersionDetailRows, VersionDetails } from '@/components/version-details'
 import type { DesktopVersionInfo } from '@/global'
 import { useI18n } from '@/i18n'
+import { ExternalLink } from '@/lib/external-link'
 import { RefreshCw } from '@/lib/icons'
 import { $cloudOwnsUpdates } from '@/store/cloud-updates'
 import { notifyError } from '@/store/notifications'
@@ -41,6 +42,9 @@ import { useSettingDeepLink } from './use-setting-deep-link'
 interface AboutSettingsProps {
   subpage?: string
 }
+
+/** The upstream project this fork is built on: code and the MIT copyright it carries. */
+const UPSTREAM_URL = 'https://github.com/NousResearch/hermes-agent'
 
 export function AboutSettings({ subpage }: AboutSettingsProps = {}): ReactElement {
   // The redesign is one page (856:6778): uninstall follows the version card instead of its own subpage.
@@ -122,6 +126,7 @@ function AppUpdatesSettings({ includeUninstall }: AppUpdatesSettingsProps): Reac
           </>
         )}
         {version && <VersionDetails target={detailsTarget} version={version} />}
+        <AboutAttribution />
         {includeUninstall && <UninstallSection />}
       </div>
     </SettingsContent>
@@ -187,6 +192,7 @@ function RedesignAbout({ clientOwned, includeUninstall, remote, showBackend, ver
           </SettingsDisclosure>
         )}
         {includeUninstall && <UninstallSection />}
+        <AboutAttribution />
       </SettingsOverview>
     </SettingsContent>
   )
@@ -222,5 +228,18 @@ function PrestageUpdatesRow(): ReactElement | null {
       label={t.settings.about.prestageTitle}
       onChange={on => void change(on)}
     />
+  )
+}
+
+function AboutAttribution(): ReactElement {
+  const { t } = useI18n()
+  const attribution = t.settings.about.attribution
+
+  return (
+    <p className="mt-6 text-center text-xs leading-relaxed text-(--ui-text-tertiary)" data-slot="about-attribution">
+      {attribution.builtOn}
+      {' · '}
+      <ExternalLink href={UPSTREAM_URL}>{attribution.copyright}</ExternalLink>
+    </p>
   )
 }

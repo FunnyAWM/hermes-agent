@@ -40,12 +40,17 @@ export function applyDesktopIdentity(
   env: NodeJS.ProcessEnv = {}
 ): string | null {
   const separate: boolean =
-    identity.light || Boolean(identity.token) || identity.appNamePascal !== identity.artifactNamePascal
+    identity.light ||
+    Boolean(identity.token) ||
+    Boolean(identity.userDataDirName) ||
+    identity.appNamePascal !== identity.artifactNamePascal
   if (separate || env.HERMES_DESKTOP_USER_DATA_DIR || env.HERMES_DATA_DIR_SUFFIX) {
     // An isolated Windows launch can supply userData without a resolvable appData folder.
     const base: string =
       env.HERMES_DESKTOP_USER_DATA_DIR ||
-      (separate ? path.join(app.getPath('appData'), identity.appNamePascal) : app.getPath('userData'))
+      (separate
+        ? path.join(app.getPath('appData'), identity.userDataDirName ?? identity.appNamePascal)
+        : app.getPath('userData'))
     const userData: string = resolveDesktopUserData(base, env)
     mkdirSync(userData, { recursive: true })
     app.setPath('userData', userData)

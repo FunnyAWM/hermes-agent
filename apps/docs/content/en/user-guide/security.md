@@ -6,7 +6,7 @@ description: "Security model, dangerous command approval, user authorization, co
 
 # Security
 
-Hermes Agent is designed with a defense-in-depth security model. This page covers every security boundary — from command approval to container isolation to user authorization on messaging platforms.
+Kouri Harness is designed with a defense-in-depth security model. This page covers every security boundary — from command approval to container isolation to user authorization on messaging platforms.
 
 ## Overview
 
@@ -23,7 +23,7 @@ The security model has eight layers:
 
 ## Dangerous Command Approval
 
-Before executing any command, Hermes checks it against a curated list of dangerous patterns. If a match is found, the user must explicitly approve it.
+Before executing any command, Kouri Harness checks it against a curated list of dangerous patterns. If a match is found, the user must explicitly approve it.
 
 ### Approval Modes
 
@@ -35,7 +35,7 @@ approvals:
   timeout: 300                    # seconds to wait for user response (default: 300)
   cron_mode: deny                 # deny | approve — what cron jobs do when they hit a dangerous command
   single_query_mode: deny         # deny | approve — what single-query (-q) sessions do on a dangerous command
-  unattended_mode: deny           # deny | approve — what webhook/API sessions and turns Hermes starts itself do on a dangerous command
+  unattended_mode: deny           # deny | approve — what webhook/API sessions and turns Kouri Harness starts itself do on a dangerous command
   mcp_reload_confirm: true        # /reload mcp asks before invalidating the MCP tool cache
   destructive_slash_confirm: true # /clear, /new, /reset, /undo prompt before discarding state
 ```
@@ -45,11 +45,11 @@ The full set of keys:
 | Key | Default | What it controls |
 |---|---|---|
 | `mode` | `smart` | Approval policy for dangerous shell commands — see the table below. |
-| `timeout` | `300` | Seconds Hermes waits for an approval reply before timing out. |
+| `timeout` | `300` | Seconds Kouri Harness waits for an approval reply before timing out. |
 | `discord_prompt_timeout` | `300` | Seconds Discord's interactive buttons (approvals, clarify, update and slash-command prompts) stay clickable; minimum 30. See [Discord](./messaging/discord.md). |
 | `cron_mode` | `deny` | How [cron jobs](./features/cron.md) behave headlessly when they trigger a dangerous-command prompt. `deny` blocks the command (the agent must find another path); `approve` auto-approves everything in cron context, unless the cron run is also a `-q` session whose `single_query_mode` is `deny`: when contexts stack, any `deny` blocks. |
-| `single_query_mode` | `deny` | How one-shot [`hermes chat -q`](./cli.mdx) sessions behave when they trigger a dangerous-command prompt. A `-q` session runs a single turn and exits with no user waiting to answer prompts; `deny` blocks the command (the agent must find another path), `approve` auto-approves everything in single-query context, unless the run is also a cron job whose `cron_mode` is `deny` or, outside cron, on an unattended platform or in a turn Hermes started by itself while `unattended_mode` is `deny`: when contexts stack, any `deny` blocks. Mirrors `cron_mode`. |
-| `unattended_mode` | `deny` | How sessions on unattended programmatic platforms (webhook, msgraph_webhook, api_server) behave when they trigger a dangerous-command prompt. These surfaces have no human who can answer `/approve`, so instead of blocking for the full approval timeout, `deny` blocks the command instantly (the agent must find another path) and `approve` auto-approves everything in unattended context, unless the run is also a `-q` session whose `single_query_mode` is `deny`. A cron job follows `cron_mode`, not `unattended_mode`, even on these platforms. Exception: an api_server session whose client can answer the card (`/v1/runs` and streaming chat completions, via `POST /v1/runs/{id}/approval`) still gets the approval request. The same mode governs a turn Hermes starts by itself in a chat or local session: a [Kanban](./features/kanban.md) card's completion waking its subscriber (`notify+wake` / `wake`), a background process's notification and an async delegation's result. Nobody typed those turns, so they never post an approval card. A person's steer joining such a turn makes it attended again. Mirrors `cron_mode`. |
+| `single_query_mode` | `deny` | How one-shot [`hermes chat -q`](./cli.mdx) sessions behave when they trigger a dangerous-command prompt. A `-q` session runs a single turn and exits with no user waiting to answer prompts; `deny` blocks the command (the agent must find another path), `approve` auto-approves everything in single-query context, unless the run is also a cron job whose `cron_mode` is `deny` or, outside cron, on an unattended platform or in a turn Kouri Harness started by itself while `unattended_mode` is `deny`: when contexts stack, any `deny` blocks. Mirrors `cron_mode`. |
+| `unattended_mode` | `deny` | How sessions on unattended programmatic platforms (webhook, msgraph_webhook, api_server) behave when they trigger a dangerous-command prompt. These surfaces have no human who can answer `/approve`, so instead of blocking for the full approval timeout, `deny` blocks the command instantly (the agent must find another path) and `approve` auto-approves everything in unattended context, unless the run is also a `-q` session whose `single_query_mode` is `deny`. A cron job follows `cron_mode`, not `unattended_mode`, even on these platforms. Exception: an api_server session whose client can answer the card (`/v1/runs` and streaming chat completions, via `POST /v1/runs/{id}/approval`) still gets the approval request. The same mode governs a turn Kouri Harness starts by itself in a chat or local session: a [Kanban](./features/kanban.md) card's completion waking its subscriber (`notify+wake` / `wake`), a background process's notification and an async delegation's result. Nobody typed those turns, so they never post an approval card. A person's steer joining such a turn makes it attended again. Mirrors `cron_mode`. |
 | `approvers` | `["*"]` | Who may answer a pending approval from a messaging chat. `["*"]`: any admitted member. `[]` or a list of user ids: the requester, those ids and the platform admins only — see [Who can answer an approval in a shared chat](#who-can-answer-an-approval-in-a-shared-chat-approvalsapprovers). |
 | `approvers_only` | `false` | Opt-in for independent approval of dangerous commands: the requester is not automatically trusted, only explicitly listed ids or chat-scope admins may approve. Deny remains available to admitted members. Use a finite `approvers` list (not `["*"]`). |
 | `shared_chat_always` | `true` | Set `false` to drop **Always Allow** from dangerous-command cards in a group, channel or shared thread where `approvers` is narrowed or `approvers_only` is on. A typed `/approve always` there is granted for the session only and writes nothing to `command_allowlist`. See [Who can answer an approval in a shared chat](#who-can-answer-an-approval-in-a-shared-chat-approvalsapprovers). |
@@ -98,7 +98,7 @@ YOLO mode is available in both CLI and gateway sessions. `/yolo` applies only to
 
 On a messaging platform, turning YOLO **on** takes a gateway admin (`allow_admin_from` / `group_allow_admin_from`, the same check `/approvals` uses; with no admins configured, every allowed user counts as one) and a chat only you are in: a DM or a per-user group session. It is refused in a chat or thread several people share (a shared thread, a group with `group_sessions_per_user: false`, a Slack group DM, an ntfy topic, a webhook route), because every member would inherit the bypass. Turning it **off** has no admin or shared-chat check, but the sender still needs access to `/yolo` itself (an admin, or a user whose `user_allowed_commands` / `group_user_allowed_commands` lists it).
 
-When YOLO is active, Hermes shows two persistent visual reminders so it's hard to forget that approval prompts are bypassed:
+When YOLO is active, Kouri Harness shows two persistent visual reminders so it's hard to forget that approval prompts are bypassed:
 
 - A red banner line at session start when YOLO is already active: `⚠ YOLO mode — all approval prompts bypassed`. Hidden when YOLO is off so the default banner stays uncluttered.
 - A `⚠ YOLO` fragment in the status bar across all width tiers, updated live as you toggle YOLO on or off (rich-text renderer and plain-text fallback).
@@ -107,7 +107,7 @@ When YOLO is active, Hermes shows two persistent visual reminders so it's hard t
 YOLO mode disables **all** dangerous command safety checks for the session — **except** the hardline blocklist (see below). Use only when you fully trust the commands being generated (e.g., well-tested automation scripts in disposable environments).
 :::
 
-YOLO and `approvals.mode: off` also skip the [`trust: untrusted`](../reference/mcp-config-reference.md) MCP prompt: a write-capable tool on an untrusted server runs without asking, with each source's usual reach. `/yolo` covers only the chat it was typed in (another chat is still asked); `--yolo` and `HERMES_YOLO_MODE` cover the sessions of the Hermes process they were given to; `approvals.mode: off` covers every chat and cron job of that agent. They do **not** skip:
+YOLO and `approvals.mode: off` also skip the [`trust: untrusted`](../reference/mcp-config-reference.md) MCP prompt: a write-capable tool on an untrusted server runs without asking, with each source's usual reach. `/yolo` covers only the chat it was typed in (another chat is still asked); `--yolo` and `HERMES_YOLO_MODE` cover the sessions of the Kouri Harness process they were given to; `approvals.mode: off` covers every chat and cron job of that agent. They do **not** skip:
 
 - **An MCP server's spend limit.** A call that would take the chat past a declared [`spend_limit`](./features/mcp.md#tool-costs-and-spend-limits) still asks, and where nobody can answer (a cron job, `hermes chat -q`) it is refused. The limit is a budget you set, not a safety prompt.
 - **Questions from an MCP server** ([elicitation](./features/mcp.md#mcp-elicitation-support)), which ask you for input rather than for permission.
@@ -139,7 +139,7 @@ restricted **regardless of the job label**. This is a conservative registration
 restriction intended to catch indirect restart helpers with neutral labels, not
 an inspection of the target plist. It also rejects independent scheduled jobs
 with `RunAtLoad=false` and no `KeepAlive` key; rejection does **not** establish that
-the job uses KeepAlive or controls Hermes.
+the job uses KeepAlive or controls Kouri Harness.
 
 For authorized LaunchAgent maintenance, use a separate shell outside the running
 gateway. Some independent `load`/`unload` commands currently pass the label-based
@@ -154,7 +154,7 @@ does not change the terminal guard's policy.
 
 ### Hardline Blocklist (Always-On Floor)
 
-Some commands are so catastrophic — irreversible filesystem wipes, fork bombs, direct block-device writes — that Hermes refuses to run them **regardless** of:
+Some commands are so catastrophic — irreversible filesystem wipes, fork bombs, direct block-device writes — that Kouri Harness refuses to run them **regardless** of:
 
 - `--yolo` / `/yolo` toggled on
 - `approvals.mode: off`
@@ -232,7 +232,7 @@ Details:
 - **The strictest matching rule decides: `deny`, then `ask`, then `allow`.** Order and specificity never loosen a rule, so `send_message: allow` next to `"send_*": ask` still asks, and a denied target stays blocked whatever else matches.
 - Values are exactly `allow`, `ask` or `deny`. An unknown value, a malformed rule, a blank or non-string key, or a non-mapping `approvals.tools` **blocks** the call, so a policy you wrote is never silently skipped. A `config.yaml` that fails to parse keeps enforcing the last-known-good copy's rules; with no such copy, every tool call is blocked when the file might declare a `tools` key or cannot be read at all, while a broken file that never mentions `tools` (or `deny`) leaves tools running as if no policy were set. The model sees only a generic "could not be evaluated" message; the specific problem is logged as a warning (`hermes logs`).
 - **`ask`** uses the same approval prompt as dangerous commands (CLI prompt, native buttons on messaging platforms). The prompt names the rule that asked and shows the tool's arguments (secrets redacted), and a `session` / `always` answer covers only that exact call: approving `send_message` to Alice does not approve a message to Bob.
-- The decision is made by Hermes from your config, never by a model: the smart-approval reviewer is not consulted, and nothing the agent reads (a web page, an email) can change it.
+- The decision is made by Kouri Harness from your config, never by a model: the smart-approval reviewer is not consulted, and nothing the agent reads (a web page, an email) can change it.
 - Preview a rule set before you rely on it. `hermes approvals test --tool send_message --args '{"target": "discord:123"}'` prints the call as an approval prompt would show it (secrets redacted), the verdict, the rule that decided it and every rule that matched, without running, prompting or saving anything (exit 0 allow, 2 ask, 3 deny; `--json` for scripts).
 - An ask rule names the tool explicitly, so it fires **even under `--yolo` / `/yolo` / `approvals.mode: off`**, and it is never auto-approved: cron jobs, `-q` runs and other contexts with nobody to answer block the call (`cron_mode: approve` does not cover it), and so do subagents under `delegation.subagent_auto_approve: true`. `deny` beats every bypass too.
 - Both tool dispatch paths enforce the policy on the final arguments (after plugin hooks and `tool_execution` middleware): the agent loop, and direct calls from `execute_code` scripts, Tool Search `tool_call`, and connector batches. Built-in, MCP and plugin tools are all covered. The terminal tool keeps its own command-level pipeline; use `approvals.deny` for command granularity, and `terminal: ask` only if you want every shell command gated.
@@ -243,7 +243,7 @@ When a dangerous command prompt appears, the user has a configurable amount of t
 
 An expired prompt cannot be reopened: the pending entry is discarded and the agent is told not to retry on its own within that turn. To run the operation after all, send a new message asking for it (for example "go ahead and run that now") — the agent issues a fresh tool call, which raises a fresh approval card, and a "once" approval applies only to that call. A timeout is not counted as a denial, so asking again is never penalized.
 
-You can still keep the answer you would have given for next time. When the expired prompt offered **Always** (the command is a kind Hermes may remember, not a one-run class such as a command too complex to scan), its request carries a `rule_proposal` listing the exact pattern keys **Always** would have saved. A client calls `approval.save_rule` with that request's id to add them to this profile's `command_allowlist`. The expired command stays refused and is never run by this call. A late **Approve** on the old request is still rejected. The rule is checked against the current policy and saved to the profile that asked, and a request id is saved only once (`already_saved`), unless its rule has since left `command_allowlist`, in which case saving it again restores it. The save must satisfy the same approval policy as an **Always** answer to the original prompt: with `approvals.approvers_only` set, or `approvals.approvers` narrowed to a list without `"*"`, a client that cannot identify an approver is refused (`not_allowed`). If the config write fails, a managed install refuses it, or the file read back after the write does not hold the rule (for example, an administrator pinned `command_allowlist`), the call returns `not_saved`, nothing is approved, and the same request can be saved again later. A second save of the same request while the first is still writing waits for its outcome instead of reporting it saved early. The next matching command then runs without a prompt. Expired requests are kept only in the running Hermes process, for 30 minutes each and at most 8 per chat; restarting Hermes or ending the chat discards them. This applies to sessions the TUI gateway serves directly. Sessions owned by the unified gateway do not offer it yet.
+You can still keep the answer you would have given for next time. When the expired prompt offered **Always** (the command is a kind Kouri Harness may remember, not a one-run class such as a command too complex to scan), its request carries a `rule_proposal` listing the exact pattern keys **Always** would have saved. A client calls `approval.save_rule` with that request's id to add them to this profile's `command_allowlist`. The expired command stays refused and is never run by this call. A late **Approve** on the old request is still rejected. The rule is checked against the current policy and saved to the profile that asked, and a request id is saved only once (`already_saved`), unless its rule has since left `command_allowlist`, in which case saving it again restores it. The save must satisfy the same approval policy as an **Always** answer to the original prompt: with `approvals.approvers_only` set, or `approvals.approvers` narrowed to a list without `"*"`, a client that cannot identify an approver is refused (`not_allowed`). If the config write fails, a managed install refuses it, or the file read back after the write does not hold the rule (for example, an administrator pinned `command_allowlist`), the call returns `not_saved`, nothing is approved, and the same request can be saved again later. A second save of the same request while the first is still writing waits for its outcome instead of reporting it saved early. The next matching command then runs without a prompt. Expired requests are kept only in the running Kouri Harness process, for 30 minutes each and at most 8 per chat; restarting Kouri Harness or ending the chat discards them. This applies to sessions the TUI gateway serves directly. Sessions owned by the unified gateway do not offer it yet.
 
 Configure the timeout in `~/.hermes/config.yaml`:
 
@@ -300,7 +300,7 @@ The following patterns trigger approval prompts (defined in `approval/gate.py`):
 ### Remote repository writes with nobody present
 
 A turn a person asked for merges, publishes and pushes with no prompt: an attended session, or your own
-`hermes chat -q`. A turn Hermes started by itself (a cron job, a webhook/API or other unattended platform
+`hermes chat -q`. A turn Kouri Harness started by itself (a cron job, a webhook/API or other unattended platform
 session, or a turn a Kanban wake, a background process or a delegation result started), when its
 `cron_mode`/`unattended_mode` is `deny`, refuses these instead:
 
@@ -309,13 +309,13 @@ session, or a turn a Kanban wake, a background process or a delegation result st
 - `gh api` writes: `-X`/`--method` POST, PUT, PATCH or DELETE, field flags (`-f`/`-F`/`--input`) on a REST endpoint, and GraphQL mutations
 - `git push` to `main` or `master` (including `HEAD:main`, `+main`, `:main` and `--delete main`), `git push --all` and `--mirror`, past any git global options (`git --git-dir=<repo>/.git push origin main`)
 
-A `-q` run counts as yours unless a Hermes turn launched it. A `hermes chat -q` that a Hermes turn
+A `-q` run counts as yours unless a Kouri Harness turn launched it. A `hermes chat -q` that a Kouri Harness turn
 ran (from its terminal tool, a background process, `execute_code` or a delegate) and every
 [Kanban](./features/kanban.md) worker is that turn's request, not yours: under
 `single_query_mode: deny` it refuses the writes above too, so a woken turn cannot get a merge through
 by running `hermes chat -q "merge PR 5"`. The terminal tool stamps each command it runs, and the `-q`
 reads only its own environment, never the processes above it, so a `-q` you type in your own shell
-is always yours. Under a pseudo-terminal such a Hermes-launched `-q` still runs single-query instead
+is always yours. Under a pseudo-terminal such a Kouri Harness-launched `-q` still runs single-query instead
 of opening an interactive session. A command that deliberately strips the stamp is not caught.
 
 A push to any other branch still runs, so cron jobs and woken turns keep pushing their work branches.
@@ -331,10 +331,10 @@ rather than from the agent's description:
 - **Sends to** / **Draft for** / **Deletes in**: every recipient or channel the call names. A draft
   says that nothing is sent.
 - **Acts as**: the signed-in account the app last reported for a call on it. Until a call on that app
-  has run since Hermes started, the card says the account is not known yet.
-- **Not read by Hermes**: attachments the card did not open, by name, and any recipient it could not
-  read. A call naming no recipient the card can read says "recipients not read by Hermes".
-- Whether the action can be undone, or that Hermes can't tell.
+  has run since Kouri Harness started, the card says the account is not known yet.
+- **Not read by Kouri Harness**: attachments the card did not open, by name, and any recipient it could not
+  read. A call naming no recipient the card can read says "recipients not read by Kouri Harness".
+- Whether the action can be undone, or that Kouri Harness can't tell.
 
 Gmail, Outlook and Slack send, draft and delete actions get this summary; other apps keep the plain
 card. **Allow this session** and **Always allow** cover the same action, recipients and account only:
@@ -342,7 +342,7 @@ a call to someone new, or as a different account, asks again. A call the card ca
 reply or a stored draft, whose recipients come from the thread; an account not known yet) is approved
 one call at a time, and two such calls running at once each ask for their own answer. Connecting,
 reconnecting, renaming or removing an account clears the account the cards name until the next call
-reports it. Hermes compares the account it has recorded for the app with the one the card named when
+reports it. Kouri Harness compares the account it has recorded for the app with the one the card named when
 your answer arrives and again before every request that would send the call (after any attachments
 are staged, and before each retry, including one under the tool's literal name); if the record changed,
 the call is not sent. If that happens before the first request, the call never ran. If it stops a
@@ -350,18 +350,18 @@ retry after an earlier request was already sent and its outcome is unknown (the 
 the gateway answered 5xx, or a success reply was cut off), only the retry is stopped: the original
 action may have completed. The result then says so (`OUTCOME_UNKNOWN`), and the agent is told not to
 resubmit it until its outcome has been checked, since a new call would be a new request. In both
-cases the newer account record is kept. Hermes never sends an automatic fallback (the older request
+cases the newer account record is kept. Kouri Harness never sends an automatic fallback (the older request
 form an earlier gateway needs, or the tool's literal name after the usual one was not found) while
 an earlier request's outcome is unknown, even when the account did not change: the fallback is a new
 request the gateway cannot match to the first, so it could repeat the action. The result is
 `OUTCOME_UNKNOWN` then too. The answer that invited the fallback was a gateway answer that did not say
-which account the call runs as, so, as after any such answer, Hermes drops the account it recorded for
+which account the call runs as, so, as after any such answer, Kouri Harness drops the account it recorded for
 the app (unless that answer reported the account) and the next call on the app asks again instead of
 reusing an approval given for that account. The same applies when the retry itself fails (an expired connection,
 another error, or a refused sign-in) or cannot be sent at all (the sign-in is no longer available):
-the result is `OUTCOME_UNKNOWN`, written by Hermes whatever the gateway's answer says, and it keeps
+the result is `OUTCOME_UNKNOWN`, written by Kouri Harness whatever the gateway's answer says, and it keeps
 only what repairs the connection (the reconnect link or card), never an instruction to send the call
-again. The result is also `OUTCOME_UNKNOWN` when the last request Hermes sent may have run the call
+again. The result is also `OUTCOME_UNKNOWN` when the last request Kouri Harness sent may have run the call
 and no answer to it showed how it ended, even when every earlier request was proven never to reach the
 gateway: its answer was lost or unreadable (the connection dropped after it may have connected, a
 success reply was cut off, or the reply could not be read or held no result for the call), or it
@@ -374,12 +374,12 @@ the app not connected, the provider's own error or rate limit, the policy check 
 whole after requests proven never to reach the gateway, keeps its own guidance. A redirect from the
 gateway is not followed, so it cannot resend the call past that check.
 Attachments staged before that check may already be in the gateway's file storage.
-This checks Hermes's own record, not the app: a change Hermes has not been told about, or one made
+This checks Kouri Harness's own record, not the app: a change Kouri Harness has not been told about, or one made
 after the call is sent, is not caught.
 A plugin that changes who a call reaches after you approved it (its recipients, or the
 thread, draft, message or account it acts on) is refused.
 
-The account is the one the app reported for the last call, so a change made outside Hermes (on the
+The account is the one the app reported for the last call, so a change made outside Kouri Harness (on the
 app's own site) shows on the card only after the next call on that app reports it. When calls on the
 same app run at once, the report of the call that started last is kept: an earlier call whose answer
 arrives later does not replace it or void a card naming it. A call that failed before the gateway
@@ -391,7 +391,7 @@ card naming it, as they were.
 
 A script run by [`execute_code`](./features/code-execution.md) can call `subprocess`, `os` or `shutil` directly, and those calls never pass through the patterns above. Messaging, API and other gateway sessions therefore ask once for the whole script before it starts; a denied or unanswered script never runs. `cron_mode`, `single_query_mode` and `unattended_mode` decide the script at once, as they decide a command; YOLO and `mode: off` skip the prompt.
 
-`browser_exec` gets the same whole-script prompt: its Python runs in a Browser Harness process on the Hermes host, whichever browser it drives and whatever `terminal.backend` is set to. The prompt also shows the workspace `agent_helpers.py` the harness imports before the script and the workspace `.env` it loads into its environment (as the `KEY=value` lines the harness reads, secret-looking values masked). A call that would prompt but whose workspace files cannot be shown in full (too large, not a regular file, or a `.env` that sets a variable inside a multi-line value, which the harness reads one line at a time) is refused before anyone is asked. The harness loads only the approved bytes of both files: a file rewritten or removed after the prompt stops the run (retry to be asked again). The harness daemon a call starts (a separate interpreter that inherits the harness's environment and reads `.env` again) does not start on a rewritten `.env`; one removed before it starts is simply not read again. This covers the workspace files only, not what the approved code itself reads or runs. Configured decisions that show nobody the script (`cron_mode`, `single_query_mode`, `unattended_mode`, YOLO, `mode: off`, an earlier "session"/"always" answer) decide `browser_exec` exactly as they decide `execute_code`: they read no workspace file, so an unshowable one refuses nothing, and they apply no pin. Its approvals are stored under their own key, so approving `execute_code` for a session does not approve `browser_exec`, and the reverse.
+`browser_exec` gets the same whole-script prompt: its Python runs in a Browser Harness process on the Kouri Harness host, whichever browser it drives and whatever `terminal.backend` is set to. The prompt also shows the workspace `agent_helpers.py` the harness imports before the script and the workspace `.env` it loads into its environment (as the `KEY=value` lines the harness reads, secret-looking values masked). A call that would prompt but whose workspace files cannot be shown in full (too large, not a regular file, or a `.env` that sets a variable inside a multi-line value, which the harness reads one line at a time) is refused before anyone is asked. The harness loads only the approved bytes of both files: a file rewritten or removed after the prompt stops the run (retry to be asked again). The harness daemon a call starts (a separate interpreter that inherits the harness's environment and reads `.env` again) does not start on a rewritten `.env`; one removed before it starts is simply not read again. This covers the workspace files only, not what the approved code itself reads or runs. Configured decisions that show nobody the script (`cron_mode`, `single_query_mode`, `unattended_mode`, YOLO, `mode: off`, an earlier "session"/"always" answer) decide `browser_exec` exactly as they decide `execute_code`: they read no workspace file, so an unshowable one refuses nothing, and they apply no pin. Its approvals are stored under their own key, so approving `execute_code` for a session does not approve `browser_exec`, and the reverse.
 
 Local sessions (classic CLI, TUI, Desktop, ACP editor) follow the interactive CLI's rule instead. Under `manual` (and `smart`), a turn the session's viewer typed gets **no whole-script approval**: Python-level file and process operations inside the script run without a prompt, and only the script's `terminal()` calls ask, each on the session's own prompt, as in the CLI before the one-gateway runtime. The exemption needs both a turn the viewer submitted and a viewer attached who can answer approvals when the script starts. These keep the whole-script approval in a local session:
 
@@ -440,7 +440,7 @@ On messaging platforms, the agent sends the dangerous command details to the cha
 - Reply **yes**, **y**, **approve**, **ok**, or **go** to approve
 - Reply **no**, **n**, **deny**, or **cancel** to deny
 
-A messaging approval never asks you to approve a command you cannot read in full. When the command is too long for the approval card, Hermes first sends the whole command as its own message (split across several messages if needed), and the card says the preview was shortened. If the full command cannot be shown (the send fails, or the command itself contains a triple-backtick fence), the card offers **Deny** only. Review such a command in the CLI or the desktop app. On platforms that cut long messages instead of splitting them (ntfy, DingTalk, Photon, LINE), the plain-text prompt puts the answer instructions before the command. When the command would still be cut, the prompt offers only `/deny` and shows the same "preview shortened" notice.
+A messaging approval never asks you to approve a command you cannot read in full. When the command is too long for the approval card, Kouri Harness first sends the whole command as its own message (split across several messages if needed), and the card says the preview was shortened. If the full command cannot be shown (the send fails, or the command itself contains a triple-backtick fence), the card offers **Deny** only. Review such a command in the CLI or the desktop app. On platforms that cut long messages instead of splitting them (ntfy, DingTalk, Photon, LINE), the plain-text prompt puts the answer instructions before the command. When the command would still be cut, the prompt offers only `/deny` and shows the same "preview shortened" notice.
 
 The `HERMES_EXEC_ASK=1` environment variable is automatically set when running the gateway.
 
@@ -492,7 +492,7 @@ When both are set, a narrowed `approvers` takes precedence: it is the explicit a
 
 A DM with the bot's owner keeps working when the owner is on the DM admin list. Clarify questions are not commands and only follow `approvers`.
 
-Discord interactions through the relay are checked more tightly. The relay forwards a Discord button press or application command (such as `/approve` or `/deny`) without checking who sent it. So under `approvers: ["*"]`, a member answers with one only once the relay has delivered one of their messages to this gateway (since it last started); anyone else must be the requester or one of the scope's admins, on top of the rules above. Other senders get the same note and the prompt stays pending. Any other Discord interaction (an application command such as `/status` or `/new`, a modal) from a sender the relay has not delivered a message from is dropped unless they are one of the scope's admins. When Hermes starts again, a member's application commands do nothing until they have sent a message. Ordinary messages, and button presses on the relay's other platforms, keep the rules above.
+Discord interactions through the relay are checked more tightly. The relay forwards a Discord button press or application command (such as `/approve` or `/deny`) without checking who sent it. So under `approvers: ["*"]`, a member answers with one only once the relay has delivered one of their messages to this gateway (since it last started); anyone else must be the requester or one of the scope's admins, on top of the rules above. Other senders get the same note and the prompt stays pending. Any other Discord interaction (an application command such as `/status` or `/new`, a modal) from a sender the relay has not delivered a message from is dropped unless they are one of the scope's admins. When Kouri Harness starts again, a member's application commands do nothing until they have sent a message. Ordinary messages, and button presses on the relay's other platforms, keep the rules above.
 
 Picker cards (`/model`, `/reasoning`, `/fast` and the usage-limit switch offer) and the `/update` Yes/No prompt always belong to the member who opened them, whatever `approvers` says: only that member and the chat scope's admins can tap them or, for `/update`, answer by typing. Anyone else gets the same private note and the card stays open; their typed text is an ordinary message. A member refused an admin-only command therefore cannot apply an admin's open card instead.
 
@@ -527,7 +527,7 @@ do not read the profile file for these checks.
 
 If the "always" answer cannot be saved (the file cannot be read or written, or
 the install's configuration is managed by a package manager), the approval
-still applies in the running Hermes process until it exits, and is not written
+still applies in the running Kouri Harness process until it exits, and is not written
 to `config.yaml` by that save. It stays process-local, so a later "always" answer
 in the same process whose save succeeds may write it to `config.yaml` along
 with the new entry.
@@ -550,10 +550,10 @@ Use `hermes config edit` to review or remove patterns from your permanent allowl
 :::
 
 :::caution
-Hermes re-reads `command_allowlist` before each approval check, so an entry you
+Kouri Harness re-reads `command_allowlist` before each approval check, so an entry you
 add or remove by hand applies to the next matching command in every open chat,
 with no restart. While the file cannot be read (for example, a YAML error),
-Hermes keeps the list it last read until you fix the file. That includes the chat where you answered `always`: the answer
+Kouri Harness keeps the list it last read until you fix the file. That includes the chat where you answered `always`: the answer
 is stored only in the allowlist, so removing the entry withdraws it there too.
 A separate `session` answer you gave in a chat is its own approval and still
 covers that chat until the chat ends (`/new`, or close it).
@@ -593,7 +593,7 @@ Safety rules:
 - **Only a person's approvals count.** A run that smart approval, an
   allowlist entry, a remembered `session`/`always` answer, YOLO or
   `approvals.mode: off` let through is not counted, and neither is text a
-  command printed: only the approval note Hermes records when you approve at
+  command printed: only the approval note Kouri Harness records when you approve at
   the prompt.
 - **Only reviewed patterns are proposed.** Today that is container
   lifecycle as `docker restart *`, `docker stop *` or `docker kill *`, with
@@ -630,7 +630,7 @@ Useful flags: `--days N` (history window, default 90), `--min-count N`
 
 ## File Write Safety [#file-write-safety]
 
-Before `write_file` or `patch` touches disk, Hermes checks the target path against a denylist and an optional sandbox. Blocked writes return an error to the agent immediately — **there is no approval prompt** and no way to override from the chat UI. The agent sees the refusal in the tool result and reports it.
+Before `write_file` or `patch` touches disk, Kouri Harness checks the target path against a denylist and an optional sandbox. Blocked writes return an error to the agent immediately — **there is no approval prompt** and no way to override from the chat UI. The agent sees the refusal in the tool result and reports it.
 
 ### Protected paths (always blocked)
 
@@ -640,7 +640,7 @@ These categories are always denied, even when `HERMES_WRITE_SAFE_ROOT` is unset:
 |----------|----------|
 | OS credential stores | `~/.ssh/` (keys, `authorized_keys`), `~/.aws/`, `~/.kube/`, `/etc/sudoers`, `~/.netrc` |
 | Device and kernel pseudo-filesystems | `/dev/`, `/proc/`, `/sys/`, judged on the path as given and on the file it resolves to, so a symlink to `/dev/null` is refused too (on container and remote backends, such as Docker, SSH or Modal, a symlink on the backend's side is not followed). `/dev/shm` stays writable as ordinary scratch space. A patch whose delete or move would be refused applies none of its operations. Use the terminal tool when a device or kernel file really has to be written. |
-| Hermes secret stores | `.env`, `.anthropic_oauth.json`, `auth/google_oauth.json`, the google-workspace skill's `google_token.json`, `google_client_secret.json` and `google_oauth_pending.json`, Bitwarden and 1Password caches (`bws_cache.json`, `bws_cache.enc.json`, `op_cache.json`), the Photon sidecar token (`photon-sidecar.json`), `vault/`, `browser-profile/`, `mcp-tokens/`, `pairing/` under HERMES_HOME: the active agent, every agent under `profiles/`, and the global root. Control files (`auth.json`, `config.yaml`, `webhook_subscriptions.json`) are read-denied but stay writable. |
+| Kouri Harness secret stores | `.env`, `.anthropic_oauth.json`, `auth/google_oauth.json`, the google-workspace skill's `google_token.json`, `google_client_secret.json` and `google_oauth_pending.json`, Bitwarden and 1Password caches (`bws_cache.json`, `bws_cache.enc.json`, `op_cache.json`), the Photon sidecar token (`photon-sidecar.json`), `vault/`, `browser-profile/`, `mcp-tokens/`, `pairing/` under HERMES_HOME: the active agent, every agent under `profiles/`, and the global root. Control files (`auth.json`, `config.yaml`, `webhook_subscriptions.json`) are read-denied but stay writable. |
 | Windows NT/device-namespace paths | `\??\...`, `\\.\...`, `\\?\UNC\...`, `\\?\GLOBALROOT...` — rejected for both reads and writes on every platform. On Windows, merely *resolving* such a path (e.g. `\??\UNC\host\share`) triggers outbound SMB authentication and can leak the user's NTLM hash; the prefixes also bypass normal path normalization. Ordinary extended-length local paths (`\\?\C:\...`) and plain UNC shares (`\\server\share`) are unaffected. |
 
 Project-local `.env`, `.env.local`, `.env.production` and `.envrc` files are **read-denied** anywhere on disk (the file tools refuse to read them) but remain writable: the agent can create or edit them for you, it just cannot read the values back.
@@ -667,9 +667,9 @@ When set, `write_file` and `patch` may only target paths inside the listed direc
 
 - Set automatically in the [official Docker image](https://github.com/NousResearch/hermes-agent) (`HERMES_WRITE_SAFE_ROOT=/opt/data`)
 - Supports multiple roots separated by `:` on Unix or `;` on Windows
-- **Do not add to `~/.hermes/.env` casually.** If you set it to a project directory, the agent cannot write to `~/.hermes/cron/jobs.json`, agent skills, or other Hermes state outside that prefix
+- **Do not add to `~/.hermes/.env` casually.** If you set it to a project directory, the agent cannot write to `~/.hermes/cron/jobs.json`, agent skills, or other Kouri Harness state outside that prefix
 
-To allow both a workspace and Hermes home:
+To allow both a workspace and Kouri Harness home:
 
 ```bash
 export HERMES_WRITE_SAFE_ROOT=/path/to/project:/home/you/.hermes
@@ -677,9 +677,9 @@ export HERMES_WRITE_SAFE_ROOT=/path/to/project:/home/you/.hermes
 
 Unset the variable to restore unrestricted writes (subject to the protected-path denylist). Full reference: [HERMES_WRITE_SAFE_ROOT](../reference/environment-variables.md#hermes_write_safe_root).
 
-### Cron and other Hermes state
+### Cron and other Kouri Harness state
 
-Do not ask the agent to `patch` `~/.hermes/cron/jobs.json` directly. Use the `cronjob_manage` tool, [`hermes cron`](./features/cron.md), or `/cron` — they update the job store through the supported API. The same applies to other Hermes control files when write safety blocks direct edits.
+Do not ask the agent to `patch` `~/.hermes/cron/jobs.json` directly. Use the `cronjob_manage` tool, [`hermes cron`](./features/cron.md), or `/cron` — they update the job store through the supported API. The same applies to other Kouri Harness control files when write safety blocks direct edits.
 
 :::note[Defense-in-depth, not a hard boundary]
 Write guards apply to `write_file` and `patch` only, with one exception: the Windows NT/device-namespace row is also enforced on reads — `read_file`, `search_files`, `@file:`/`@folder:` context references and the ACP file bridge all refuse those paths on the raw string, before anything resolves them. The `terminal` tool runs as the same OS user and can still `cat` or overwrite denied paths via shell commands. The denylist reduces accidental damage and gives models a clear stop signal; it does not sandbox a hostile or compromised agent.
@@ -687,7 +687,7 @@ Write guards apply to `write_file` and `patch` only, with one exception: the Win
 
 ## User Authorization (Gateway)
 
-When running the messaging gateway, Hermes controls who can interact with the bot through a layered authorization system.
+When running the messaging gateway, Kouri Harness controls who can interact with the bot through a layered authorization system.
 
 ### Authorization Check Order
 
@@ -735,7 +735,7 @@ or configure platform allowlists (e.g., TELEGRAM_ALLOWED_USERS=your_id).
 
 ### DM Pairing System
 
-For more flexible authorization, Hermes includes a code-based pairing system. Instead of requiring user IDs upfront, unknown users receive a one-time pairing code that the bot owner approves via the CLI.
+For more flexible authorization, Kouri Harness includes a code-based pairing system. Instead of requiring user IDs upfront, unknown users receive a one-time pairing code that the bot owner approves via the CLI.
 
 **How it works:**
 
@@ -813,7 +813,7 @@ restart the container — the entrypoint will fix ownership on the next start.
 
 ## Container Isolation
 
-When using the `docker` terminal backend, Hermes applies strict security hardening to every container.
+When using the `docker` terminal backend, Kouri Harness applies strict security hardening to every container.
 
 ### Docker Security Flags
 
@@ -931,13 +931,13 @@ required_credential_files:
     description: Google OAuth2 client credentials
 ```
 
-When loaded, Hermes checks if these files exist in the active agent's `HERMES_HOME` and registers them for mounting:
+When loaded, Kouri Harness checks if these files exist in the active agent's `HERMES_HOME` and registers them for mounting:
 
 - **Docker**: Read-only bind mounts (`-v host:container:ro`)
 - **Modal**: Mounted at sandbox creation + synced before each command (handles mid-session OAuth setup)
 - **Local**: No action needed (files already accessible)
 
-A skill's declaration is checked against a deny-list: Hermes refuses its own state (`config.yaml`, `state.db` and its sidecars, `SOUL.md`, `sessions/`, `memories/`, `logs/`, `skills/`, `cron/`, also under `profiles/<name>/`) and the master credential stores, by the declared name and by the file it resolves to, and reports a refused entry as a missing credential file. Other files under `HERMES_HOME` are not refused, so install only skills you trust. The `terminal.credential_files` list below is operator config and is not limited this way.
+A skill's declaration is checked against a deny-list: Kouri Harness refuses its own state (`config.yaml`, `state.db` and its sidecars, `SOUL.md`, `sessions/`, `memories/`, `logs/`, `skills/`, `cron/`, also under `profiles/<name>/`) and the master credential stores, by the declared name and by the file it resolves to, and reports a refused entry as a missing credential file. Other files under `HERMES_HOME` are not refused, so install only skills you trust. The `terminal.credential_files` list below is operator config and is not limited this way.
 
 You can also list credential files manually in `config.yaml`:
 
@@ -950,18 +950,18 @@ terminal:
 
 Paths are relative to `~/.hermes/`. Files are mounted to `/root/.hermes/` inside the container. This list is read by `terminal_backends/credential_files.py` (`terminal.credential_files`) — it lives under the `terminal:` block but is loaded by the credential-files module, not the core terminal backend, so it isn't part of the bundled `DEFAULT_CONFIG` snapshot.
 
-The [managed scope](./managed-scope.md) can set this list too. From either source, Hermes's own credential stores (`.env`, `auth.json`, `mcp-tokens/` and the other files the agent is denied from reading) are never mounted: an entry that names one is skipped with a warning, as it is when a skill asks for it. The Google Workspace token files above are the exception a skill has as well.
+The [managed scope](./managed-scope.md) can set this list too. From either source, Kouri Harness's own credential stores (`.env`, `auth.json`, `mcp-tokens/` and the other files the agent is denied from reading) are never mounted: an entry that names one is skipped with a warning, as it is when a skill asks for it. The Google Workspace token files above are the exception a skill has as well.
 
 ### Borrowed CLI logins (Codex CLI, Claude Code) [#borrowed-cli-logins]
 
-When Hermes has no usable login of its own for `openai-codex` or `anthropic`, it can borrow the Codex CLI's `~/.codex/auth.json` and Claude Code's `~/.claude/.credentials.json` (or Keychain entry) and refresh them on your behalf. Both use single-use, rotating refresh tokens: once two programs hold one token family, whichever refreshes first invalidates the other's copy, which shows up as "I logged in once in the terminal and Hermes keeps failing" (or the reverse). If you run those CLIs alongside Hermes, give Hermes its own login and turn adoption off:
+When Kouri Harness has no usable login of its own for `openai-codex` or `anthropic`, it can borrow the Codex CLI's `~/.codex/auth.json` and Claude Code's `~/.claude/.credentials.json` (or Keychain entry) and refresh them on your behalf. Both use single-use, rotating refresh tokens: once two programs hold one token family, whichever refreshes first invalidates the other's copy, which shows up as "I logged in once in the terminal and Kouri Harness keeps failing" (or the reverse). If you run those CLIs alongside Kouri Harness, give Kouri Harness its own login and turn adoption off:
 
 ```yaml
 auth:
   adopt_external_logins: false   # default: true
 ```
 
-With the switch off Hermes never reads or refreshes those files: the `claude_code` credential-pool row disappears, `hermes auth list` prints one line saying so, and the log carries one INFO line per process. Only automatic adoption is affected — `hermes auth add openai-codex` still asks before importing an existing Codex CLI login. Automatic recovery also only repairs the credential Hermes already holds: a Codex CLI/Desktop login into a different ChatGPT workspace is refused with a warning (re-authenticate with `hermes auth add openai-codex`), and a login you complete while recovery is running is never overwritten. Add your own logins with `hermes auth add anthropic` / `hermes auth add openai-codex`.
+With the switch off Kouri Harness never reads or refreshes those files: the `claude_code` credential-pool row disappears, `hermes auth list` prints one line saying so, and the log carries one INFO line per process. Only automatic adoption is affected — `hermes auth add openai-codex` still asks before importing an existing Codex CLI login. Automatic recovery also only repairs the credential Kouri Harness already holds: a Codex CLI/Desktop login into a different ChatGPT workspace is refused with a warning (re-authenticate with `hermes auth add openai-codex`), and a login you complete while recovery is running is never overwritten. Add your own logins with `hermes auth add anthropic` / `hermes auth add openai-codex`.
 
 A provider plugin that drives Claude Code itself (for example the Claude Code subscription provider) takes over Claude Code's login while it is enabled: the built-in `anthropic` provider then stops borrowing it, so it no longer shows as signed in through that login or bills requests to it, and `hermes auth list` says which plugin uses it. To keep the built-in `anthropic` provider as well, give it a login of its own with `hermes auth add anthropic`; disabling the plugin brings the borrowing back.
 
@@ -970,7 +970,7 @@ A provider plugin that drives Claude Code itself (for example the Claude Code su
 | Sandbox | Default Filter | Passthrough Override |
 |---------|---------------|---------------------|
 | **execute_code** | Blocks vars containing `KEY`, `TOKEN`, `SECRET`, `PASSWORD`, `CREDENTIAL`, `PASSWD`, `AUTH` in name; only allows safe-prefix vars through | ✅ Passthrough vars bypass both checks |
-| **terminal** (local) | Blocks explicit Hermes infrastructure vars (provider keys, gateway tokens, tool API keys) and the secrets installed plugins declare (`type: secret` settings, `requires_env` entries marked `secret`/`password`) | ✅ Passthrough vars bypass the blocklist |
+| **terminal** (local) | Blocks explicit Kouri Harness infrastructure vars (provider keys, gateway tokens, tool API keys) and the secrets installed plugins declare (`type: secret` settings, `requires_env` entries marked `secret`/`password`) | ✅ Passthrough vars bypass the blocklist |
 | **terminal** (Docker) | No host env vars by default | ✅ Passthrough vars + `docker_forward_env` forwarded via `-e` |
 | **terminal** (SSH) | No host env vars by default | ✅ Passthrough vars forwarded via `SendEnv`; the remote `sshd_config` needs a matching `AcceptEnv` (see [SSH backend](configuration.mdx#ssh-backend)) |
 | **terminal** (Modal) | No host env/files by default | ✅ Credential files mounted; env passthrough via sync |
@@ -982,7 +982,7 @@ A provider plugin that drives Claude Code itself (for example the Claude Code su
 - Credential files are mounted **read-only** into Docker containers
 - Skills Guard scans skill content for suspicious env access patterns before installation
 - Missing/unset vars are never registered (you can't leak what doesn't exist)
-- Hermes infrastructure secrets (provider API keys, gateway tokens) should never be added to `env_passthrough` — they have dedicated mechanisms. Such a name is refused when declared, and a declared name that a platform adapter claims later (a plugin adapter registering after the skill loaded) stops being forwarded from then on. Hermes' own credentials (bot tokens, the Slack signing secret, dashboard sign-in credentials such as `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD_HASH`, 1Password service-account, Connect and `op signin` session settings) are not inherited by commands the model runs (terminal, `execute_code`, MCP servers) or by credentialed CLIs, and are refused here too; Hermes' own 1Password lookups and a restart of a profile's own gateway keep the ones they use
+- Kouri Harness infrastructure secrets (provider API keys, gateway tokens) should never be added to `env_passthrough` — they have dedicated mechanisms. Such a name is refused when declared, and a declared name that a platform adapter claims later (a plugin adapter registering after the skill loaded) stops being forwarded from then on. Kouri Harness' own credentials (bot tokens, the Slack signing secret, dashboard sign-in credentials such as `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD_HASH`, 1Password service-account, Connect and `op signin` session settings) are not inherited by commands the model runs (terminal, `execute_code`, MCP servers) or by credentialed CLIs, and are refused here too; Kouri Harness' own 1Password lookups and a restart of a profile's own gateway keep the ones they use
 
 ## MCP Credential Handling
 
@@ -998,7 +998,7 @@ PATH, HOME, USER, LANG, LC_ALL, TERM, SHELL, TMPDIR
 
 Plus any `XDG_*` variables. All other environment variables (API keys, tokens, secrets) are **stripped**.
 
-Variables supplied by an [external secret source](secrets/index.md) (Bitwarden, 1Password, a command helper) are also passed, except Hermes-managed credentials: model-provider keys, tool keys Hermes uses itself, and bot, gateway and relay tokens. That covers every name Hermes reads such a credential by: the numbered rotation keys (`DEEPSEEK_API_KEY_2`), any variable a [credential pool](features/credential-pools.md) entry points at (`source: env:MY_KEY`), any variable the agent's `config.yaml` names as a provider key (`key_env` / `api_key_env` on `model`, `custom_providers`, `providers`, `auxiliary` or fallback entries, or a credential field such as `api_key` written as `${VAR}` / `${env:VAR}`), any variable a remote MCP server's `headers` reference as `${VAR}` or `${env:VAR}`, and the agent-suffixed form the active agent uses (`TELEGRAM_BOT_TOKEN_<PROFILE>`). Those are stripped wherever they are stored. If a server needs one, declare it in that server's `env` (for example `OPENAI_API_KEY: "${OPENAI_API_KEY}"`).
+Variables supplied by an [external secret source](secrets/index.md) (Bitwarden, 1Password, a command helper) are also passed, except Kouri Harness-managed credentials: model-provider keys, tool keys Kouri Harness uses itself, and bot, gateway and relay tokens. That covers every name Kouri Harness reads such a credential by: the numbered rotation keys (`DEEPSEEK_API_KEY_2`), any variable a [credential pool](features/credential-pools.md) entry points at (`source: env:MY_KEY`), any variable the agent's `config.yaml` names as a provider key (`key_env` / `api_key_env` on `model`, `custom_providers`, `providers`, `auxiliary` or fallback entries, or a credential field such as `api_key` written as `${VAR}` / `${env:VAR}`), any variable a remote MCP server's `headers` reference as `${VAR}` or `${env:VAR}`, and the agent-suffixed form the active agent uses (`TELEGRAM_BOT_TOKEN_<PROFILE>`). Those are stripped wherever they are stored. If a server needs one, declare it in that server's `env` (for example `OPENAI_API_KEY: "${OPENAI_API_KEY}"`).
 
 Variables explicitly defined in the MCP server's `env` config are passed through:
 
@@ -1053,7 +1053,7 @@ All URL-capable tools (web search, web extract, vision, browser) validate URLs b
 
 SSRF protection is always active for internet-facing use and DNS failures are treated as blocked (fail-closed), with one exception for proxies, below. Redirect chains are re-validated at each hop to prevent redirect-based bypasses.
 
-When a proxy is configured in the environment (`HTTPS_PROXY`, `HTTP_PROXY` or `ALL_PROXY`), a hostname this machine cannot resolve is allowed through and the proxy resolves it, because networks that only reach the internet through a proxy often block direct DNS. Hermes cannot see which address the proxy picks, so the proxy's own rules must keep internal destinations out of reach. Cloud metadata hostnames, private IP addresses written directly in the URL, and names that do resolve locally to a blocked address are still refused.
+When a proxy is configured in the environment (`HTTPS_PROXY`, `HTTP_PROXY` or `ALL_PROXY`), a hostname this machine cannot resolve is allowed through and the proxy resolves it, because networks that only reach the internet through a proxy often block direct DNS. Kouri Harness cannot see which address the proxy picks, so the proxy's own rules must keep internal destinations out of reach. Cloud metadata hostnames, private IP addresses written directly in the URL, and names that do resolve locally to a blocked address are still refused.
 
 The same guard covers fetches whose URL comes from a remote party rather than from you: image/video URLs returned by a generation provider, reference-image URLs a model supplies for edits, pet spritesheets and the petdex manifest, and skills-hub index entries. A provider or index that points one of those at a private or metadata address is refused before any connection opens; the operator's own provider `base_url` is not affected — a download fetched directly from your configured `base_url` (the OpenRouter video content endpoint) skips only the private-address class check on that first hop, while the cloud-metadata floor still applies and any redirect it issues is re-validated in full — and an image-generation provider hosted on your LAN needs `security.allow_private_urls: true` (below) for the *result* URLs it returns to be cached locally.
 
@@ -1074,7 +1074,7 @@ The [managed scope](./managed-scope.md) can pin this key (or the legacy `browser
 
 #### What `allow_private_urls` covers, and what it doesn't
 
-The setting guards the fetches Hermes makes or hands to a remote browser; it does
+The setting guards the fetches Kouri Harness makes or hands to a remote browser; it does
 not stop every route to a private host. With it `false`:
 
 | Surface | Private URL (`localhost`, `192.168.x.x`, ...) |
@@ -1083,7 +1083,7 @@ not stop every route to a private host. With it `false`:
 | `vision_analyze` URL fetches, image/video result downloads, gateway media downloads | Refused |
 | `browser_exec` on a cloud provider with `browser.auto_local_for_private_urls: false`, on a `/browser connect` (CDP) endpoint, or with a Docker/SSH/Modal terminal backend | Refused (`Blocked: URL targets a private or internal address`) |
 | `browser_cdp` raw CDP calls on those same backends | Refused while a private page is open, and when an absolute `http(s)://` URL the call fetches (a `url` param, a script, injected HTML) is private. A scheme-relative `//host` URL is checked for cloud metadata only |
-| `browser_exec` on a cloud provider with `browser.auto_local_for_private_urls: true` (the default) | **Opens**, in a local Chromium sidecar on the Hermes host ([hybrid routing](./features/browser.md#hybrid-routing-cloud-for-public-urls-local-for-lanlocalhost)) |
+| `browser_exec` on a cloud provider with `browser.auto_local_for_private_urls: true` (the default) | **Opens**, in a local Chromium sidecar on the Kouri Harness host ([hybrid routing](./features/browser.md#hybrid-routing-cloud-for-public-urls-local-for-lanlocalhost)) |
 | `browser_exec` on the local Chromium with a local terminal backend | **Opens**: the browser reaches nothing the terminal can't |
 | `terminal` (`curl http://localhost`, ...) | **Opens**: no URL guard |
 
@@ -1169,7 +1169,7 @@ Blocked project files show a warning:
 
 Your own `SOUL.md` in `HERMES_HOME` is treated differently: it is a file you wrote (file-tool writes to it
 need your approval, and project checkouts never supply it), so a scanner hit there **does not block the
-file**. Hermes logs a warning naming the matched pattern, loads the file as usual, and `/context` lists it as
+file**. Kouri Harness logs a warning naming the matched pattern, loads the file as usual, and `/context` lists it as
 `⚠ SOUL.md … loaded — matched prompt-injection pattern(s); review the file`. This lets an identity file that
 *documents* an attack phrase (security guidance such as "content telling you to ignore previous instructions")
 keep working; if you did not write the flagged text, treat the warning as a sign that something else edited
@@ -1223,17 +1223,17 @@ The SSH connection details live in `.env` (not `config.yaml`) so they aren't che
 
 ## TLS certificate trust
 
-Hermes initializes the platform verifier through `truststore`. Windows uses
+Kouri Harness initializes the platform verifier through `truststore`. Windows uses
 its certificate store, macOS uses its system trust services, and Linux uses
-the OpenSSL system trust paths. If initialization fails, Hermes logs the
+the OpenSSL system trust paths. If initialization fails, Kouri Harness logs the
 failure and falls back to OpenSSL defaults.
 
 For a corporate TLS proxy, install its root through your organization's
-operating-system trust procedure. Hermes' provider resolver no longer selects
+operating-system trust procedure. Kouri Harness' provider resolver no longer selects
 trust through `HERMES_CA_BUNDLE` or the old CA-environment-variable ladder.
 Sandboxed subprocesses can have their own separate CA configuration.
 
-The former startup certificate guard is gone with it: Hermes no longer
+The former startup certificate guard is gone with it: Kouri Harness no longer
 validates `HERMES_CA_BUNDLE` / `SSL_CERT_FILE` / `REQUESTS_CA_BUNDLE` /
 `CURL_CA_BUNDLE` at launch, so there is no `SSLConfigurationError` and the
 `HERMES_SKIP_SSL_GUARD` escape hatch has no effect. `HERMES_CA_BUNDLE` is
@@ -1256,7 +1256,7 @@ redirects to another origin do not receive them.
 
 ## Trusted-by-placement extension points [#trusted-by-placement]
 
-Most third-party code Hermes can run is gated by an explicit allow-list: general plugins need `plugins.enabled`, shell hooks need a first-use approval (or `hooks_auto_accept`), MCP servers are listed in config. One surface is deliberately different:
+Most third-party code Kouri Harness can run is gated by an explicit allow-list: general plugins need `plugins.enabled`, shell hooks need a first-use approval (or `hooks_auto_accept`), MCP servers are listed in config. One surface is deliberately different:
 
 | Extension point | Loaded from | Loaded when | Opt-in |
 |-----------------|-------------|-------------|--------|
@@ -1266,7 +1266,7 @@ The gateway imports every valid hook directory in-process, with the gateway's ow
 
 ## Supply-chain advisory checking
 
-Hermes ships with a built-in advisory scanner that flags Python packages in the active venv that match a curated catalog of known-compromised versions (supply-chain worms like the May 2026 `mistralai 2.4.6` poisoning). Implementation lives in `hermes_cli/security_advisories.py`.
+Kouri Harness ships with a built-in advisory scanner that flags Python packages in the active venv that match a curated catalog of known-compromised versions (supply-chain worms like the May 2026 `mistralai 2.4.6` poisoning). Implementation lives in `hermes_cli/security_advisories.py`.
 
 How it runs:
 
@@ -1297,7 +1297,7 @@ uses the same dependency transaction as plugin admission:
 2. PM prepares a complete environment with the existing extras and enabled plugin requirements.
 3. Without plugin members, it uses the committed lock unchanged. With members, it resolves from the previous selection before a frozen workspace sync.
 4. It validates the candidate before publishing its selection. A failed candidate leaves the previous environment selected.
-5. If the current process uses the previous environment, PM reports that Hermes must restart. It does not replace imported libraries in place.
+5. If the current process uses the previous environment, PM reports that Kouri Harness must restart. It does not replace imported libraries in place.
 
 Shipped source, locks, and signed payloads remain unchanged. Additional tools
 and Python environments use writable storage outside the base artifact.

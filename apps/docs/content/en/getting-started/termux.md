@@ -1,10 +1,10 @@
 ---
 sidebar_position: 3
 title: "Android / Termux"
-description: "Install Hermes Agent on Android from its signed Termux APT repository"
+description: "Install Kouri Harness on Android from its signed Termux APT repository"
 ---
 
-# Hermes on Android with Termux
+# Kouri Harness on Android with Termux
 
 :::danger[Termux is currently broken]
 The Termux package does not work reliably right now. A fix is in progress and
@@ -13,7 +13,7 @@ does not run. No stable Termux release has been published yet, so the steps
 use the `canary` channel; the `stable` URLs return 404.
 :::
 
-The Termux package runs Hermes on **aarch64 (arm64-v8a)** Android devices.
+The Termux package runs Kouri Harness on **aarch64 (arm64-v8a)** Android devices.
 APT packages are published under
 `https://hermes-assets.nousresearch.com/releases/termux/<channel>`.
 Only the `canary` channel is published right now:
@@ -79,7 +79,7 @@ Do not use the desktop/server `install.sh` or a glibc Linux archive on this targ
      > "$PREFIX/etc/apt/sources.list.d/hermes-agent.list"
    ```
 
-5. Install Hermes:
+5. Install Kouri Harness:
 
    ```bash
    pkg update

@@ -1,6 +1,7 @@
 """Local execution environment — spawn-per-call with session snapshot."""
 
 import contextlib
+import contextvars
 import logging
 import ntpath
 import os
@@ -27,6 +28,7 @@ from agent.turn_lineage import mark_turn_child_env
 from hermes_constants import get_hermes_home_override, get_process_hermes_home
 from hermes_constants_scratch import subtree_touched_since, written_since
 from terminal_backends.environment import BaseEnvironment, _SHELL_ENV_NAME_RE
+from terminal_backends import local_command_sandbox
 from terminal_backends.environment_output import _pipe_stdin
 from hermes_cli._subprocess_compat import agent_job_prefix, windows_hide_flags
 from hermes_cli.plugins_session_env import session_env_names
@@ -54,6 +56,11 @@ from hermes_cli.profile_env import is_global_env, is_process_home, load_env_file
 
 
 _IS_WINDOWS = platform.system() == "Windows"
+
+# The command-sandbox decision for the spawn in flight: set by execute(), read by
+# _prepare_command/_wrap_command/_run_bash. A ContextVar (not TLS) because base.execute
+# spawns through agent.deadline.run_bounded_sync, whose worker inherits this context.
+_CONFINED_RUN: contextvars.ContextVar = contextvars.ContextVar("hermes_confined_run", default=None)
 
 logger = logging.getLogger(__name__)
 
@@ -1655,11 +1662,53 @@ class LocalEnvironment(HostEnvShell):
         and read a different file. On Windows ``_resolve_safe_cwd`` also normalises ``/c/...``."""
         return _resolve_safe_cwd(self.cwd)
 
+    # --- Command sandbox (see terminal_backends/local_command_sandbox.py) ---
+    def _confined_run(self, cwd: str) -> "local_command_sandbox.ConfinedRun | None":
+        """The confinement for one command, or None when it runs directly. Fails closed:
+        an enabled gate with no launcher has no unsandboxed fallback."""
+        if not local_command_sandbox.active():
+            return None
+        cfg = local_command_sandbox.settings()
+        if local_command_sandbox.resolve_binary(cfg) is None:
+            raise RuntimeError(local_command_sandbox.missing_binary_message(cfg))
+        shell = local_command_sandbox.confined_shell()
+        if shell is None:
+            raise RuntimeError(local_command_sandbox.unsupported_shell_message())
+        return local_command_sandbox.make_run(
+            shell=shell, cfg=cfg, cwd=cwd, scratch=self.get_temp_dir(), cwd_marker=self._cwd_marker)
+
+    def execute(self, command, cwd: str = "", **kwargs):
+        # ContextVar, not thread-local: base.execute spawns on a deadline worker that inherits
+        # the caller's context (copy_context), so a TLS value would be invisible there.
+        token = _CONFINED_RUN.set(self._confined_run(cwd or self.cwd))
+        try:
+            return super().execute(command, cwd=cwd, **kwargs)
+        finally:
+            _CONFINED_RUN.reset(token)
+
+    def _posix_rewrites_enabled(self) -> bool:
+        run = _CONFINED_RUN.get()
+        return run is None or run.shell.kind == "posix"
+
+    def _prepare_command(self, command: str) -> tuple[str, str | None]:
+        # The sudo/macOS rewrites are bash-shaped; a confined PowerShell command must reach
+        # the shell exactly as the model wrote it.
+        if self._posix_rewrites_enabled():
+            return super()._prepare_command(command)
+        return command, None
+
+    def _wrap_command(self, command: str, cwd: str, *, cwd_fallback: bool = False) -> str:
+        run = _CONFINED_RUN.get()
+        if run is None or run.shell.kind == "posix":
+            return super()._wrap_command(command, cwd, cwd_fallback=cwd_fallback)
+        return local_command_sandbox.powershell_script(command, cwd=cwd, markers=run)
+
     def _launch_prefix(self, launch: HostLaunch) -> tuple[str, ...]:
         return ()
 
     def _run_bash(self, cmd_string: str, *, login: bool = False, timeout: int = 120,
                   stdin_data: str | None = None) -> subprocess.Popen:
+        run = _CONFINED_RUN.get()
         bash = _find_bash()
         run_env = _make_run_env(self.env)
         handoff = getattr(self, "_secret_handoff", None)  # absent on bare test doubles (__new__)
@@ -1682,7 +1731,7 @@ class LocalEnvironment(HostEnvShell):
         # Login invocations (init_session's env snapshot) source the user's rc /
         # custom init files so nvm/asdf/pyenv land on PATH in the snapshot; then the
         # spawn env's dirs a resetting profile dropped are re-appended (#56634).
-        if login:
+        if login and (run is None or run.shell.kind == "posix"):
             cmd_string = _append_dropped_path_entries(cmd_string, run_env.get("PATH", ""))
             cmd_string = _prepend_shell_init(cmd_string, _resolve_shell_init_files())
         command_file = None
@@ -1693,7 +1742,13 @@ class LocalEnvironment(HostEnvShell):
                 command_file, cmd_string = _stage_bash_command(cmd_string, self.get_temp_dir())
             spawn_cwd = self._spawn_cwd()
             launch = HostLaunch(spawn_cwd, "login" if login else "command", secret_fd >= 0)
-            args = [*agent_job_prefix(cmd_string), *self._launch_prefix(launch), bash, *(["-l"] if login else []), "-c", cmd_string]
+            if run is None:
+                args = [*agent_job_prefix(cmd_string), *self._launch_prefix(launch), bash, *(["-l"] if login else []), "-c", cmd_string]
+            else:
+                binary = local_command_sandbox.resolve_binary(run.settings)
+                if binary is None:  # _confined_run validated it; a vanished binary still fails closed
+                    raise RuntimeError(local_command_sandbox.missing_binary_message(run.settings))
+                args = local_command_sandbox.sandbox_argv(run.settings, binary, run, cmd_string, login=login)
             # Not spawn_owned: an awaited command needs no spawn-ledger entry; own_process_groups below hands
             # its group to the owner-death supervisor and _wait_for_process releases it.
             # Foreground parity with the background scope: an OOM/limit breach inside the
@@ -1719,6 +1774,8 @@ class LocalEnvironment(HostEnvShell):
                     os.close(fd)  # the child holds its copy; the reader sees EOF once it is gone
         proc._hermes_command_file = command_file
         proc._hermes_secret_reader = secret_reader
+        if run is not None:
+            proc._hermes_confined_run = run
         if not _IS_WINDOWS:
             # The command dies with this process however it dies: a SIGKILLed / OOM-killed host left a
             # running `npm run dev` or `sleep` on init. Released once the wait returns (see below).
@@ -1744,8 +1801,10 @@ class LocalEnvironment(HostEnvShell):
         exactly as on a graceful exit. A command that yielded to background took the group with it
         (``ProcessRegistry.adopt_local`` clears ``_hermes_owned_pgid``). The secret hand-off reader
         is joined first, so the next command sees what this one exported."""
+        run = getattr(proc, "_hermes_confined_run", None)
         try:
-            return super()._wait_for_process(proc, *args, **kwargs)
+            result = super()._wait_for_process(proc, *args, **kwargs)
+            return local_command_sandbox.finalize(result, run) if run is not None else result
         finally:
             # A failed shell startup may never have evaluated its unlink prefix.
             command_file = getattr(proc, "_hermes_command_file", None)

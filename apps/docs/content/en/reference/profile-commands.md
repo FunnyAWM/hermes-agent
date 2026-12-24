@@ -206,7 +206,7 @@ Alias:   ~/.local/bin/work
 hermes profile alias <name> [options]
 ```
 
-Regenerates the shell alias script at `~/.local/bin/<name>` (`<name>.bat` on Windows). Useful if the alias was accidentally deleted or if you need to update it after moving your Hermes installation.
+Regenerates the shell alias script at `~/.local/bin/<name>` (`<name>.bat` on Windows). Useful if the alias was accidentally deleted or if you need to update it after moving your Kouri Harness installation.
 
 | Argument / Option | Description |
 |-------------------|-------------|
@@ -455,7 +455,7 @@ hermes profile info <name>
 ```
 
 Prints the agent's distribution manifest — name, version, required
-Hermes version, author, env var requirements, the source URL/path, and
+Kouri Harness version, author, env var requirements, the source URL/path, and
 the `Installed:` timestamp recorded when the distribution was last
 `install`-ed or `update`-d. Useful for checking what a shared agent
 needs before installing it, and for spotting "this agent was installed
@@ -514,7 +514,7 @@ distribution_owned:   # optional; defaults to SOUL.md, config.yaml,
 
 `hermes_requires` supports `>=`, `<=`, `==`, `!=`, `>`, `<`, or a bare
 version (treated as `>=`). Install fails with a clear error if the current
-Hermes version doesn't satisfy the spec.
+Kouri Harness version doesn't satisfy the spec.
 
 `distribution_owned` is optional. If set, only those paths are updated;
 anything else in the agent stays user-owned. A directory of skills, such as
@@ -530,7 +530,7 @@ Authoring a distribution is just a git push:
 1. In your agent directory, create `distribution.yaml` with at least `name`
    and `version`.
 2. Initialize a git repo (or use an existing one) and push to GitHub /
-   GitLab / any host Hermes can clone from.
+   GitLab / any host Kouri Harness can clone from.
 3. Tell recipients to run `hermes profile install <your-repo-url>`.
 
 Use git tags for versioned releases — recipients who clone `HEAD` get your

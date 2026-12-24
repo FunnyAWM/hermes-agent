@@ -119,7 +119,7 @@ it('seats a Bot from another connection: the room on this gateway, the invitatio
   // Two default Bots: the one from Mac Mini joins under a handle and name that say where it runs.
   expect(create.members).toEqual([
     { member_id: 'default', profile: 'default', handle: 'hermes', target: { kind: 'local', profile: 'default' } },
-    { member_id: 'mac-mini', profile: 'default', handle: 'mac-mini', display_name: 'Hermes · Mac Mini',
+    { member_id: 'mac-mini', profile: 'default', handle: 'mac-mini', display_name: 'Kouri Harness · Mac Mini',
       target: { kind: 'peer', peer_id: 'install:3f2a0000000000000000000000000000', installation_id: 'install:3f2a0000000000000000000000000000', profile: 'default',
         capability_digest: MINI.room_link.catalog.catalog_digest } }])
   expect(calls.find(call => call[1] === 'groups.peer.invite')![2]).toEqual({
@@ -145,9 +145,9 @@ it.each([
   gateways(local, peer)
   await createWithMini(await openDialog())
   // The opened group chat's row says why; one notice names who is missing, so a failed seat is never silent.
-  expect(notify.mock.calls).toEqual([[{ kind: 'warning', message: words.createdNotJoined.replace('{names}', 'Hermes · Mac Mini') }]])
+  expect(notify.mock.calls).toEqual([[{ kind: 'warning', message: words.createdNotJoined.replace('{names}', 'Kouri Harness · Mac Mini') }]])
   const [binding] = Object.values($canonicalGroupBindings.get())
-  expect(peerJoinText($peerJoinErrors.get()[peerJoinKey(binding, 'mac-mini')], 'Hermes · Mac Mini', words)).toBe(why.replace('{name}', 'Hermes · Mac Mini'))
+  expect(peerJoinText($peerJoinErrors.get()[peerJoinKey(binding, 'mac-mini')], 'Kouri Harness · Mac Mini', words)).toBe(why.replace('{name}', 'Kouri Harness · Mac Mini'))
   expect(request.mock.calls.some(call => call[1] === 'groups.peer.register')).toBe(registers)
   expect(Object.values($canonicalGroupBindings.get())).toHaveLength(1)
   expect(request.mock.calls.filter(call => call[1] === 'groups.create')).toHaveLength(1)
@@ -489,7 +489,7 @@ it.each(['owner', 'lender'])('keeps the draft and a working Retry after a failed
   if (failing === 'owner') {
     offline = true
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Create group (2)' })) })
-  } else {expect(screen.getByText('Could not check Mac Mini. Make sure Hermes is running there, then retry.')).toBeTruthy()}
+  } else {expect(screen.getByText('Could not check Mac Mini. Make sure Kouri Harness is running there, then retry.')).toBeTruthy()}
 
   expect((screen.getByRole('button', { name: 'Create group (2)' }) as HTMLButtonElement).disabled).toBe(true)
   expect(dialog.baseElement.querySelector('[data-group-engine="desktop"]')).toBeNull()
@@ -505,7 +505,7 @@ it.each(['owner', 'lender'])('keeps the draft and a working Retry after a failed
 
 
 it.each([
-  ['mixed', 'default-this-device', undefined, 'Hermes'],
+  ['mixed', 'default-this-device', undefined, 'Kouri Harness'],
   ['mixed', 'default-this-device', 'Custom name', 'Custom name'],
   ['mixed', 'hermes', undefined, undefined],
   ['local', 'default-this-device', undefined, undefined]

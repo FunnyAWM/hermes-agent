@@ -33,7 +33,7 @@ def test_relaunched_desktop_does_not_hold_its_app_folder(tmp_path: Path) -> None
     # arguments blocks on its settings dialog. A console exe (cmd.exe) waiting on its own
     # console is not enough: created through WMI it intermittently exits within seconds,
     # before its cwd can be read.
-    relaunch = app_dir / 'Hermes.exe'
+    relaunch = app_dir / 'Kouri Harness.exe'
     shutil.copy2(Path(os.environ.get('SystemRoot', r'C:\Windows')) / 'System32' / 'wscript.exe', relaunch)
 
     result = subprocess.run(

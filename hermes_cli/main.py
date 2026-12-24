@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Hermes CLI - Main entry point.
+# health: allow FILE_LINES -- composition root: every top-level command registers here (upstream pattern: import + forwarder + build call); the fork needs the same shape for `hermes sync`, handlers stay lazy via _forward_command
+"""Kouri Harness CLI - Main entry point.
 
 Usage:
     hermes                     # Interactive chat (default)
@@ -938,7 +939,7 @@ def _has_any_provider_configured(*, strict_profile_scope: bool = False) -> bool:
         except Exception:
             pass
 
-    # Claude Code OAuth credentials count only once Hermes is explicitly
+    # Claude Code OAuth credentials count only once Kouri Harness is explicitly
     # configured — having Claude Code installed isn't consent to use its tokens.
     if _has_hermes_config and not strict_profile_scope:
         try:
@@ -1361,7 +1362,7 @@ def _first_run_setup_guard(args) -> None:
     from hermes_cli.setup import is_interactive_stdin, print_noninteractive_setup_guidance
     profile_message = no_provider_message_for_profile()
     print()
-    print(profile_message or "It looks like Hermes isn't configured yet -- no API keys or providers found.")
+    print(profile_message or "It looks like Kouri Harness isn't configured yet -- no API keys or providers found.")
     print()
     if profile_message is None:
         print("  Run:  hermes setup\n")
@@ -1537,7 +1538,7 @@ def _forward_command(name: str, module: str, attr: str, *, forward_return: bool 
 
 
 cmd_setup = _forward_command("cmd_setup", "hermes_cli.setup", "run_setup_wizard", doc='Interactive setup wizard.')
-cmd_login = _forward_command("cmd_login", "hermes_cli.auth", "login_command", doc='Authenticate Hermes CLI with a provider.')
+cmd_login = _forward_command("cmd_login", "hermes_cli.auth", "login_command", doc='Authenticate Kouri Harness CLI with a provider.')
 cmd_logout = _forward_command("cmd_logout", "hermes_cli.auth", "logout_command", doc='Clear provider authentication.')
 cmd_auth = _forward_command("cmd_auth", "hermes_cli.auth_commands", "auth_command", doc='Manage pooled credentials.')
 cmd_status = _forward_command("cmd_status", "hermes_cli.status", "show_status", doc='Show status of all components.')
@@ -1556,6 +1557,7 @@ cmd_webapp = _forward_command("cmd_webapp", "hermes_cli.webapp_launcher", "cmd_w
 cmd_gateway_enroll = _forward_command("cmd_gateway_enroll", "hermes_cli.gateway_enroll", "cmd_gateway_enroll", doc='Enroll a self-hosted gateway with a relay connector.')
 cmd_prompt_size = _forward_command("cmd_prompt_size", "hermes_cli.prompt_size", "cmd_prompt_size", doc='Show a byte/char breakdown of the system prompt + tool schemas.')
 cmd_pairing = _forward_command("cmd_pairing", "hermes_cli.pairing", "pairing_command")
+cmd_sync = _forward_command("cmd_sync", "hermes_cli.sync_cmd", "sync_command", forward_return=True)
 cmd_plugins = _forward_command("cmd_plugins", "hermes_cli.plugins_cmd", "plugins_command")
 cmd_mcp = _forward_command("cmd_mcp", "hermes_cli.mcp_config", "mcp_command", forward_return=True)
 
@@ -1959,7 +1961,7 @@ def _update_preflight_handled(args) -> bool:
     if handle_metadata_args(args, PROJECT_ROOT):
         sys.exit(0)
     if is_managed():
-        managed_error("update Hermes Agent")
+        managed_error("update Kouri Harness")
         if not any(getattr(args, flag, False) for flag in ("plan", "check", "list_venv_holders")):
             _record_stop("managed_install", without_receipt="refused")  # an update attempt: a metrics row only
         return True
@@ -1968,7 +1970,7 @@ def _update_preflight_handled(args) -> bool:
     # docker/nix/apt refusal gates: on an image/package-managed install the
     # plan itself reports "not updatable in place" plus the right mechanism.
     if getattr(args, "plan", False):
-        # Read-only plan phase (#91277 Phase 2): inventory every running Hermes runtime across profiles, its
+        # Read-only plan phase (#91277 Phase 2): inventory every running Kouri Harness runtime across profiles, its
         # supervisor, and its running code version — without mutating anything. Safe on a live fleet.
         from hermes_cli.update_inventory import collect_runtime_inventory, print_update_plan
         print_update_plan(collect_runtime_inventory())
@@ -2015,7 +2017,7 @@ from hermes_cli.update_receipt import update_receipt_scope
 
 @update_receipt_scope()
 def cmd_update(args):
-    """Update Hermes Agent: hangup protection + update lock around ``_cmd_update_impl``."""
+    """Update Kouri Harness: hangup protection + update lock around ``_cmd_update_impl``."""
     # Marks this frame as the CURRENT updater for
     # _old_updater.in_historical_update(); historical on-disk updaters do not
     # declare this local, so only they hand off through retired shims.
@@ -2220,7 +2222,7 @@ def _dashboard_prepare_runtime(args, headless_backend) -> bool:
     Returns ``start_mcp_discovery_after_bind`` for start_server.
     """
     # Attach gui.log early so dashboard startup/build failures are captured in
-    # the same logs directory as every other Hermes surface.
+    # the same logs directory as every other Kouri Harness surface.
     try:
         from hermes_logging import setup_logging as _setup_logging_gui
         _setup_logging_gui(mode="gui")
@@ -2362,7 +2364,7 @@ def cmd_completion(args, parser=None):
 
 
 def cmd_logs(args):
-    """View and filter Hermes log files."""
+    """View and filter Kouri Harness log files."""
     from hermes_cli.logs import tail_log, list_logs
 
     log_name = getattr(args, "log_name", "agent") or "agent"
@@ -2383,7 +2385,7 @@ def cmd_logs(args):
 
 
 def cmd_console(args):
-    """Open the safe Hermes command console."""
+    """Open the safe Kouri Harness command console."""
     from hermes_cli.console_engine import run_console_repl
 
     return run_console_repl()
@@ -2938,7 +2940,7 @@ def _cli_handlers() -> _CliHandlers:
         cmd_memory=cmd_memory, cmd_model=cmd_model, cmd_monitoring=cmd_monitoring, cmd_pairing=cmd_pairing,
         cmd_plugins=cmd_plugins, cmd_profile=cmd_profile, cmd_project=cmd_project, cmd_prompt_size=cmd_prompt_size,
         cmd_proxy=cmd_proxy, cmd_security=cmd_security, cmd_setup=cmd_setup, cmd_skills=cmd_skills,
-        cmd_skin=cmd_skin, cmd_slack=cmd_slack, cmd_status=cmd_status, cmd_tools=cmd_tools,
+        cmd_skin=cmd_skin, cmd_slack=cmd_slack, cmd_status=cmd_status, cmd_sync=cmd_sync, cmd_tools=cmd_tools,
         cmd_uninstall=cmd_uninstall, cmd_update=cmd_update, cmd_verify=cmd_verify, cmd_webapp=cmd_webapp,
         cmd_webhook=cmd_webhook, cmd_whatsapp=cmd_whatsapp, cmd_whatsapp_cloud=cmd_whatsapp_cloud,
     )

@@ -786,6 +786,15 @@ security.require_https_downloads true`): PM then fails the download with
 `refusing non-https url` instead of using it, so point `registry=` at an
 `https://` mirror.
 
+Every other pinned download names its upstream host in `pm/lock.json` (mostly GitHub
+releases). When those hosts are unreachable from your network, set
+`HERMES_PM_DOWNLOAD_MIRROR` to a prefix mirror (ghproxy-style: the mirror serves
+`<prefix><original URL>`). PM tries the mirror first, then the original URL, then its
+own pinned HTTPS archive; the lock's SHA256 decides whether the bytes are usable, so
+the mirror cannot substitute different content. A plain-`http://` prefix follows the
+same rules as a LAN npm registry (SHA256-pinned, size-capped). Python package mirrors
+are separate: `index-url` in `pip.conf` or `UV_INDEX_URL` (see above).
+
 ## Diagnostics
 
 - **Slow Python dependency builds:** PM's streamed uv commands enable verbose output. Bundle and build logs show package activity and build-backend stdout/stderr while the build runs, not only after failure.

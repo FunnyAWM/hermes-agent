@@ -231,9 +231,9 @@ function connectionSuffix(member: GroupMember, rivals: GroupMember[]) {
   return mine[rung < 0 ? 2 : rung]
 }
 
-/** A Bot's own name: its title, else its name (a default profile reads "Hermes"). */
+/** A Bot's own name: its title, else its name (a default profile reads "Kouri Harness"). */
 const botLabel = (member: GroupMember) => String(member.title || member.display_name || '').trim() ||
-  (member.name.trim().toLowerCase() === 'default' ? 'Hermes' : member.name)
+  (member.name.trim().toLowerCase() === 'default' ? 'Kouri Harness' : member.name)
 
 /** A peer's name in the room: its own, then the connection it runs on, so two computers' default
  *  Bots never read alike. */

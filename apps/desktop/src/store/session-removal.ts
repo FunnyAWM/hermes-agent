@@ -187,6 +187,23 @@ function removalOwner(source: SessionRemovalOwnerSource): SessionRemovalOwner | 
   return { connectionId: connectionId?.trim() || null, profile: tags.profile?.trim() || 'default' }
 }
 
+/** Drop rows the user just removed from any cached server page (React Query
+ *  surfaces such as the `/resume` picker and the command palette). Matches on
+ *  every id the conversation answers to, like the sidebar's `dropTombstoned`,
+ *  and keeps the array identity when nothing was removed. */
+export function dropTombstonedSessions<T extends { _lineage_ids?: null | string[]; _lineage_root_id?: null | string; id: string }>(
+  sessions: T[],
+  tombstones: ReadonlySet<string> = $removedSessionIds.get()
+): T[] {
+  if (!tombstones.size) {
+    return sessions
+  }
+
+  const kept = sessions.filter(session => !tombstoneRowIds(session).some(id => tombstones.has(id)))
+
+  return kept.length === sessions.length ? sessions : kept
+}
+
 /** Hide removed chats until the backend catches up. `source` names the agent they belonged to, so
  *  the prune can later evict that agent's cached copies (and nobody else's). */
 export function tombstoneSessions(ids: Array<null | string | undefined>, source?: SessionRemovalOwnerSource): void {

@@ -18,9 +18,9 @@ from dataclasses import dataclass
 from io import StringIO
 from typing import Optional
 
-VALID_APPROVAL_MODES = ("manual", "smart", "off")
+VALID_APPROVAL_MODES = ("manual", "smart", "auto", "off")
 CHAT_APPROVAL_MODE = "preapproved"
-_USAGE = "Usage: /approvals [manual|smart|off|preapproved]"
+_USAGE = "Usage: /approvals [manual|smart|auto|off|preapproved]"
 
 
 @dataclass(frozen=True)

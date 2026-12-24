@@ -15,6 +15,7 @@ import { zhHantDiagnostics } from './zh-hant_diagnostics'
 import { zhHantFirstRun } from './zh-hant_first_run'
 import { zhHantInbox } from './zh-hant_inbox'
 import { zhHantSettings } from './zh-hant_settings'
+import { zhHantLinkSync } from './zh-hant_link_sync'
 
 export const zhHantOverrides = {
   githubPrLink: {
@@ -124,7 +125,7 @@ export const zhHantOverrides = {
     retry: '再試一次',
     more: '顯示更多',
     pinned: '已審核的提交',
-    snapshotHint: '內容來自 Hermes 目錄。瀏覽時不會連線至來源程式碼儲存庫。',
+    snapshotHint: '內容來自 Kouri Harness 目錄。瀏覽時不會連線至來源程式碼儲存庫。',
     installHint: '安裝前請檢查原始碼。變更將於新的工作階段生效。',
     results: (count: number) => `${count.toLocaleString('zh-Hant')} 個結果`,
     back: '返回結果',
@@ -185,7 +186,7 @@ export const zhHantOverrides = {
     consentTitle: '分享使用統計？',
     dialogTitle: '使用統計',
     consentBody:
-      'Hermes 可以統計你的使用方式：工作階段長度、執行了哪些模型和工具，以及何時發生失敗。它絕不記錄你的訊息、檔案、路徑或錯誤文字。',
+      'Kouri Harness 可以統計你的使用方式：工作階段長度、執行了哪些模型和工具，以及何時發生失敗。它絕不記錄你的訊息、檔案、路徑或錯誤文字。',
     whatIsCollected: '統計哪些內容',
     collectedActivity: '工作階段：長度、結果、錯誤類型、每日活躍時間',
     collectedModels: '使用的模型、token 總量、Welcome 或 Portal 路由、重試與備援切換，以及安裝觸發來源、中斷的任務和指標傳送狀態',
@@ -193,16 +194,16 @@ export const zhHantOverrides = {
     collectedMilestones: '設定：完成了哪些步驟、提供方連線、技能、外掛和排程工作的數量',
     collectedReliability: '應用程式健康狀態：當機、啟動與回覆速度、更新、訊息平台連線、各類型連線的閘道數量、它們的登入與啟動方式以及連線是否成功',
     collectedUsage: '代理品質：未成功的編輯、損壞的工具呼叫、卡住的迴圈、每個任務的成本',
-    collectedMachine: '機器：作業系統、記憶體範圍、GPU 類型、Hermes 版本、本機模型使用情況',
+    collectedMachine: '機器：作業系統、記憶體範圍、GPU 類型、Kouri Harness 版本、本機模型使用情況',
     sending:
-      '如果你選擇分享，Hermes 每天傳送一次統計資料給 Nous，並附帶此設定檔的隨機 ID。除了一則 Hermes 已安裝的一次性記錄之外，你同意之前的統計資料永遠不會被傳送。你可以隨時在設定中變更。',
+      '如果你選擇分享，Kouri Harness 每天傳送一次統計資料給 Nous，並附帶此設定檔的隨機 ID。除了一則 Kouri Harness 已安裝的一次性記錄之外，你同意之前的統計資料永遠不會被傳送。你可以隨時在設定中變更。',
     readDocs: '查看完整說明',
     share: '與 Nous 分享',
     off: '不用了',
     saveFailed: '無法儲存你的選擇',
     sendLabel: '與 Nous 分享使用統計',
     sendDesc: '僅限計數，每天傳送一次，並附帶此設定檔的隨機 ID。絕不包含你的訊息、檔案、路徑或錯誤文字。',
-    unavailable: '請更新 Hermes 後端以變更此設定。',
+    unavailable: '請更新 Kouri Harness 後端以變更此設定。',
     stripBody: '僅限計數，絕不包含你的訊息或檔案。',
     stripReaskBody: '再次詢問：舊版本可能在你看到此問題之前就已儲存了「不用了」。',
     stripChoices: { share: '與 Nous 分享', off: '不用了' },
@@ -233,7 +234,7 @@ export const zhHantOverrides = {
   messaging: zhHantCommandCenter.messaging,
   profiles: zhHantCommandCenter.profiles,
   modelAssignment: {
-    saveFailed: 'Hermes 未儲存該模型變更。',
+    saveFailed: 'Kouri Harness 未儲存該模型變更。',
     confirmTitle: '模型選擇警告',
     confirmDetail: '僅在你接受此權衡時確認。',
     confirmAction: '確認',
@@ -261,15 +262,15 @@ export const zhHantOverrides = {
     restoreImageDraft: '還原圖片草稿',
     queueCancelFailed: '無法移除排隊的回合',
     steerAnsweredTitle: '更正已送達代理',
-    steerAnsweredBody: '連線中斷了，但 Hermes 顯示代理已收到你的更正，並在本輪結束前於其後作出回覆。未重新傳送——請查看回覆確認是否生效。',
+    steerAnsweredBody: '連線中斷了，但 Kouri Harness 顯示代理已收到你的更正，並在本輪結束前於其後作出回覆。未重新傳送——請查看回覆確認是否生效。',
     steerUnansweredTitle: '更正已傳送，但未獲回覆',
     steerUnansweredBody: '你的更正已傳送，但本輪在代理回覆前結束。未重新傳送——重複之前請先確認是否生效。',
     steerUnknownTitle: '無法確認更正',
-    steerUnknownBody: 'Hermes 確認你的更正之前連線已中斷，無法核實是否送達。未重新傳送——重複之前請先查看對話。',
+    steerUnknownBody: 'Kouri Harness 確認你的更正之前連線已中斷，無法核實是否送達。未重新傳送——重複之前請先查看對話。',
     steerRanSeparatelyTitle: '已作為單獨訊息傳送',
-    steerRanSeparatelyBody: 'Hermes 將你的更正引導進目前輪次之前連線已中斷，因此佇列改為將它作為單獨的一輪執行。它已送達，不會再次傳送——回覆在對話中。',
+    steerRanSeparatelyBody: 'Kouri Harness 將你的更正引導進目前輪次之前連線已中斷，因此佇列改為將它作為單獨的一輪執行。它已送達，不會再次傳送——回覆在對話中。',
     steerRanSeparatelyFailedTitle: '已作為單獨訊息傳送，但執行失敗',
-    steerRanSeparatelyFailedBody: 'Hermes 將你的更正引導進目前輪次之前連線已中斷，因此佇列改為將它作為單獨的一輪執行，而該輪以錯誤結束。它已送達，不會再次傳送——請在對話中查看錯誤。',
+    steerRanSeparatelyFailedBody: 'Kouri Harness 將你的更正引導進目前輪次之前連線已中斷，因此佇列改為將它作為單獨的一輪執行，而該輪以錯誤結束。它已送達，不會再次傳送——請在對話中查看錯誤。',
     queueLostDiscard: '捨棄',
     queueLostDiscardTip: '閘道在該回合進行中重新啟動，無法完成。捨棄後其後的排隊回合將繼續執行。'
   },
@@ -284,11 +285,11 @@ export const zhHantOverrides = {
   preview: zhHantArtifacts.preview,
   interfaceMode: {
     title: '介面模式',
-    hint: '只改變顯示的內容，不改變 Hermes 的能力。',
+    hint: '只改變顯示的內容，不改變 Kouri Harness 的能力。',
     sessionNote: '由簡潔模式設定。此處的變更僅在本次工作階段內生效；切換到進階模式即可保留為你的設定。',
     simple: {
       label: '簡潔',
-      description: '用於與 Hermes 對話。只有側邊欄和聊天；沒有終端機、檔案或差異面板。'
+      description: '用於與 Kouri Harness 對話。只有側邊欄和聊天；沒有終端機、檔案或差異面板。'
     },
     advanced: {
       label: '進階',
@@ -316,15 +317,42 @@ export const zhHantOverrides = {
     toolsKeys: '讓你的智能體使用外部工具（例如網頁搜尋或語音）的金鑰。',
     mainModel: '新對話開始使用的模型，以及它的思考強度。',
     behavior: '你的智能體如何與你交流，以及在對話中顯示什麼。',
-    projectsDiscovery: '你的智能體在這台電腦上的工作位置，以及 Hermes 檢查哪些資料夾來尋找專案。'
+    projectsDiscovery: '你的智能體在這台電腦上的工作位置，以及 Kouri Harness 檢查哪些資料夾來尋找專案。'
   },
   freeTier: {
     offer: {
-      heading: '繼續使用 Hermes',
-      body: '你正在使用免費額度。繼續使用 Hermes 的話，你會開始遇到限制。登入免費的 Nous 帳戶，即可獲得更多額度。',
+      heading: '繼續使用 Kouri Harness',
+      body: '你正在使用免費額度。繼續使用 Kouri Harness 的話，你會開始遇到限制。登入免費的 Nous 帳戶，即可獲得更多額度。',
       signIn: '登入',
       notNow: '暫不'
     }
+  },
+  linkSync: zhHantLinkSync,
+  memoryPanel: {
+    title: '記憶',
+    subtitle: 'Bot 每一輪都會載入的內容,以及它能讀到的全部筆記。可以直接在這裡編輯。',
+    refresh: '重新整理',
+    loading: '正在讀取記憶檔案…',
+    loadFailed: '無法讀取記憶檔案。',
+    retry: '重試',
+    documents: '上下文檔案',
+    notes: '筆記',
+    emptyNote: '這個檔案是空的。',
+    missing: '尚未建立。',
+    missingHint: '尚未建立,儲存後會新建。',
+    tooLarge: '檔案過大,無法在此預覽。',
+    noNotes: '尚無筆記。',
+    noteMissing: '這則筆記已不存在。',
+    save: '儲存',
+    saving: '正在儲存…',
+    saved: '已儲存',
+    revert: '復原變更',
+    unsaved: '未儲存',
+    saveFailed: '無法儲存該檔案。',
+    readOnly: '匯入文件,唯讀',
+    bytes: count => `${count} 位元組`,
+    updated: ms => new Date(ms).toLocaleString(),
+    selectPrompt: '選擇左側的檔案或筆記,即可檢視並編輯。'
   }
 } satisfies TranslationOverrides
 

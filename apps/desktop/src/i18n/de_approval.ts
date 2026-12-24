@@ -1,14 +1,15 @@
 import type { ApprovalCopy } from './types_approval'
 
 export const deApproval: Partial<ApprovalCopy> = {
-  gatewayDisconnected: 'Hermes-Gateway ist nicht verbunden',
+  gatewayDisconnected: 'Kouri Harness-Gateway ist nicht verbunden',
   sendFailed: 'Genehmigungsantwort konnte nicht gesendet werden',
   reconnect: 'Neu verbinden',
   timedOutSystemLine:
-    'Die Freigabe ist abgelaufen — der Befehl wurde nicht ausgeführt. Bitten Sie Hermes, es erneut zu versuchen, oder erhöhen Sie das Limit unter Einstellungen → Sicherheit → Freigabe-Timeout.',
+    'Die Freigabe ist abgelaufen — der Befehl wurde nicht ausgeführt. Bitten Sie Kouri Harness, es erneut zu versuchen, oder erhöhen Sie das Limit unter Einstellungen → Sicherheit → Freigabe-Timeout.',
   openSafetySettings: 'Sicherheitseinstellungen öffnen',
   run: 'Ausführen',
   command: 'Befehl',
+  justification: 'Begründung',
   moreOptions: 'Weitere Genehmigungsoptionen',
   allowSession: 'Diese Session erlauben',
   alwaysAllowMenu: 'Immer erlauben…',
@@ -16,30 +17,30 @@ export const deApproval: Partial<ApprovalCopy> = {
   reject: 'Ablehnen',
   alwaysTitle: 'Diesen Befehl immer erlauben?',
   alwaysDescription: pattern =>
-    `Dies fügt das Muster „${pattern}“ Ihrer dauerhaften Zulassungsliste hinzu (~/.hermes/config.yaml). Hermes fragt bei solchen Befehlen nicht mehr nach – weder in dieser noch in zukünftigen Sessions.`,
+    `Dies fügt das Muster „${pattern}“ Ihrer dauerhaften Zulassungsliste hinzu (~/.hermes/config.yaml). Kouri Harness fragt bei solchen Befehlen nicht mehr nach – weder in dieser noch in zukünftigen Sessions.`,
   alwaysAllow: 'Immer erlauben',
   deny: 'Ablehnen',
   allow: 'Erlauben',
   allowHint: 'Bis die Sandbox ausgeschaltet wird',
   denyReason: 'Grund für die Ablehnung',
-  denyReasonPlaceholder: 'Hermes den Grund nennen (optional)',
+  denyReasonPlaceholder: 'Kouri Harness den Grund nennen (optional)',
   access: {
     title: 'Ordnerzugriff',
     readOnly: 'Nur lesen',
     readWrite: 'Lesen und schreiben',
     timedOut: folder =>
-      `Die Anfrage ist abgelaufen — der Zugriff auf den Ordner ${folder} wurde nicht gewährt. Bitten Sie Hermes, es erneut zu versuchen.`,
+      `Die Anfrage ist abgelaufen — der Zugriff auf den Ordner ${folder} wurde nicht gewährt. Bitten Sie Kouri Harness, es erneut zu versuchen.`,
     alwaysTitle: 'Diesen Ordner immer erlauben?',
     alwaysDescription:
-      'Der Ordner wird der Sandbox dieses Profils hinzugefügt. Hermes fragt in keinem Chat mehr danach.'
+      'Der Ordner wird der Sandbox dieses Profils hinzugefügt. Kouri Harness fragt in keinem Chat mehr danach.'
   },
   network: {
     title: 'Website-Zugriff',
     timedOut: site =>
-      `Die Anfrage ist abgelaufen — der Zugriff auf ${site} wurde nicht gewährt. Bitten Sie Hermes, es erneut zu versuchen.`,
+      `Die Anfrage ist abgelaufen — der Zugriff auf ${site} wurde nicht gewährt. Bitten Sie Kouri Harness, es erneut zu versuchen.`,
     alwaysTitle: 'Diese Website immer erlauben?',
     alwaysDescription:
-      'Die Website wird den erlaubten Websites dieses Profils hinzugefügt. Hermes fragt in keinem Chat mehr danach.'
+      'Die Website wird den erlaubten Websites dieses Profils hinzugefügt. Kouri Harness fragt in keinem Chat mehr danach.'
   },
   device: {
     badge: 'Dein Computer',
@@ -57,12 +58,12 @@ export const deApproval: Partial<ApprovalCopy> = {
     alwaysAllowMenu: 'Neue Jobs immer erlauben…',
     alwaysTitle: 'Neue geplante Jobs immer erlauben?',
     alwaysDescription:
-      'Hermes erstellt geplante Jobs, ohne vorher zu fragen. Du kannst die Nachfrage wieder einschalten, indem du cron_create aus command_allowlist in config.yaml entfernst.',
+      'Kouri Harness erstellt geplante Jobs, ohne vorher zu fragen. Du kannst die Nachfrage wieder einschalten, indem du cron_create aus command_allowlist in config.yaml entfernst.',
     timedOutSystemLine:
-      'Zeit für die Freigabe abgelaufen — der Job wurde nicht erstellt. Bitte Hermes, es erneut zu versuchen, oder erhöhe das Limit unter Einstellungen → Sicherheit → Freigabe-Zeitlimit.',
+      'Zeit für die Freigabe abgelaufen — der Job wurde nicht erstellt. Bitte Kouri Harness, es erneut zu versuchen, oder erhöhe das Limit unter Einstellungen → Sicherheit → Freigabe-Zeitlimit.',
     editTitle: 'Diesen Job ändern?',
     editTimedOutSystemLine:
-      'Zeit für die Freigabe abgelaufen — der Job wurde nicht geändert. Bitte Hermes, es erneut zu versuchen, oder erhöhe das Limit unter Einstellungen → Sicherheit → Freigabe-Zeitlimit.',
+      'Zeit für die Freigabe abgelaufen — der Job wurde nicht geändert. Bitte Kouri Harness, es erneut zu versuchen, oder erhöhe das Limit unter Einstellungen → Sicherheit → Freigabe-Zeitlimit.',
     batchTitle: 'Diese Jobs planen?',
     batchSelected: (kept: number, total: number) => `${kept} von ${total} ausgewählt`,
     batchNone: 'Wähle mindestens einen Job zum Erlauben',
@@ -86,7 +87,7 @@ export const deApproval: Partial<ApprovalCopy> = {
     device: 'Dein Computer',
     availabilityLabel: 'Verfügbar',
     availability: { verified: 'Jetzt geprüft', configured: 'Konfiguriert, noch nicht geprüft', unavailable: 'Nicht verfügbar', unknown: 'Unbekannt' },
-    unavailableNotice: 'Gerade nicht verfügbar. Dieser Befehl wird nicht ausgeführt, und Hermes führt ihn auch nicht anderswo aus.',
+    unavailableNotice: 'Gerade nicht verfügbar. Dieser Befehl wird nicht ausgeführt, und Kouri Harness führt ihn auch nicht anderswo aus.',
     filesLabel: 'Dateien',
     files: { host: 'Der ganze Rechner', device: 'Dein ganzer Computer', unknown: 'Nicht gemeldet' },
     filesNone: 'Keine Ordner eingebunden',

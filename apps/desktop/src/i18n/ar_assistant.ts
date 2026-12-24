@@ -75,7 +75,7 @@ export const arAssistant = {
       reply: 'رد',
       replyingTo: author => `الرد على ${author}`,
       replyTargetUser: 'أنت',
-      replyTargetAgent: 'Hermes',
+      replyTargetAgent: 'Kouri Harness',
       cancelReply: 'إلغاء الرد',
       dismissError: 'تجاهل الخطأ',
       errorLayers: {
@@ -121,11 +121,11 @@ export const arAssistant = {
         },
         timeout: {
           title: provider => `تعذّر الوصول إلى ${provider}`,
-          body: provider => `تعذّر على Hermes الوصول إلى ${provider}. تحقّق من اتصالك، ثم أعد المحاولة.`
+          body: provider => `تعذّر على Kouri Harness الوصول إلى ${provider}. تحقّق من اتصالك، ثم أعد المحاولة.`
         },
         no_reply: {
           title: 'لم يصل الرد',
-          body: 'أنهى Hermes هذه الجولة، لكن لم يصل أي رد إلى هذه النافذة. أعد المحاولة لإرسالها مجددًا.'
+          body: 'أنهى Kouri Harness هذه الجولة، لكن لم يصل أي رد إلى هذه النافذة. أعد المحاولة لإرسالها مجددًا.'
         },
         upstream_blocked: {
           title: provider => `حظر ${provider} هذا الطلب`,
@@ -152,7 +152,7 @@ export const arAssistant = {
         data_policy_denied: {
           title: 'تحتاج هذه المحادثة إلى نموذج لا يتدرّب على بياناتك',
           body: (provider, model) =>
-            `تحتوي هذه المحادثة على نتيجة من تطبيق متصل. قد يتدرّب ${model || 'هذا النموذج'} لدى ${provider} على بياناتك، لذا لم يرسلها Hermes. اختر نموذجًا لا يفعل ذلك، أو ابدأ محادثة جديدة.`
+            `تحتوي هذه المحادثة على نتيجة من تطبيق متصل. قد يتدرّب ${model || 'هذا النموذج'} لدى ${provider} على بياناتك، لذا لم يرسلها Kouri Harness. اختر نموذجًا لا يفعل ذلك، أو ابدأ محادثة جديدة.`
         },
         provider_policy_blocked: {
           title: (provider, model) => `إعدادات ${provider} تحظر ${model || 'هذا النموذج'}`,
@@ -182,21 +182,21 @@ export const arAssistant = {
           body: provider => `لم يُعِد ${provider} أي شيء لهذه الرسالة. أعد المحاولة بعد قليل.`
         },
         loop_error: {
-          title: 'تعذّر على Hermes إنهاء هذه الخطوة',
+          title: 'تعذّر على Kouri Harness إنهاء هذه الخطوة',
           body: 'حدث خطأ أثناء معالجة الرد. أعد المحاولة؛ وإذا تكرر ذلك، أرسل التشخيصات من التفاصيل.'
         },
         agent_init_failed: {
           title: 'تعذّر بدء هذه المحادثة',
           body: provider =>
-            `تعذّر على Hermes الاتصال بـ ${provider} لهذه المحادثة. أعد المحاولة؛ وإذا استمر الفشل، تحقّق من المزوّد في الإعدادات.`
+            `تعذّر على Kouri Harness الاتصال بـ ${provider} لهذه المحادثة. أعد المحاولة؛ وإذا استمر الفشل، تحقّق من المزوّد في الإعدادات.`
         },
         SESSION_NOT_OWNED: {
           title: 'المحادثة مفتوحة في مكان آخر',
-          body: 'هذه المحادثة مفتوحة في نافذة Hermes أخرى أو في الطرفية. ابدأ محادثة جديدة هنا، أو أغلقها هناك أولًا.'
+          body: 'هذه المحادثة مفتوحة في نافذة Kouri Harness أخرى أو في الطرفية. ابدأ محادثة جديدة هنا، أو أغلقها هناك أولًا.'
         },
         disk_full: {
           title: 'القرص ممتلئ',
-          body: 'تعذّر على Hermes حفظ هذه المحادثة. حرّر بعض المساحة، ثم أعد المحاولة.'
+          body: 'تعذّر على Kouri Harness حفظ هذه المحادثة. حرّر بعض المساحة، ثم أعد المحاولة.'
         },
         free_tier_disabled: {
           title: 'سجّل الدخول لمتابعة المحادثة',
@@ -212,7 +212,7 @@ export const arAssistant = {
         },
         free_tier_model_not_free: {
           title: 'هذا النموذج يتطلب تسجيل الدخول',
-          body: 'يستخدم Hermes النموذج المجاني حاليًا. سجّل الدخول بحساب Nous للوصول إلى نماذج أكثر، فهو مجاني.'
+          body: 'يستخدم Kouri Harness النموذج المجاني حاليًا. سجّل الدخول بحساب Nous للوصول إلى نماذج أكثر، فهو مجاني.'
         },
         free_tier_route: {
           title: 'تعذّر الوصول إلى النموذج المجاني',
@@ -232,7 +232,7 @@ export const arAssistant = {
         },
         session_read_only: {
           title: 'هذه المحادثة للقراءة فقط',
-          body: 'إنها سجلّ محفوظ يستطيع Hermes عرضه لكن لا يستطيع متابعته، لذا لم تُنفَّذ رسالتك. ابدأ محادثة جديدة لإرسالها.'
+          body: 'إنها سجلّ محفوظ يستطيع Kouri Harness عرضه لكن لا يستطيع متابعته، لذا لم تُنفَّذ رسالتك. ابدأ محادثة جديدة لإرسالها.'
         },
         usage_window: {
           title: 'نفد الاستخدام المضمّن',
@@ -250,7 +250,7 @@ export const arAssistant = {
           title: 'تعذّر الوصول إلى خادم النماذج المحلي',
           body: 'خادم النماذج المحلي لا يعمل بعد: ربما لا يزال قيد التشغيل. أعد المحاولة بعد لحظة، أو انتقل إلى نموذج آخر.',
           bodyNoRetry:
-            'ثبّت بيئة التشغيل إن كانت مفقودة أو شغّل الخادم المحلي من تطبيق Hermes لسطح المكتب. يمكنك أيضًا تنفيذ `hermes model` في الطرفية أو اختيار نموذج آخر.'
+            'ثبّت بيئة التشغيل إن كانت مفقودة أو شغّل الخادم المحلي من تطبيق Kouri Harness لسطح المكتب. يمكنك أيضًا تنفيذ `hermes model` في الطرفية أو اختيار نموذج آخر.'
         }
       },
       errorAuthKinds: {
@@ -353,23 +353,23 @@ export const arAssistant = {
       allow: 'السماح',
       allowHint: 'حتى إيقاف بيئة العزل',
       denyReason: 'سبب الرفض',
-      denyReasonPlaceholder: 'أخبر Hermes بالسبب (اختياري)',
+      denyReasonPlaceholder: 'أخبر Kouri Harness بالسبب (اختياري)',
       access: {
         title: 'الوصول إلى المجلد',
         readOnly: 'قراءة فقط',
         readWrite: 'قراءة وكتابة',
         timedOut: folder =>
-          `انتهت مهلة الطلب — لم يُمنح الوصول إلى المجلد ${folder}. اطلب من Hermes المحاولة مرة أخرى.`,
+          `انتهت مهلة الطلب — لم يُمنح الوصول إلى المجلد ${folder}. اطلب من Kouri Harness المحاولة مرة أخرى.`,
         alwaysTitle: 'السماح دائمًا بهذا المجلد؟',
         alwaysDescription:
-          'تتم إضافة المجلد إلى بيئة العزل لهذا الملف الشخصي. لن يسأل Hermes عنه مرة أخرى في أي محادثة.'
+          'تتم إضافة المجلد إلى بيئة العزل لهذا الملف الشخصي. لن يسأل Kouri Harness عنه مرة أخرى في أي محادثة.'
       },
       network: {
         title: 'الوصول إلى موقع',
-        timedOut: site => `انتهت مهلة الطلب — لم يُمنح الوصول إلى ${site}. اطلب من Hermes المحاولة مرة أخرى.`,
+        timedOut: site => `انتهت مهلة الطلب — لم يُمنح الوصول إلى ${site}. اطلب من Kouri Harness المحاولة مرة أخرى.`,
         alwaysTitle: 'السماح دائمًا بهذا الموقع؟',
         alwaysDescription:
-          'تتم إضافة الموقع إلى المواقع المسموح بها لهذا الملف الشخصي. لن يسأل Hermes عنه مرة أخرى في أي محادثة.'
+          'تتم إضافة الموقع إلى المواقع المسموح بها لهذا الملف الشخصي. لن يسأل Kouri Harness عنه مرة أخرى في أي محادثة.'
       },
       device: {
         badge: 'حاسوبك',
@@ -387,12 +387,12 @@ export const arAssistant = {
         alwaysAllowMenu: 'السماح دائمًا بالمهام الجديدة…',
         alwaysTitle: 'السماح دائمًا بالمهام المجدولة الجديدة؟',
         alwaysDescription:
-          'سينشئ Hermes مهام مجدولة دون أن يسأل أولًا. يمكنك إعادة تفعيل السؤال بإزالة cron_create من command_allowlist في config.yaml.',
+          'سينشئ Kouri Harness مهام مجدولة دون أن يسأل أولًا. يمكنك إعادة تفعيل السؤال بإزالة cron_create من command_allowlist في config.yaml.',
         timedOutSystemLine:
-          'انتهت مهلة الموافقة — لم تُنشأ المهمة. اطلب من Hermes المحاولة مرة أخرى، أو ارفع الحد من الإعدادات ← الأمان ← مهلة الموافقة.',
+          'انتهت مهلة الموافقة — لم تُنشأ المهمة. اطلب من Kouri Harness المحاولة مرة أخرى، أو ارفع الحد من الإعدادات ← الأمان ← مهلة الموافقة.',
         editTitle: 'تعديل هذه المهمة؟',
         editTimedOutSystemLine:
-          'انتهت مهلة الموافقة — لم تُعدَّل المهمة. اطلب من Hermes المحاولة مرة أخرى، أو ارفع الحد من الإعدادات ← الأمان ← مهلة الموافقة.',
+          'انتهت مهلة الموافقة — لم تُعدَّل المهمة. اطلب من Kouri Harness المحاولة مرة أخرى، أو ارفع الحد من الإعدادات ← الأمان ← مهلة الموافقة.',
         batchTitle: 'جدولة هذه المهام؟',
         batchSelected: (kept: number, total: number) => `تم اختيار ${kept} من ${total}`,
         batchNone: 'اختر مهمة واحدة على الأقل للسماح',
@@ -416,7 +416,7 @@ export const arAssistant = {
         device: 'حاسوبك',
         availabilityLabel: 'التوفر',
         availability: { verified: 'تم التحقق الآن', configured: 'مُعدّ، لم يُفحص بعد', unavailable: 'غير متاح', unknown: 'غير معروف' },
-        unavailableNotice: 'غير متاح الآن. لن يُنفَّذ هذا الأمر، ولن ينفّذه Hermes في مكان آخر بدلًا من ذلك.',
+        unavailableNotice: 'غير متاح الآن. لن يُنفَّذ هذا الأمر، ولن ينفّذه Kouri Harness في مكان آخر بدلًا من ذلك.',
         filesLabel: 'الملفات',
         files: { host: 'ذلك الجهاز بالكامل', device: 'حاسوبك بالكامل', unknown: 'غير مُبلَّغ عنه' },
         filesNone: 'لا مجلدات مركّبة',
@@ -425,7 +425,8 @@ export const arAssistant = {
         networkLabel: 'الشبكة',
         network: { unrestricted: 'بلا قيود صندوق رمل', on: 'مفعّلة', off: 'معطّلة', unknown: 'غير مُبلَّغ عنه' },
         source: { verified: 'تم التحقق', configured: 'مُعدّ', unknown: 'غير معروف' }
-      }
+      },
+      justification: 'المبرر'
     },
     clarify: {
       notReady: 'غير جاهز',

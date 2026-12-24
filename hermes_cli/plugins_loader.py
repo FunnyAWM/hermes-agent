@@ -101,14 +101,14 @@ def _reserve_abandoned_loader_slot() -> None:
             return
     raise PluginLoadTimeout(
         f"not loaded: {_MAX_ABANDONED_LOADERS} abandoned plugin loader thread(s) are still running "
-        f"(plugins.load_timeout_seconds); restart Hermes to retry"
+        f"(plugins.load_timeout_seconds); restart Kouri Harness to retry"
     )
 
 
 def run_with_load_deadline(plugin_key: str, ctx: PluginContext, fn: Callable[[], Any]) -> Any:
     """Run ``fn`` (a plugin's import + ``register()``) under the per-plugin deadline.
 
-    The worker inherits the caller's context (the Hermes-home override is a ContextVar). On timeout the
+    The worker inherits the caller's context (the Kouri Harness-home override is a ContextVar). On timeout the
     worker is abandoned as a daemon, ``ctx`` is marked so any registration it still attempts is ignored,
     and :class:`PluginLoadTimeout` is raised on the calling thread so the usual failure path records the
     reason and disposes whatever was registered before the hang.
@@ -277,7 +277,7 @@ class PluginHomeMoved(RuntimeError):
 
 @contextmanager
 def _plugin_home_scope(home: Path):
-    """Bind discovery and loading to the manager's immutable Hermes home."""
+    """Bind discovery and loading to the manager's immutable Kouri Harness home."""
     token = set_hermes_home_override(home)
     try:
         yield
@@ -372,7 +372,7 @@ def unsatisfied_python_requirements(requirements: tuple[str, ...]) -> list[str]:
 
 
 def _declared_requirements(manifest: Any) -> tuple[str, ...]:
-    """What PM installs into Hermes's environment for this plugin: its declaration read the way
+    """What PM installs into Kouri Harness's environment for this plugin: its declaration read the way
     admission reads it (``pm.plugin_declarations.read_python_declaration`` — an authored
     ``pyproject.toml`` first, then ``python_dependencies`` / ``pip_dependencies``; nothing for a
     ``python_runtime: external`` sidecar). A plugin with no directory (an entry point) has only its
@@ -392,10 +392,10 @@ def _directory_requirements(path: Path) -> tuple[str, ...]:
 
 
 def hermes_fit_error(manifest: Any) -> Optional[str]:
-    """Why this Hermes is not one the plugin accepts: ``requires_hermes``, then the plugin's own
+    """Why this Kouri Harness is not one the plugin accepts: ``requires_hermes``, then the plugin's own
     requirement on ``hermes-agent``. PM's build leaves such a plugin out by the same gate
     (``pm.workspace.hermes_fit_error``), so it is skipped here rather than imported without its
-    dependencies, and loads again once Hermes fits."""
+    dependencies, and loads again once Kouri Harness fits."""
     from hermes_cli.plugins_manifest import requires_hermes_error
 
     reason = requires_hermes_error(manifest)
@@ -740,7 +740,7 @@ class PluginLoaderMixin:
         if installed_in_selected_environment(missing):
             logger.warning(
                 "Plugin %s's Python dependencies were installed after this process started: %s. "
-                "A running process never switches dependency environments; restart Hermes "
+                "A running process never switches dependency environments; restart Kouri Harness "
                 "(hermes gateway restart for the gateway) to load them.",
                 key, ", ".join(missing),
             )
@@ -748,7 +748,7 @@ class PluginLoaderMixin:
             logger.warning(
                 "Plugin %s declares Python dependencies that are not "
                 "installed: %s. For an enabled plugin, run hermes pm repair, "
-                "then restart Hermes. Discovery does not install dependencies.",
+                "then restart Kouri Harness. Discovery does not install dependencies.",
                 key, ", ".join(missing),
             )
 

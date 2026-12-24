@@ -31,7 +31,7 @@ export function rendererOsFamily(): 'linux' | 'macos' | 'windows' | undefined {
   return isWindowsPlatform() ? 'windows' : isMacPlatform() ? 'macos' : isLinuxPlatform() ? 'linux' : undefined
 }
 
-/** Globals the Hermes web server injects into the page it serves. */
+/** Globals the Kouri Harness web server injects into the page it serves. */
 export interface BrowserHostGlobals {
   __HERMES_AUTH_REQUIRED__?: boolean
   __HERMES_BASE_PATH__?: string

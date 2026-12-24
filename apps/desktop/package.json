@@ -1,10 +1,13 @@
 {
   "name": "hermes",
-  "productName": "Hermes",
+  "productName": "Kouri Harness",
   "private": true,
-  "version": "0.0.0",
-  "description": "Native desktop shell for Hermes Agent.",
-  "author": "Nous Research",
+  "version": "0.3.25+kaltsit",
+  "description": "Native desktop shell for Kal'tsit.",
+  "author": {
+    "name": "FunnyAWM",
+    "email": "funnyawm@qq.com"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/NousResearch/hermes-agent.git"
@@ -34,6 +37,7 @@
     "smoke:browser-host": "node scripts/smoke-browser-host.mjs",
     "prebuilder": "node scripts/patch-electron-builder-mac-binary.mjs",
     "builder": "node scripts/run-electron-builder.mjs",
+    "builder:fork": "node --import ./scripts/patch-electron-builder-copy.mjs ./node_modules/electron-builder/cli.js --config electron-builder.fork.cjs",
     "pack": "pnpm run build && pnpm run builder --dir --publish never",
     "dist": "pnpm run build && pnpm run builder",
     "payload": "node ../../scripts/build/python.mjs ../../scripts/bundles/stage.py --out build/agent-payload",

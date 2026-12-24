@@ -1,6 +1,6 @@
 # Context Compression and Caching
 
-Hermes Agent uses a dual compression system and Anthropic prompt caching to
+Kouri Harness uses a dual compression system and Anthropic prompt caching to
 manage context window usage efficiently across long conversations.
 
 Source files: `agent/context_engine.py` (ABC), `agent/context_compressor.py` (default engine),
@@ -19,10 +19,10 @@ Bedrock context resolution in `agent/model_metadata.py` uses this precedence:
 - **Legacy entries are revalidated.** Old scalar entries have no provenance and
   may be either probe results or fallbacks. Their size does not establish which.
 - **Failed probes use the current table without persisting it.** Failures have a
-  five-minute in-memory cooldown scoped to Hermes home, endpoint, model, and
+  five-minute in-memory cooldown scoped to Kouri Harness home, endpoint, model, and
   region. Expiry or explicit cache invalidation permits another attempt.
 
-The cache remains at `context_length_cache.yaml` under the active Hermes home.
+The cache remains at `context_length_cache.yaml` under the active Kouri Harness home.
 `context_lengths` retains scalar values for older readers. An additive
 `bedrock_confirmed_v1` map binds each confirmed key to its exact value in the
 same atomic write. Generic writes clear that key's provenance. Older writers
@@ -65,7 +65,7 @@ For building a context engine plugin, see [Context Engine Plugins](./context-eng
 
 ## Dual Compression System
 
-Hermes has two separate compression layers that operate independently:
+Kouri Harness has two separate compression layers that operate independently:
 
 ```
                      ┌──────────────────────────┐
@@ -429,7 +429,7 @@ windows through some resellers). At the default 50% trigger, compaction would fi
 half the window the model can actually use. When the active route is Codex
 OAuth (`provider: openai-codex`) and the model is one of those families (Astra
 matches any slug containing `astra`; the opt-in `-900k` picker variants are
-excluded because they already unlock the wider window), Hermes raises the
+excluded because they already unlock the wider window), Kouri Harness raises the
 trigger to **85%** (~231K) and shows a notice with the opt-out command. The
 notice is shown once per agent — a marker under `$HERMES_HOME`
 (`.codex_gpt55_autoraise_notice`) records that it ran, so repeated agent/session
@@ -453,7 +453,7 @@ hermes config set compression.codex_gpt55_autoraise_notice false
 The ChatGPT Codex backend *advertises* a 272K window for the gpt-5.4, gpt-5.6
 (Sol/Terra/Luna) and GPT-6 (Sol/Terra/Luna) families (500K for GPT-6.1 Sol/Terra and
 GPT-6.2 Sol), but actually accepts ~911K input tokens
-for ChatGPT-subscription accounts (live-verified Aug 2026). Hermes keeps the
+for ChatGPT-subscription accounts (live-verified Aug 2026). Kouri Harness keeps the
 **advertised 272K as the default** for the base slugs — a bigger window means
 more tokens per request and much faster subscription-usage burn, so the large
 window is strictly opt-in.
@@ -464,7 +464,7 @@ catalog decides which models get one: every visible slug whose row publishes a `
 larger than its `context_window` (`agent/model_metadata.py::codex_extended_window`), read per
 credential and endpoint. Without a readable catalog the known list applies (gpt-6.2 Sol/Astra,
 gpt-6.1 Sol/Terra, gpt-6 Sol/Luna/Astra, gpt-5.6 Sol/Terra/Luna, gpt-5.4), so saved `-900k`
-selections keep working. These are Hermes-side aliases: the suffix is stripped before
+selections keep working. These are Kouri Harness-side aliases: the suffix is stripped before
 the model id is sent to the backend, and pricing/usage accounting treats them
 as the base model. Slugs that genuinely enforce 272K (gpt-5.5, gpt-5.4-mini)
 have no `-900k` variant. When the authenticated Codex catalog publishes a
@@ -481,7 +481,7 @@ wasting a small window, which a 900K window doesn't need.
 
 Codex app-server sessions (`api_mode: codex_app_server` — the codex CLI/agent
 runtime) are different from every other route: the codex agent owns the backing
-thread context, so Hermes' auxiliary summarizer cannot shrink it — rewriting the
+thread context, so Kouri Harness' auxiliary summarizer cannot shrink it — rewriting the
 local transcript mirror leaves the real thread growing unbounded until a hard
 context reset. For this runtime, compaction goes through the app-server's own
 mechanism instead:
@@ -489,15 +489,15 @@ mechanism instead:
 - Manual compaction (`/compress`) asks the app-server to compact the thread
   (`thread/compact/start`) and waits for the compaction turn to complete.
 - Automatic compaction is controlled by `compression.codex_app_server_auto`:
-  the default `native` lets the app-server decide when to compact and Hermes
+  the default `native` lets the app-server decide when to compact and Kouri Harness
   records the resulting compaction events (compression counters, session
-  events). Set `hermes` to let Hermes' compression threshold initiate
-  app-server compaction, or `off` to disable Hermes-initiated automatic
+  events). Set `hermes` to let Kouri Harness' compression threshold initiate
+  app-server compaction, or `off` to disable Kouri Harness-initiated automatic
   compaction entirely (codex may still compact natively).
 
-Hermes' local transcript is never rewritten on this runtime — state.db records
+Kouri Harness' local transcript is never rewritten on this runtime — state.db records
 the compaction boundary while the visible transcript stays intact. Codex OAuth
-chat sessions use the separate Responses mechanism below, with Hermes summaries
+chat sessions use the separate Responses mechanism below, with Kouri Harness summaries
 as a fallback.
 
 ### Native Responses compaction
@@ -505,16 +505,16 @@ as a fallback.
 OpenAI's Responses API supports server-side compaction: when a request includes
 `context_management: [{type: "compaction", compact_threshold: N}]` and the
 rendered input crosses N tokens, the server prunes older context into an opaque
-encrypted `compaction` output item. Hermes captures that item into the
+encrypted `compaction` output item. Kouri Harness captures that item into the
 assistant message's existing replay sidecar and sends it back on subsequent
 turns, standing in for the pruned history — long-horizon recall without a
 client-side summary pass, and ZDR-friendly (`store: false`, no
 `previous_response_id`).
 
-`compression.codex_responses_native` defaults to `auto`. Hermes checks the active
+`compression.codex_responses_native` defaults to `auto`. Kouri Harness checks the active
 route on every request, including after a model switch or fallback:
 
-- **Codex subscription OAuth:** Hermes requests compaction for every model,
+- **Codex subscription OAuth:** Kouri Harness requests compaction for every model,
   including new releases and `-900k` picker aliases. This requires both the
   `openai-codex` provider and the official `https://chatgpt.com/backend-api/codex`
   endpoint. A proxy cannot opt into this model-independent behavior.
@@ -523,15 +523,15 @@ route on every request, including after a model switch or fallback:
   rejecting `context_management`.
 
 Existing `true` and `false` values are preserved. Older installers wrote `false`
-even when you hadn't made a choice. On an eligible chat Hermes offers a one-time
+even when you hadn't made a choice. On an eligible chat Kouri Harness offers a one-time
 notice. To use the new default, run `hermes config set compression.codex_responses_native auto`
-in the active profile on the gateway host. To keep Hermes summaries, leave `false`
+in the active profile on the gateway host. To keep Kouri Harness summaries, leave `false`
 in place. `compression.enabled: false` disables automatic compression entirely;
-`compression.checkpoint_required: true` keeps Hermes in control of compression.
+`compression.checkpoint_required: true` keeps Kouri Harness in control of compression.
 
 Requesting compaction does not guarantee a checkpoint. If the server returns
-none, Hermes can still compress locally at the local threshold. If the server
-explicitly rejects the compaction field, Hermes disables native compaction for
+none, Kouri Harness can still compress locally at the local threshold. If the server
+explicitly rejects the compaction field, Kouri Harness disables native compaction for
 that route and retries once without it. Timeouts and 5xx errors follow normal
 retry handling. Switching to an ineligible route stops both the request field
 and checkpoint replay. Switching Codex models does not make a checkpoint from
@@ -696,7 +696,7 @@ A compaction can clear the threshold by only a sliver, when the system prompt,
 tool schemas and verbatim tail already sit near it, and then refill within a
 call or two. After three consecutive compactions that leave less than 10% of the
 threshold free (judged by the provider's real prompt count) and are back over it
-within three calls, automatic compaction pauses and Hermes warns once, naming the
+within three calls, automatic compaction pauses and Kouri Harness warns once, naming the
 floor and suggesting `/compress <topic>` for a narrower summary or `/new`. The
 pause covers only elective passes: provider-proven overflow recovery and manual
 `/compress` still run. A refill caused by one large new input (a single step of at
@@ -840,7 +840,7 @@ conversation prefix. Uses Anthropic's `cache_control` breakpoints.
 
 ### Strategy: system_and_3
 
-Anthropic allows a maximum of 4 `cache_control` breakpoints per request. Hermes
+Anthropic allows a maximum of 4 `cache_control` breakpoints per request. Kouri Harness
 uses the "system_and_3" strategy:
 
 ```
@@ -894,7 +894,7 @@ The marker is applied differently based on content type:
    credential-pool rotation onto a different account — means the next request
    gets zero cache hits and re-reads the full conversation at undiscounted
    input price. This is inherent to how provider caches work, not something
-   Hermes can avoid; user-facing docs for `/model`, fallback providers, and
+   Kouri Harness can avoid; user-facing docs for `/model`, fallback providers, and
    credential pools carry cost warnings for this reason. Don't add features
    that silently swap the model or credentials mid-session.
 

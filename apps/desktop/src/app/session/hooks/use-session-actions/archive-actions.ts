@@ -4,6 +4,7 @@ import { getApiRequestProfile } from '@/api/client'
 import type { SessionInfo } from '@/hermes'
 import { setSessionArchived } from '@/hermes'
 import { translateNow, useI18n } from '@/i18n'
+import { invalidateSessionListQueries } from '@/lib/query-client'
 import { forgetArchivedSession, rememberArchivedSession, undoArchiveEntry } from '@/store/archive-undo'
 import { currentGatewaySwitchToken, isCurrentGatewaySwitch } from '@/store/gateway-switch'
 import { $pinnedSessionIds } from '@/store/layout'
@@ -21,6 +22,7 @@ import {
 } from '@/store/session-removal'
 import { sessionOwnerRouteFromRow } from '@/store/session-request-router'
 import { closeSessionTile, dropSessionState } from '@/store/session-states'
+import { broadcastSessionsChanged } from '@/store/session-sync'
 import { forgetSessionUnread } from '@/store/session-unread'
 import { $archivedSessions, reloadOpenArchivedView } from '@/store/sidebar-archive'
 
@@ -153,6 +155,8 @@ export function useArchiveActions({
           restoreListedSession({ ...archived, archived: false, ...(profile ? { profile } : {}) })
         }
 
+        invalidateSessionListQueries()
+        broadcastSessionsChanged({ released: [storedSessionId, archived?._lineage_root_id] })
         // Clear the archive toast only once the restore landed: a temporary
         // failure keeps it (and the undo entry) available for a retry.
         clearNotifications()
@@ -233,6 +237,8 @@ export function useArchiveActions({
         }
 
         reloadOpenArchivedView()
+        invalidateSessionListQueries()
+        broadcastSessionsChanged({ removed: archivedIds })
         // The archive carried pinned=false: an older pin still journaled for this chat is settled.
         // A newer edit or a same-id chat of another profile keeps its own.
         const journaled = readPinIntents()

@@ -9,11 +9,11 @@ sidebar_label: Subagent lifecycle API
 `hermes_sdk` does not cover `agent.subagent_lifecycle`. A plugin that needs it stays on this native API, which is not deprecated. For other new Python plugins, use the [Python SDK](./plugins/sdk-guide.md).
 :::
 
-Plugins can launch and supervise fresh Hermes child sessions without importing
+Plugins can launch and supervise fresh Kouri Harness child sessions without importing
 `agent.subagents.spawn`, gateway internals, TUI state, or `AIAgent` fields.
 The service resolves its parent from the current agent turn, so it works in
 CLI, gateway, non-interactive, and kanban-worker sessions. Launching outside an
-active agent turn fails closed with `No active Hermes parent session`.
+active agent turn fails closed with `No active Kouri Harness parent session`.
 The facade also works when a plugin runs under `plugins.isolation: host`.
 
 Requests accept `goal`, `context`, `role`, `model`, `provider`, `allowed_toolsets`,
@@ -72,9 +72,9 @@ exit; callers must treat those handles as interrupted by process exit.
 Requests are fail-closed: goal/context/metadata sizes are capped, unknown or
 parent-broadening toolsets are rejected (plugin-registered toolsets count as
 known), and per-tool blocks, working-directory overrides, and per-launch
-timeouts are explicitly rejected until Hermes can
+timeouts are explicitly rejected until Kouri Harness can
 support them without weakening isolation. Use `allowed_toolsets` to narrow a
-child; Hermes's existing unsafe-tool block remains enforced.
+child; Kouri Harness's existing unsafe-tool block remains enforced.
 
 ## Routing
 

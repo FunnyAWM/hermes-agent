@@ -16,7 +16,7 @@ from session_rules.turns import (
 from session_rules.voice_transcripts import VOICE_TRANSCRIPT_METADATA_KEY
 
 
-# These fields describe Hermes' durable record and timeline display, not
+# These fields describe Kouri Harness' durable record and timeline display, not
 # provider-visible message content. The request builder strips them from every
 # outgoing copy and the token estimator ignores them: one set, so an estimate
 # never prices bytes the provider never receives (an edit's inline_diff in

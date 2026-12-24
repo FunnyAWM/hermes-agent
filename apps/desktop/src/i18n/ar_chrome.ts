@@ -272,14 +272,14 @@ export const arChrome = {
       hiddenFromSidebar: 'أُخفي من الشريط الجانبي',
       undoHide: 'تراجع',
       createFailed: 'تعذّر إنشاء المشروع',
-      deleteConfirm: 'هذا يزيل المشروع المحفوظ من Hermes. تبقى الملفات ومستودعات git وأشجار العمل دون تغيير.',
+      deleteConfirm: 'هذا يزيل المشروع المحفوظ من Kouri Harness. تبقى الملفات ومستودعات git وأشجار العمل دون تغيير.',
       startWork: 'شجرة عمل جديدة',
       newWorktreeTitle: 'شجرة عمل جديدة',
       newWorktreeDesc: 'سمِّ الفرع لشجرة العمل هذه.',
       branchPlaceholder: 'مثال: my-feature',
       startWorkFailed: 'تعذّر إنشاء شجرة العمل',
       worktreeStaleBackend:
-        'حدِّث خادم Hermes لإنشاء أشجار العمل عبر هذا الاتصال البعيد — فهو أقدم من واجهة git worktree.',
+        'حدِّث خادم Kouri Harness لإنشاء أشجار العمل عبر هذا الاتصال البعيد — فهو أقدم من واجهة git worktree.',
       lowDiskTitle: 'لا توجد مساحة كافية على القرص لشجرة عمل جديدة',
       lowDiskBody: (free, need) =>
         `تحتاج شجرة العمل الجديدة إلى ${need} من المساحة الحرة على هذا القرص، والمتبقي ${free} فقط. حرّر مساحة بالأمر \`hermes worktree prune --emergency\`، أو اضبط \`worktree_min_free_gb: 0\` في config.yaml لإيقاف هذا الفحص.`,
@@ -492,7 +492,7 @@ export const arChrome = {
       machineStatus: (machine, status) => `حالة ${machine}: ${status}`,
 
       address: 'العنوان',
-      cloudMachine: 'جهاز Hermes Cloud',
+      cloudMachine: 'جهاز Kouri Harness Cloud',
       deviceActions: device => `تفاصيل الجهاز وإجراءاته: ${device}`,
       expandAgentsFor: device => `توسيع وكلاء ${device}`,
       collapseAgentsFor: device => `طي وكلاء ${device}`,
@@ -511,7 +511,17 @@ export const arChrome = {
       perProfile: 'حسب الملف الشخصي',
       perProfileDescription: 'يُضبط وضع الموافقة لكل ملف شخصي على حدة. افتح بوتًا أو ملفًا شخصيًا لتغيير وضعه.',
       unread: 'غير معروف',
-      unreadDescription: 'هذا الوكيل غير متصل الآن، لذا لا يمكن قراءة وضع الموافقة الخاص به بعد.'
+      unreadDescription: 'هذا الوكيل غير متصل الآن، لذا لا يمكن قراءة وضع الموافقة الخاص به بعد.',
+      title: 'وضع الموافقة',
+      ariaLabel: mode => `وضع الموافقة: ${mode}`,
+      manual: 'يدوي',
+      manualDescription: 'اسأل قبل الإجراءات التي تتطلب موافقة',
+      smart: 'ذكي',
+      smartDescription: 'قيّم الإجراءات تلقائيًا واسأل عند الحاجة',
+      auto: 'تلقائي',
+      autoDescription: 'راجع كل استدعاء أداة واسأل عندما يُرفض الاستدعاء',
+      off: 'معطل',
+      offDescription: 'التشغيل دون مطالبات موافقة'
     },
     statusbar: {
       unknown: 'غير معروف',
@@ -642,7 +652,7 @@ export const arChrome = {
       'حُذفت البوابة التي كانت تعمل عليها هذه الطرفية، لذا لا يمكن إعادة فتحها. أغلق علامة التبويب هذه.',
     terminalGatewayNoShellBody:
       'لا توفر هذه البوابة وصولاً إلى الصدفة، لذا لا يمكن إعادة فتح هذه الطرفية. أغلق علامة التبويب هذه.',
-    terminalGatewayTooOldBody: 'إصدار Hermes على هذه البوابة قديم جدًا ولا يدعم الطرفيات البعيدة. حدّث Hermes هناك، ثم افتح طرفية جديدة.',
+    terminalGatewayTooOldBody: 'إصدار Kouri Harness على هذه البوابة قديم جدًا ولا يدعم الطرفيات البعيدة. حدّث Kouri Harness هناك، ثم افتح طرفية جديدة.',
     terminalGatewayUnresolvedBody: 'تعذّر على Desktop تحميل البوابات المحفوظة، لذا لا يمكن فتح هذه الطرفية بعد. ستُفتح بمجرد تحميلها.',
     terminalDisconnectedBody: 'انقطع اتصال الطرفية. اضغط Enter لبدء صدفة جديدة؛ يُحفظ سجل التمرير.',
     addToChat: 'إضافة للمحادثة'

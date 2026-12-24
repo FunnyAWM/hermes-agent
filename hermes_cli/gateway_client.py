@@ -369,7 +369,7 @@ def outside_restart_wait():
 
 
 @asynccontextmanager
-async def connect_gateway(endpoint=None, subject=None, *, max_size=DEFAULT_MAX_FRAME_BYTES, sessions_only=None):
+async def connect_gateway(endpoint=None, subject=None, *, purpose="interactive", max_size=DEFAULT_MAX_FRAME_BYTES, sessions_only=None):
     """Attach to this home's owner. ``endpoint``: an already-discovered ready owner to dial as-is
     (maintenance that must never start a gateway); default ensures one, starting it if needed.
     ``sessions_only``: a gateway this call has to start serves sessions only (no messaging platform,
@@ -378,6 +378,8 @@ async def connect_gateway(endpoint=None, subject=None, *, max_size=DEFAULT_MAX_F
     is such a run (the ``-q`` path's ``HERMES_SINGLE_QUERY_SESSION`` marker).
     ``subject``: mint the ticket for this principal (the caller's authenticated dashboard user)
     rather than the socket identity; only a peer the owner already trusts may name one.
+    ``purpose`` selects the owner's capability grant; plugins use ``managed-session`` for their
+    Router-owned worker conversations.
     ``max_size``: the largest frame accepted; a ``session.resume`` answer carries the whole history.
     Inside ``outside_restart_wait()`` an owner in a restart's after-turn wait is refused as
     ``draining`` (``restart_wait``) instead of attached, and the ticket carries that policy so the
@@ -392,7 +394,7 @@ async def connect_gateway(endpoint=None, subject=None, *, max_size=DEFAULT_MAX_F
     protocols = None
     if endpoint is not None:
         ticket = await asyncio.to_thread(_session_ticket, gateway_profile_home(get_hermes_home()), endpoint,
-                                         subject=subject)
+                                         subject=subject, purpose=purpose)
         url, protocols = gateway_ws_target(endpoint, ticket)
     elif remote:
         parsed = urlsplit(remote)
@@ -419,7 +421,10 @@ async def connect_gateway(endpoint=None, subject=None, *, max_size=DEFAULT_MAX_F
                                           result.state, result.reason_code)
         endpoint = result.endpoint
         try:
-            policy: dict = {"refuse_restart_wait": True} if _REFUSE_RESTART_WAIT.get() else {}
+            policy: dict = {"purpose": purpose, **(
+                {"refuse_restart_wait": True} if _REFUSE_RESTART_WAIT.get() else {})}
+            if subject is not None:
+                policy["subject"] = subject
             ticket = await asyncio.to_thread(_session_ticket, home, endpoint, **policy)
         except DiscoveryError as exc:
             # The control socket refused the ticket: the verdict discovery gives the same refusal.

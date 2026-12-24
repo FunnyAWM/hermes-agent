@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:hermes-agent:schema:shared-metrics:v4",
-  "title": "Hermes Shared Metrics Package v4",
+  "title": "Kouri Harness Shared Metrics Package v4",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -3704,7 +3704,7 @@
               ]
             }
           },
-          "description": "One per tool result: whether Hermes spilled or truncated it (per-result cap or per-turn budget), by raw size."
+          "description": "One per tool result: whether Kouri Harness spilled or truncated it (per-result cap or per-turn budget), by raw size."
         },
         "value": {
           "type": "integer",
@@ -5891,7 +5891,7 @@
               ]
             }
           },
-          "description": "A model called a tool Hermes ships that this session did not enable (background reviews and delegated children excluded)."
+          "description": "A model called a tool Kouri Harness ships that this session did not enable (background reviews and delegated children excluded)."
         },
         "value": {
           "type": "integer",
@@ -6086,7 +6086,7 @@
               ]
             }
           },
-          "description": "A user turned off something Hermes ships on (or removed a shipped skill), or turned it back on. name is a shipped toolset / bundled or catalog skill or plugin / DEFAULT_CONFIG key path (never a value), else custom. At most once per (kind, name, event) per day."
+          "description": "A user turned off something Kouri Harness ships on (or removed a shipped skill), or turned it back on. name is a shipped toolset / bundled or catalog skill or plugin / DEFAULT_CONFIG key path (never a value), else custom. At most once per (kind, name, event) per day."
         },
         "value": {
           "const": 1

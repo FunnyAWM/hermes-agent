@@ -80,6 +80,41 @@ def test_snapshot_carries_revision_bytes_regardless_of_builder_eol_config(tmp_pa
     # Committed eol attributes still apply: only builder config is ignored.
     assert (out / "script.ps1").read_bytes() == b"one\r\ntwo\r\n"
 
+@pytest.mark.parametrize("index", [
+    "http://mirrors.aliyun.com/pypi/simple",
+    "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple",
+])
+def test_frozen_mirror_preserves_hashes_and_restores_snapshot_on_failure(tmp_path, monkeypatch, index):
+    import tomllib
+    from pm.bundle_mirror import mirrored_build_inputs
+
+    mirror = index.removesuffix("/simple")
+    monkeypatch.setenv("UV_DEFAULT_INDEX", index + "/")
+    monkeypatch.setenv("HERMES_BUNDLE_TOOLS", "python,uv")
+    manifest = tmp_path / "pyproject.toml"
+    manifest.write_bytes(b'# [tool.uv] policy below\r\n[build-system]\r\nrequires=["wheel"]\r\n'
+                         b'[tool.uv]\r\nexclude-newer="3 days"\r\n')
+    lock = tmp_path / "uv.lock"
+    digest = "a" * 64
+    lock.write_text("".join(
+        f'[[package]]\nname="{name}"\nwheels=[{{url="https://files.pythonhosted.org/packages/{name}.whl",'
+        f'hash="sha256:{digest}"}}]\n' for name in ("setuptools", "packaging")
+    ) + '[[package]]\nname="other"\nsource={url="https://example.org/other.whl"}\n')
+    original = (lock.read_bytes(), manifest.read_bytes())
+
+    with pytest.raises(RuntimeError, match="build failed"), mirrored_build_inputs(tmp_path):
+        packages = tomllib.loads(lock.read_text())["package"]
+        assert packages[0]["wheels"] == [{"url": mirror + "/packages/setuptools.whl", "hash": "sha256:" + digest}]
+        assert packages[-1]["source"]["url"] == "https://example.org/other.whl"
+        project = tomllib.loads(manifest.read_text())
+        policy = project["tool"]["uv"]
+        assert policy["exclude-newer"] == "3 days" and policy["require-build-hashes"]
+        requires = project["build-system"]["requires"]
+        assert any(str(item).startswith(f"wheel @ {mirror}/packages/") for item in requires)
+        assert f"setuptools @ {mirror}/packages/setuptools.whl#sha256={digest}" in requires
+        raise RuntimeError("build failed")
+    assert (lock.read_bytes(), manifest.read_bytes()) == original
+
 
 def test_wrapper_rejects_unresolved_template_fields(tmp_path, monkeypatch):
     from scripts.build import launchers

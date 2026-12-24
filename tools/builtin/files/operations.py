@@ -564,6 +564,12 @@ class ShellFileOperations(FileOperations):
         byte-exact read below: this sample is the binary-admission gate in FRONT of that read, so
         backend noise decoded into it decides whether a file is editable at all.
         """
+        if self._native_read_enabled():
+            try:
+                with open(self._native_path(path), "rb") as fh:  # windows-footgun: ok — binary mode, no decoding
+                    return fh.read(length)
+            except OSError:
+                return None
         segments, read_rc, _ = self._fenced_read(
             f"head -c {length} {self._escape_shell_arg(path)} 2>/dev/null | base64")
         if segments is None or read_rc != 0:
@@ -882,6 +888,8 @@ class ShellFileOperations(FileOperations):
         is a stat (symlinks followed) so it answers without touching content. A dangling
         symlink is ``not_regular``, never ``missing``: the entry exists, and a writer
         told the path is free would follow the link and create its target."""
+        if self._native_read_enabled():
+            return self._probe_regular_file_native(path)
         arg = self._escape_shell_arg(path)
         # A missing path ECHOES its sentinel: a non-zero exit with no sentinel means the shell itself did
         # not run (container still starting, removed out-of-band, transport down) — not a missing file.
@@ -901,6 +909,20 @@ class ShellFileOperations(FileOperations):
             return int(stat_output), "ok"
         except ValueError:
             return 0, "bad_size"
+
+    def _probe_regular_file_native(self, path: str) -> tuple[int, str]:
+        """``_probe_regular_file`` in-process: ``os.stat`` is the ``[ -f ]`` guard AND the
+        size, so no content is touched; same ``ok``/``missing``/``not_regular`` statuses."""
+        import stat as _stat
+
+        full = self._native_path(path)
+        try:
+            st = os.stat(full)
+        except (FileNotFoundError, NotADirectoryError):
+            return 0, "not_regular" if os.path.islink(full) else "missing"
+        except OSError:
+            return 0, "env_unavailable"
+        return (st.st_size, "ok") if _stat.S_ISREG(st.st_mode) else (0, "not_regular")
 
     def _env_unavailable_error(self, path: str, status: str = "env_unavailable") -> ReadResult:
         if status != "env_unavailable":
@@ -1432,11 +1454,14 @@ class ShellFileOperations(FileOperations):
         if not filename:
             return None
         target = filename_match_key(filename)
-        ls_result = self._exec(f"ls -1 -- {self._escape_shell_arg(dir_path)} 2>/dev/null")
-        if ls_result.exit_code != 0 or not ls_result.stdout.strip():
-            return None
+        entries = self._native_dir_entries(dir_path) if self._native_read_enabled() else None
+        if entries is None:
+            ls_result = self._exec(f"ls -1 -- {self._escape_shell_arg(dir_path)} 2>/dev/null")
+            if ls_result.exit_code != 0 or not ls_result.stdout.strip():
+                return None
+            entries = _strip_terminal_fence_leaks(ls_result.stdout).splitlines()
         candidates = [
-            entry for entry in _strip_terminal_fence_leaks(ls_result.stdout).splitlines()
+            entry for entry in entries
             if entry and entry != filename and filename_match_key(entry) == target]
         if len(candidates) == 1:
             return os.path.join(dir_path, candidates[0]) if dir_path != "." or "/" in path else candidates[0]
@@ -1449,10 +1474,14 @@ class ShellFileOperations(FileOperations):
         basename_no_ext = os.path.splitext(filename)[0].lower()
         ext = os.path.splitext(filename)[1].lower()
         lower_name = filename.lower()
-        ls_result = self._exec(f"ls -1 -- {self._escape_shell_arg(dir_path)} 2>/dev/null | head -50")
+        entries = self._native_dir_entries(dir_path) if self._native_read_enabled() else None
+        if entries is None:
+            ls_result = self._exec(f"ls -1 -- {self._escape_shell_arg(dir_path)} 2>/dev/null | head -50")
+            entries = _strip_terminal_fence_leaks(ls_result.stdout).split('\n') \
+                if ls_result.exit_code == 0 and ls_result.stdout.strip() else []
         scored: list = []  # (score, filepath) — higher is better
-        if ls_result.exit_code == 0 and ls_result.stdout.strip():
-            for f in ls_result.stdout.strip().split('\n'):
+        if entries:
+            for f in entries[:50]:
                 if not f:
                     continue
                 lf = f.lower()
@@ -1530,6 +1559,14 @@ class ShellFileOperations(FileOperations):
             return ReadResult(
                 file_size=file_size,
                 error=f"File is too large ({file_size:,} bytes, limit is {max_bytes:,})")
+        if self._native_read_enabled():
+            try:
+                with open(self._native_path(path), "rb") as fh:  # windows-footgun: ok — binary mode, no decoding
+                    data = fh.read()
+            except OSError as exc:
+                return ReadResult(error=f"Failed to read binary file: {exc.strerror or exc}")
+            return ReadResult(base64_content=base64.b64encode(data).decode("ascii"),
+                              file_size=file_size, is_binary=True)
         encoded = self._exec(f"base64 < {self._escape_shell_arg(path)}")
         if encoded.exit_code != 0:
             return ReadResult(error=f"Failed to read binary file: {encoded.stdout}")
@@ -1584,6 +1621,20 @@ class ShellFileOperations(FileOperations):
             return WriteResult(error=f"Failed to delete {path}: {(result.stdout or '').strip() or 'unknown error'}")
         return WriteResult()
 
+    def _delete_file_native(self, path: str) -> WriteResult:
+        """``delete_file`` in-process: same contract as the snippet (a directory is refused,
+        a missing entry is already deleted), same message style."""
+        full = self._native_path(path)
+        try:
+            if os.path.isdir(full) and not os.path.islink(full):
+                return WriteResult(error=f"Failed to delete {path}: is a directory: {path}")
+            os.remove(full)
+        except FileNotFoundError:
+            return WriteResult()
+        except OSError as exc:
+            return WriteResult(error=f"Failed to delete {path}: {exc.strerror or exc}")
+        return WriteResult()
+
     def move_file(self, src: str, dst: str) -> WriteResult:
         for p in (src, dst):
             denied = self.entry_write_denied(p, verb="Move")
@@ -1594,6 +1645,21 @@ class ShellFileOperations(FileOperations):
         result = self._exec(f"mv {self._escape_shell_arg(src)} {self._escape_shell_arg(dst)}")
         if result.exit_code != 0:
             return WriteResult(error=f"Failed to move {src} -> {dst}: {result.stdout}")
+        return WriteResult()
+
+    def _move_file_native(self, src: str, dst: str) -> WriteResult:
+        """``move_file`` in-process: ``os.replace`` is ``mv -f`` (same-FS rename, overwrites),
+        including ``mv``'s "an existing directory destination means move INTO it"."""
+        src_full = self._native_path(src)
+        dst_full = self._native_path(dst)
+        try:
+            if os.path.isdir(dst_full) and not os.path.islink(dst_full):
+                dst_full = os.path.join(dst_full, os.path.basename(src_full.rstrip("\\/")))
+            os.replace(src_full, dst_full)
+        except FileNotFoundError:
+            return WriteResult(error=f"Failed to move {src} -> {dst}: No such file or directory")
+        except OSError as exc:
+            return WriteResult(error=f"Failed to move {src} -> {dst}: {exc.strerror or exc}")
         return WriteResult()
 
     # --- WRITE --------------------------------------------------------------

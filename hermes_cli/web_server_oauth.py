@@ -139,7 +139,7 @@ def _anthropic_oauth_status() -> dict[str, Any]:
     except Exception:
         hermes_creds = None
     if hermes_creds and hermes_creds.get("accessToken"):
-        return _token_status("hermes_pkce", f"Hermes PKCE ({_get_hermes_oauth_file()})", hermes_creds)
+        return _token_status("hermes_pkce", f"Kouri Harness PKCE ({_get_hermes_oauth_file()})", hermes_creds)
 
     pool_status = _anthropic_pool_status()
     if pool_status is not None:

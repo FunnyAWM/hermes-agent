@@ -129,7 +129,7 @@ def paused_reply() -> Optional[str]:
     if state is None:
         return None
     tag = f" ({state['reason']})" if state.get("reason") else ""
-    return f"⏸️ Hermes is paused{tag}. New work is on hold; run `hermes resume` to pick things back up."
+    return f"⏸️ Kouri Harness is paused{tag}. New work is on hold; run `hermes resume` to pick things back up."
 
 
 def pause_command(args: str) -> str:

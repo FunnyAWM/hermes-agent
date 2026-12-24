@@ -22,6 +22,7 @@ import {
   SETTINGS_PLUGINS_AREA
 } from '@/contrib/settings-pages'
 import { useI18n } from '@/i18n'
+import { localizeAgentPlugin } from '@/i18n/agent-plugin-settings'
 import type { IconComponent } from '@/lib/icons'
 import {
   $agentPluginBusy,
@@ -38,7 +39,7 @@ import { $settingsRequestProfile, setSettingsScope } from '@/store/settings-scop
 import { usePortalShell } from '@/store/shell-variant'
 
 import { desktopPackageName } from '../capabilities/plugins/plugin-packages'
-import type { OverlayNavLink } from '../overlays/overlay-split-layout'
+import type { OverlayNavGroup, OverlayNavLink } from '../overlays/overlay-split-layout'
 import { CAPABILITIES_ROUTE } from '../routes'
 
 import { PluginSettingsForm } from './plugin-settings-form'
@@ -101,7 +102,9 @@ function useOwnedAgentPlugins(requestedOwner: null | string) {
   const pinnedOwner = useSettingsOwner()
   const owner = settingsScopeProfile(useSettingsRequestScope(requestedOwner))
   const loadedOwnerKey = useStore($agentPluginsOwnerKey)
-  const rows = useStore($agentPlugins)
+  const storedRows = useStore($agentPlugins)
+  const { locale } = useI18n()
+  const rows = useMemo(() => storedRows.map(row => localizeAgentPlugin(row, locale)), [storedRows, locale])
   const loadedFor = useStore($agentPluginsProfile)
   const status = useStore($agentPluginsStatus)
 
@@ -236,24 +239,43 @@ export function pluginSettingsNavChildren(
   target: null | PluginSettingsTarget,
   open: OpenPluginSettings
 ): OverlayNavLink[] {
-  return entries.map(entry => {
-    const active = target?.entry.uid === entry.uid
+  return entries
+    .filter(entry => entry.location === 'plugins')
+    .map(entry => {
+      const active = target?.entry.uid === entry.uid
 
-    return {
-      active,
-      children: entry.children.map(child => ({
-        active: isActiveNode(target, entry, child),
-        icon: iconFor(child.agentKey ? 'settings-gear' : 'list-flat'),
-        id: pluginSettingsNavId(entry, child),
-        label: child.title,
-        onSelect: () => open(pluginSettingsRouteOf(entry, child))
-      })),
+      return {
+        active,
+        children: entry.children.map(child => ({
+          active: isActiveNode(target, entry, child),
+          icon: iconFor(child.agentKey ? 'settings-gear' : 'list-flat'),
+          id: pluginSettingsNavId(entry, child),
+          label: child.title,
+          onSelect: () => open(pluginSettingsRouteOf(entry, child))
+        })),
+        icon: entryIcon(entry),
+        id: pluginSettingsNavId(entry),
+        label: entry.title,
+        onSelect: () => open(pluginSettingsRouteOf(entry))
+      }
+    })
+}
+
+/** Manifest-promoted agent settings pages rendered as independent first-level Settings entries. */
+export function pluginSettingsTopLevelNav(
+  entries: readonly PluginSettingsEntry[],
+  target: null | PluginSettingsTarget,
+  open: OpenPluginSettings
+): OverlayNavGroup[] {
+  return entries
+    .filter(entry => entry.location === 'root')
+    .map(entry => ({
+      active: target?.entry.uid === entry.uid,
       icon: entryIcon(entry),
       id: pluginSettingsNavId(entry),
       label: entry.title,
       onSelect: () => open(pluginSettingsRouteOf(entry))
-    }
-  })
+    }))
 }
 
 // Lead copy under a page heading, the same caption rhythm native pages use.
@@ -422,6 +444,7 @@ function PluginSchemaSettingsPage({ agentKey, owner }: { agentKey: string; owner
     <SettingsContent>
       <SettingsProfileScope className="mb-5" />
       <PluginSettingsForm
+        bundledPlugin={row.source === 'bundled' ? row.key : undefined}
         disabled={busy}
         fields={row.settings_schema}
         idPrefix={`plugin-settings-${agentKey}`}
@@ -455,7 +478,8 @@ function PluginSchemaSettingsPage({ agentKey, owner }: { agentKey: string; owner
 
           return ok
         }}
-        title={row.name}
+        scope={owner}
+        title={row.settings_page?.title || row.name}
       />
     </SettingsContent>
   )

@@ -26,9 +26,9 @@ def build_webapp_parser(
 ) -> None:
     parser = subparsers.add_parser(
         "webapp",
-        help="Open the Hermes Desktop workspace in a browser",
+        help="Open the Kouri Harness Desktop workspace in a browser",
         description=(
-            "Open the Hermes Desktop workspace in a browser. The gateway serves it when "
+            "Open the Kouri Harness Desktop workspace in a browser. The gateway serves it when "
             "webapp.enabled is true in config.yaml; this command turns that on when it is off, builds "
             "the bundle when needed, starts the gateway (restarting it once when it runs from before the "
             "change) and opens a one-use sign-in link."

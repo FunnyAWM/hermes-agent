@@ -1,6 +1,6 @@
 import { atom } from 'nanostores'
 
-export type ApprovalMode = 'manual' | 'off' | 'smart'
+export type ApprovalMode = 'manual' | 'off' | 'smart' | 'auto'
 export type ApprovalModeRequester = (method: string, params?: Record<string, unknown>) => Promise<unknown>
 
 /** The agent an approval mode belongs to: a profile on ONE gateway. `default` on Box and `default`
@@ -14,7 +14,7 @@ export interface ApprovalOwner {
   targetProfile?: string
 }
 
-const APPROVAL_MODES = new Set<ApprovalMode>(['manual', 'smart', 'off'])
+const APPROVAL_MODES = new Set<ApprovalMode>(['manual', 'smart', 'auto', 'off'])
 const revisions = new Map<string, number>()
 const confirmedModes = new Map<string, ApprovalMode>()
 

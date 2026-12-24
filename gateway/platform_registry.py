@@ -231,6 +231,8 @@ def registered_trait(platform, field_name: str, default: Any = None) -> Any:
     name = str(getattr(platform, "value", platform) or "").strip().lower()
     entry = platform_registry.loaded_entry_any_scope(name) if name else None
     return getattr(entry, field_name, default) if entry is not None else default
+    # login(profile_home, show_qr) publishes scannable URLs and returns server-side credentials.
+    dashboard_qr_login: Optional[Callable[[str, Callable[[str], None]], Awaitable[dict[str, str]]]] = None
 
 
 def core_ships_platform(name: str) -> bool:

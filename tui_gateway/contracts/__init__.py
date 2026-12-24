@@ -19,6 +19,7 @@ from . import (
     provider_auth,
     server_requests,
     sessions,
+    sync,
     tools_commands,
     tools_mcp_plugins,
 )

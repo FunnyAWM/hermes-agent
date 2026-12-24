@@ -125,7 +125,7 @@ class TurnExplainersMixin:
         landed_paths = _extract_landed_file_mutation_paths(tool_name, args, result)
         changed.update(landed_paths)
         # Feed the checkpoint agent-write ledger so /rollback's safe mode can tell
-        # Hermes-authored content from later user hand-edits.
+        # Kouri Harness-authored content from later user hand-edits.
         mgr = getattr(self, "_checkpoint_mgr", None)
         if mgr is not None and getattr(mgr, "enabled", False):
             from terminal_backends.workspace_paths import container_backend_for_task

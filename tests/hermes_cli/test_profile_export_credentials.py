@@ -122,7 +122,7 @@ class TestCredentialExclusion:
         assert f"testprofile/{staged[0]}" not in names, names
 
     def test_named_export_ships_no_credential_store_or_copy_of_one(self, tmp_path, monkeypatch):
-        """No credential store (any case spelling) and no copy Hermes' own writers leave of one
+        """No credential store (any case spelling) and no copy Kouri Harness' own writers leave of one
         (pre-update zip, update snapshot, config backup, migration .bak, corrupt auth.json) reaches a
         named-profile export. .op.env, npmrc, home/ CLI stores and the .bak copies have no suffix the
         scrub edits, so exclusion is their only guard; a hand-named config copy is the user's and

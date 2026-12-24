@@ -17,7 +17,7 @@ replaced in the model-visible tools array by three bridge tools, and the
 model loads each specific tool's schema on demand.
 
 :::info[Built-in tools and explicit deferral]
-Hermes keeps its working-set core tools (`terminal`, `read_file`, `write_file`,
+Kouri Harness keeps its working-set core tools (`terminal`, `read_file`, `write_file`,
 `patch`, `search_files`, `memory`, `browser_exec`, `web_search`,
 `web_extract`, `clarify`, `execute_code`, `delegate_task` and the like) loaded
 directly by default. Cold, event-triggered built-ins are deferred when they are
@@ -76,7 +76,7 @@ miss is not mistaken for a missing capability.
 `tool_describe` resolves every requested name in one call; unknown names
 are reported in `not_found` without failing the rest of the batch.
 
-When the model invokes `tool_call`, Hermes **unwraps the bridge** and
+When the model invokes `tool_call`, Kouri Harness **unwraps the bridge** and
 dispatches the underlying tool exactly as if the model had called it
 directly. Pre-tool-call hooks, guardrails, approval prompts, and
 post-tool-call hooks all run against the real tool name — not against
@@ -270,9 +270,9 @@ to any progressive-disclosure design, not specific to this implementation:
   prefix.
 - **No provider-native validation for deferred schemas.** `tool_describe`
   lets the model read a deferred tool's schema, but the provider still sees
-  only the generic `tool_call.arguments` object. Hermes therefore coerces and
+  only the generic `tool_call.arguments` object. Kouri Harness therefore coerces and
   validates the underlying arguments locally before dispatch; the concrete
-  tool or MCP server remains responsible for schemas Hermes cannot safely
+  tool or MCP server remains responsible for schemas Kouri Harness cannot safely
   validate, such as malformed schemas or external references. A built-in
   tool's own maximums and list-length limits are left to its handler, which
   cuts or refuses the value as on a direct call; minimums, fixed-length
@@ -327,7 +327,7 @@ to any progressive-disclosure design, not specific to this implementation:
   discover or call a tool outside that subset — the deferred catalog is
   the deferrable slice of the session's own enabled/disabled toolsets,
   not the whole process registry.
-- **No JS sandbox.** Hermes uses the simpler "structured tools" mode
+- **No JS sandbox.** Kouri Harness uses the simpler "structured tools" mode
   (search / describe / call as plain functions). The JS-sandbox "code
   mode" some other implementations offer is a large surface area; we
   skip it.

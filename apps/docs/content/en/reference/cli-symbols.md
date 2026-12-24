@@ -1,6 +1,6 @@
 ---
 title: "CLI Symbols Glossary"
-description: "What every symbol in the Hermes terminal UI means — transcript markers, status-bar badges, overlay glyphs, and approval prompts."
+description: "What every symbol in the Kouri Harness terminal UI means — transcript markers, status-bar badges, overlay glyphs, and approval prompts."
 ---
 
 # CLI Symbols Glossary
@@ -49,7 +49,7 @@ The single line at the bottom of the TUI. Segments appear only when relevant and
 | `● REC` | Voice mode is recording. |
 | `◉ STT` | Voice recording stopped; speech-to-text is transcribing. |
 | `◉ focus` | Focus view is on (reduced output). Pinned so it never drops off a narrow terminal. |
-| `♥` | Affection flash — Hermes noticed you being nice to it. |
+| `♥` | Affection flash — Kouri Harness noticed you being nice to it. |
 | `⚡` / `🔋` | Battery indicator (opt-in): plugged in / on battery, with percentage. |
 | `N bg` | N background terminal processes tracked in this session. |
 | `N live sessions` | Open TUI sessions in this process — click to open the session switcher. |

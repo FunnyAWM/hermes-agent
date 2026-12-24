@@ -71,7 +71,7 @@ class _AsyncBridge:
 # is never replayed; the caller decides after taking fresh state.
 _UNKNOWN_OUTCOME_MESSAGES = {
     "transport_outcome_unknown": (
-        "cua-driver transport failed during {name}; the action outcome is unknown, so Hermes "
+        "cua-driver transport failed during {name}; the action outcome is unknown, so Kouri Harness "
         "did not replay it. Take fresh state before deciding whether to act again."),
     "timeout_outcome_unknown": (
         "cua-driver MCP call {name} timed out; the action outcome is unknown and may still have "
@@ -260,7 +260,7 @@ class _CuaDriverSession:
                 if self.notebook_start:
                     child_env.setdefault("CUA_DRIVER_WINDOW_CHANGE_TIMEOUT_MS", "0")
             _t_manifest = _time.monotonic()
-            # Telemetry policy first (default: disabled), then strip Hermes secrets.
+            # Telemetry policy first (default: disabled), then strip Kouri Harness secrets.
             params = StdioServerParameters(command=command, args=args, env=_sanitize_subprocess_env(child_env))
             try:
                 async with stdio_client(params) as (read, write):

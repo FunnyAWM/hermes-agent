@@ -122,11 +122,12 @@ function ordinaryUpdateStatus({
   target,
   u
 }: UpdateStatusInput): UpdateStatusView {
+  const disabled = status?.reason === 'disabled'
   const behind = status?.behind ?? 0
   // behind is null when the exact count is unknowable (shallow clone): the
   // backend flags that case via updateAvailable instead of a number.
-  const updateAvailable = behind > 0 || Boolean(status?.updateAvailable)
-  const supported = status?.supported !== false
+  const updateAvailable = !disabled && (behind > 0 || Boolean(status?.updateAvailable))
+  const supported = disabled || status?.supported !== false
   const applying = apply.applying || apply.stage === 'restart'
   const readyToRestart = updateAvailable && !applying && target === 'client' && Boolean(status?.preparedVersion)
 
@@ -181,7 +182,7 @@ function ordinaryUpdateStatus({
     }
   }
 
-  if (status) {
+  if (status && !disabled) {
     return {
       applying,
       line: currentLine(status, target, u, latestRelease, held),
@@ -302,7 +303,7 @@ function relativeTime(ms: number | undefined, u: Translations['updates']): strin
 }
 
 /**
- * The "Hermes Desktop / version / brand mark" hero shared by the About page
+ * The "Kouri Harness Desktop / version / brand mark" hero shared by the About page
  * and the updates overlay, including the bundle-out-of-sync warning. The
  * heading render is injectable so a dialog surface can emit a DialogTitle
  * for its accessible name while About keeps a plain h2. A backend target

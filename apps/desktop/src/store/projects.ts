@@ -272,7 +272,7 @@ async function openActiveGateway(): Promise<HermesGateway> {
   }
 
   if (!gateway) {
-    throw new Error('Hermes gateway is not connected')
+    throw new Error('Kouri Harness gateway is not connected')
   }
 
   return gateway
@@ -370,7 +370,7 @@ async function activeProjectsContext(profile = projectProfile()): Promise<Active
   const gateway = await openActiveGateway()
 
   if (!stillOnWritableProjectOwner({ connectionId, gateway, profile })) {
-    throw new Error('Active Hermes profile changed while connecting')
+    throw new Error('Active Kouri Harness profile changed while connecting')
   }
 
   return { connectionId, gateway, profile, stampLocal }
@@ -1650,7 +1650,7 @@ export function refreshWorktrees(): void {
 const gitFor = (owner?: GitOwnerRoute) => (owner ? desktopGitFor(owner) : desktopGit())
 
 // Spin up a fresh worktree the lightest way (`git worktree add -b`) under the
-// repo, returning where Hermes should start working. Git is the source of
+// repo, returning where Kouri Harness should start working. Git is the source of
 // truth; the caller starts a session in the returned path. On a nearly full
 // disk both git paths refuse; the user may create it anyway (null on Cancel).
 export async function startWorkInRepo(

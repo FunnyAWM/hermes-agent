@@ -1,12 +1,12 @@
 ---
 sidebar_position: 5
 title: "WhatsApp"
-description: "Set up Hermes Agent as a WhatsApp bot via the built-in Baileys bridge"
+description: "Set up Kouri Harness as a WhatsApp bot via the built-in Baileys bridge"
 ---
 
 # WhatsApp Setup
 
-Hermes connects to WhatsApp through a built-in bridge based on **Baileys**. This works by emulating a WhatsApp Web session — **not** through the official WhatsApp Business API. No Meta developer account or Business verification is required.
+Kouri Harness connects to WhatsApp through a built-in bridge based on **Baileys**. This works by emulating a WhatsApp Web session — **not** through the official WhatsApp Business API. No Meta developer account or Business verification is required.
 
 > Run `hermes gateway setup` and pick **WhatsApp** for a guided walk-through.
 
@@ -27,8 +27,8 @@ WhatsApp does **not** officially support third-party bots outside the Business A
 
 :::warning[WhatsApp Web Protocol Updates]
 WhatsApp periodically updates their Web protocol, which can temporarily break compatibility
-with third-party bridges. When this happens, Hermes will update the bridge dependency. If the
-bot stops working after a WhatsApp update, pull the latest Hermes version first. A 405 reconnect
+with third-party bridges. When this happens, Kouri Harness will update the bridge dependency. If the
+bot stops working after a WhatsApp update, pull the latest Kouri Harness version first. A 405 reconnect
 loop means WhatsApp refused the WhatsApp Web build, not that the account logged out: see
 [WhatsApp Web version](#whatsapp-web-version) before re-pairing.
 :::
@@ -79,14 +79,14 @@ running too, and WhatsApp fails with the retryable
 delivery check the same field and send nothing through another agent's bridge
 or through one whose `/health` fails. If you
 override `session_path`, keep it distinct per agent, or the agents share one
-WhatsApp login. Bridges started by an older Hermes report no session directory
+WhatsApp login. Bridges started by an older Kouri Harness report no session directory
 and are restarted once, as after a bridge update.
 
 A bridge left running by a crashed gateway is adopted only when it was started
 with the settings this gateway would start one with: DM and group policy,
 allowlists, mode, reply prefix, read receipts and the other bridge settings,
 plus the bridge's `package.json`. Otherwise it is restarted, without
-re-pairing. A bridge with no such record (one started by an older Hermes) is
+re-pairing. A bridge with no such record (one started by an older Kouri Harness) is
 restarted once.
 
 ### Bridge API authentication
@@ -163,7 +163,7 @@ on your machine. Setup opens WhatsApp Web in a temporary browser window to
 complete its passkey request. Approve the request using your account's passkey.
 If setup displays a confirmation code, compare it with your phone and confirm
 only if the codes match. The browser closes when the request completes or is
-cancelled. Hermes enables WhatsApp only after pairing succeeds.
+cancelled. Kouri Harness enables WhatsApp only after pairing succeeds.
 
 The temporary window does not inherit your regular Chrome or Edge profile or
 its signed-in password manager. Your passkey must be available through the
@@ -200,7 +200,7 @@ After getting the number:
 
 ---
 
-## Step 3: Configure Hermes
+## Step 3: Configure Kouri Harness
 
 Add the following to your `~/.hermes/.env` file:
 
@@ -277,10 +277,10 @@ Set these in the agent's `.env`. Most also have a `config.yaml` key under `whats
 | `WHATSAPP_REQUIRE_MENTION` | `false` | In groups, answer only @mentions, replies to the bot, or slash commands such as `/help` |
 | `WHATSAPP_MENTION_PATTERNS` | — | JSON array of regex wake words for groups |
 | `WHATSAPP_FREE_RESPONSE_CHATS` | — | Comma-separated group JIDs exempt from the mention requirement |
-| `WHATSAPP_REPLY_PREFIX` | `☤ **Hermes Agent**` header | Prefix on every reply; empty disables it |
+| `WHATSAPP_REPLY_PREFIX` | `☤ **Kouri Harness**` header | Prefix on every reply; empty disables it |
 | `WHATSAPP_SEND_READ_RECEIPTS` | `false` | Mark accepted inbound messages as read (blue ticks) |
 | `WHATSAPP_WEB_VERSION` | automatic | Pin the WhatsApp Web build (see [WhatsApp Web version](#whatsapp-web-version)) |
-| `WHATSAPP_FORWARD_OWNER_MESSAGES` | `false` | Bot mode: forward messages you type from the linked phone in allowlisted chats to Hermes as owner messages, instead of dropping them |
+| `WHATSAPP_FORWARD_OWNER_MESSAGES` | `false` | Bot mode: forward messages you type from the linked phone in allowlisted chats to Kouri Harness as owner messages, instead of dropping them |
 | `WHATSAPP_MAX_MESSAGE_LENGTH` | `4096` | Characters per outgoing chunk |
 | `WHATSAPP_CHUNK_DELAY_MS` | `300` | Delay between chunks of a long reply |
 | `WHATSAPP_SEND_TIMEOUT_MS` | `60000` | Per-message send timeout in the bridge |
@@ -306,7 +306,7 @@ The Baileys bridge saves its session under `~/.hermes/platforms/whatsapp/session
 - **Sessions survive restarts** — you don't need to re-scan the QR code every time
 - The session data includes encryption keys and device credentials
 - **Do not share or commit this session directory** — it grants full access to the WhatsApp account
-- Hermes keeps the directory owner-only (`0700`) and has the bridge write its key files and `bridge.log` (which carries the QR pairing payloads) as `0600`. Managed (NixOS/systemd) installs and containers keep the modes their service umask or mount sets, so restrict those yourself
+- Kouri Harness keeps the directory owner-only (`0700`) and has the bridge write its key files and `bridge.log` (which carries the QR pairing payloads) as `0600`. Managed (NixOS/systemd) installs and containers keep the modes their service umask or mount sets, so restrict those yourself
 
 ---
 
@@ -334,7 +334,7 @@ build it already saw in this run, and before any answer it falls back to the bui
 Baileys, which WhatsApp is the most likely to refuse.
 
 When WhatsApp refuses the build, the connection closes with **405**. A 405 is not a logout, and
-Hermes never deletes the session for it:
+Kouri Harness never deletes the session for it:
 
 - **Gateway:** `bridge.log` names the build and where it came from on every connect and every 405
   (`WhatsApp refused WhatsApp Web 2.3000.1023456789 (automatic lookup) (405, 3 in a row)`); the
@@ -346,7 +346,7 @@ Hermes never deletes the session for it:
 - **Pairing** (`hermes whatsapp`, dashboard): stops at once with WhatsApp's close code and the build
   it tried, instead of waiting for a QR that never comes.
 
-If automatic resolution keeps getting 405, update Hermes first (`hermes update`). As an emergency
+If automatic resolution keeps getting 405, update Kouri Harness first (`hermes update`). As an emergency
 control you can pin the build in the agent's `config.yaml`:
 
 ```yaml
@@ -372,11 +372,11 @@ whatsapp:
 
 ## Voice Messages
 
-Hermes supports voice on WhatsApp:
+Kouri Harness supports voice on WhatsApp:
 
 - **Incoming:** Voice messages (`.ogg` opus) are automatically transcribed using the configured STT provider: local `faster-whisper`, Groq Whisper (`GROQ_API_KEY`), or OpenAI Whisper (`VOICE_TOOLS_OPENAI_KEY`)
 - **Outgoing:** TTS responses are sent as MP3 audio file attachments
-- Agent responses are prefixed with "☤ **Hermes Agent**" by default. You can customize or disable this in `config.yaml`:
+- Agent responses are prefixed with "☤ **Kouri Harness**" by default. You can customize or disable this in `config.yaml`:
 
 ```yaml
 # ~/.hermes/config.yaml
@@ -388,7 +388,7 @@ whatsapp:
 
 When `send_read_receipts` is `true`, the adapter marks policy-accepted inbound messages as read after DM/group/mention filtering passes. Rejected messages (e.g., from non-allowlisted senders) are not marked read. Disabled by default for privacy. Changing this setting, like any other bridge setting (DM and group policy, allowlists, mention settings, mode, `reply_prefix`, `web_version`, debug, owner-message forwarding, message length, chunk delay, send timeout, the media cache directories) or the bridge's `package.json`, restarts the bridge subprocess on the next connection, without re-pairing.
 
-Delivery and read status of the messages Hermes sends is logged to `gateway.log`, one line per status change (`server_ack`, `delivered`, `read`, `played`, or `error` with WhatsApp's error code). In groups, each recipient's receipt is its own line with `recipient=`. Messages typed by a person on the linked phone are not logged.
+Delivery and read status of the messages Kouri Harness sends is logged to `gateway.log`, one line per status change (`server_ack`, `delivered`, `read`, `played`, or `error` with WhatsApp's error code). In groups, each recipient's receipt is its own line with `recipient=`. Messages typed by a person on the linked phone are not logged.
 
 ```
 [WhatsApp] WhatsApp delivery status: message=3EB0A1 chat=15551234567@s.whatsapp.net status=read at=1760000000
@@ -506,8 +506,8 @@ platforms:
 | **QR code expires** | QR codes refresh every ~20 seconds. If it times out, restart `hermes whatsapp`. |
 | **Session not persisting** | Check that `~/.hermes/platforms/whatsapp/session` exists and is writable. If containerized, mount it as a persistent volume. |
 | **Logged out unexpectedly** | WhatsApp unlinks devices after long inactivity. Keep the phone on and connected to the network, then re-pair with `hermes whatsapp` if needed. |
-| **Bridge crashes or reconnect loops** | Restart the gateway and update Hermes. For a 405 loop see [WhatsApp Web version](#whatsapp-web-version); re-pair only if the log says the session logged out. |
-| **Bot stops working after WhatsApp update** | Update Hermes to get the latest bridge version. Re-pair only if the log says the session logged out. |
+| **Bridge crashes or reconnect loops** | Restart the gateway and update Kouri Harness. For a 405 loop see [WhatsApp Web version](#whatsapp-web-version); re-pair only if the log says the session logged out. |
+| **Bot stops working after WhatsApp update** | Update Kouri Harness to get the latest bridge version. Re-pair only if the log says the session logged out. |
 | **`bridge.log` says "WhatsApp cannot decrypt incoming messages … (Bad MAC)"** | The socket is up but the paired session no longer decrypts what contacts send (repeated `Bad MAC` / `No session record` with no successful decrypt since). The dashboard and desktop app show WhatsApp as `retrying` with this message, and the bridge's `/health` reports `healthy: false` with a `decrypt` block. Re-pair from the dashboard or run `hermes whatsapp`; the warning clears by itself if a message decrypts again. |
 | **macOS: "Node.js not installed" but node works in terminal** | launchd services don't inherit your shell PATH. Run `hermes gateway install` to re-snapshot your current PATH into the plist, then `hermes gateway start`. See the [Gateway Service docs](./index.md#macos-launchd) for details. |
 | **Messages not being received** | Verify `WHATSAPP_ALLOWED_USERS` includes the sender's number (with country code, no `+` or spaces), or set it to `*` to allow everyone. Set `WHATSAPP_DEBUG=true` in `.env` and restart the gateway to see raw message events in `bridge.log`. |

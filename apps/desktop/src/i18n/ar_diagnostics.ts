@@ -34,11 +34,11 @@ export const arDiagnostics = {
     copyDetail: 'نسخ التفاصيل',
     copyDetailFailed: 'تعذر نسخ تفاصيل الإشعار',
     backendOutOfDateTitle: 'الخلفية قديمة',
-    backendOutOfDateMessage: 'خلفية Hermes أقدم من إصدار سطح المكتب الحالي وقد لا تعمل كما يجب. حدثهما ليتوافقا.',
+    backendOutOfDateMessage: 'خلفية Kouri Harness أقدم من إصدار سطح المكتب الحالي وقد لا تعمل كما يجب. حدثهما ليتوافقا.',
     desktopOutOfDateTitle: 'التطبيق قديم',
-    desktopOutOfDateMessage: 'تطبيق Hermes أقدم من الخلفية المتصل بها وقد لا يعمل كما يجب. حدّث التطبيق ليتوافقا.',
+    desktopOutOfDateMessage: 'تطبيق Kouri Harness أقدم من الخلفية المتصل بها وقد لا يعمل كما يجب. حدّث التطبيق ليتوافقا.',
     updateDesktopApp: 'تحديث التطبيق',
-    updateHermes: 'تحديث Hermes',
+    updateHermes: 'تحديث Kouri Harness',
     updateReadyTitle: 'التحديث جاهز',
     updateReadyMessage: count => `${count} تغيير جديد متاح.`,
     updateReadyMessageUnknown: 'يتوفر تحديث جديد.',
@@ -56,14 +56,14 @@ export const arDiagnostics = {
     },
     configIssues: {
       title: 'مشكلات في config.yaml',
-      message: (count: number) => `عثر Hermes على ${count} من المشكلات في config.yaml. قد يتم تجاهل هذه الإعدادات حتى يتم إصلاحها.`
+      message: (count: number) => `عثر Kouri Harness على ${count} من المشكلات في config.yaml. قد يتم تجاهل هذه الإعدادات حتى يتم إصلاحها.`
     },
     errors: {
       elevenLabsNeedsKey: 'يتطلب ElevenLabs STT المفتاح ELEVENLABS_API_KEY.',
       noSttProvider: 'لا يوجد مزود جاهز لتحويل الكلام إلى نص لهذا الوكيل. اختر واحدًا من الإعدادات ← الصوت.',
       elevenLabsRejectedKey: 'رفض ElevenLabs مفتاح API (401).',
       diskFull: 'القرص ممتلئ — حرّر مساحة ثم أعد المحاولة.',
-      methodNotAllowed: 'رفضت خلفية سطح المكتب هذا الطلب (405 Method Not Allowed). جرب إعادة تشغيل Hermes Desktop.',
+      methodNotAllowed: 'رفضت خلفية سطح المكتب هذا الطلب (405 Method Not Allowed). جرب إعادة تشغيل Kouri Harness Desktop.',
       microphonePermission: 'تم رفض إذن الميكروفون.',
       tooLarge: 'رسالة الخطأ أكبر من أن تُعرض.',
       errorPage: (status: null | number) =>
@@ -71,12 +71,12 @@ export const arDiagnostics = {
       openaiRejectedApiKey: 'رفض OpenAI مفتاح API.',
       openaiTtsNeedsKey: 'يتطلب OpenAI TTS المفتاح VOICE_TOOLS_OPENAI_KEY أو OPENAI_API_KEY.',
       codeSkewRestartRequired: 'بعد التحديث ما زال هذا الخلفية يشغّل كودا قديما. أعد تشغيله لتحميل الكود الجديد.',
-      gatewayNoReply: 'يستغرق Hermes وقتًا طويلًا للرد. ربما يكون مشغولًا؛ حاول مرة أخرى بعد قليل.',
-      gatewayDisconnected: 'انقطع الاتصال بـ Hermes. سيعيد الاتصال تلقائيًا؛ حاول مرة أخرى بعد قليل.',
-      gatewayConnectionChanged: 'أعاد Hermes الاتصال أثناء تنفيذ هذا. حاول مرة أخرى.',
-      gatewayNotConnected: 'Hermes غير متصل بعد. حاول مرة أخرى بعد قليل.',
-      gatewayUnreachable: 'تعذّر الوصول إلى Hermes. تأكد من أنه يعمل، ثم حاول مرة أخرى.',
-      gatewayRestarting: 'يُعاد تشغيل Hermes. حاول مرة أخرى بعد قليل.'
+      gatewayNoReply: 'يستغرق Kouri Harness وقتًا طويلًا للرد. ربما يكون مشغولًا؛ حاول مرة أخرى بعد قليل.',
+      gatewayDisconnected: 'انقطع الاتصال بـ Kouri Harness. سيعيد الاتصال تلقائيًا؛ حاول مرة أخرى بعد قليل.',
+      gatewayConnectionChanged: 'أعاد Kouri Harness الاتصال أثناء تنفيذ هذا. حاول مرة أخرى.',
+      gatewayNotConnected: 'Kouri Harness غير متصل بعد. حاول مرة أخرى بعد قليل.',
+      gatewayUnreachable: 'تعذّر الوصول إلى Kouri Harness. تأكد من أنه يعمل، ثم حاول مرة أخرى.',
+      gatewayRestarting: 'يُعاد تشغيل Kouri Harness. حاول مرة أخرى بعد قليل.'
     },
     voice: {
       configureSpeechToText: 'اضبط تحويل الكلام إلى نص لاستخدام وضع الصوت.',
@@ -102,7 +102,7 @@ export const arDiagnostics = {
       ackDefault: 'لحظة واحدة.',
       ackSteer: 'حسنًا، سأضيف ذلك.',
       ackWeb: 'سأتحقق من ذلك الآن.',
-      promptApproval: what => `يريد Hermes ${what}. هل يتابع؟ قل نعم أو لا.`,
+      promptApproval: what => `يريد Kouri Harness ${what}. هل يتابع؟ قل نعم أو لا.`,
       promptChoices: list => `خياراتك: ${list}.`,
       fullAnswerInChat: 'الإجابة الكاملة في المحادثة.',
       progressCode: 'ما زلت أعمل، أراجع التفاصيل الآن.',
@@ -129,7 +129,7 @@ export const arDiagnostics = {
       liveEndedSessionLimit: 'بلغت المكالمة الصوتية المباشرة حد الخدمة البالغ 10 دقائق.',
       liveCallAgain: 'اتصل مجددًا',
       liveError: 'الصوت المباشر',
-      liveDelegationFailed: 'تعذّر تسليم الطلب إلى Hermes',
+      liveDelegationFailed: 'تعذّر تسليم الطلب إلى Kouri Harness',
       liveUnavailable: reason => `المحادثة الصوتية المباشرة غير متاحة: ${reason}. يُستخدم تحويل الكلام إلى نص بدلًا منها.`
     },
     native: {
@@ -143,21 +143,23 @@ export const arDiagnostics = {
       accessReadWriteBody: folder => `قراءة وكتابة: ${folder}`,
       networkTitle: 'مطلوب الوصول إلى موقع',
       networkTitleNamed: session => `مطلوب الوصول إلى موقع — ${session}`,
-      scheduleTitle: 'يريد Hermes جدولة مهمة',
-      scheduleTitleNamed: session => `يريد Hermes جدولة مهمة — ${session}`,
-      scheduleEditTitle: 'يريد Hermes تعديل مهمة مجدولة',
-      scheduleEditTitleNamed: session => `يريد Hermes تعديل مهمة مجدولة — ${session}`,
+      scheduleTitle: 'يريد Kouri Harness جدولة مهمة',
+      scheduleTitleNamed: session => `يريد Kouri Harness جدولة مهمة — ${session}`,
+      scheduleEditTitle: 'يريد Kouri Harness تعديل مهمة مجدولة',
+      scheduleEditTitleNamed: session => `يريد Kouri Harness تعديل مهمة مجدولة — ${session}`,
       allowAction: 'السماح',
       denyAction: 'رفض',
       inputTitle: 'مطلوب إدخال',
       inputTitleNamed: session => `مطلوب إدخال — ${session}`,
-      inputBody: 'ينتظر Hermes ردّك.',
-      turnDoneTitle: 'أنهى Hermes',
+      inputBody: 'ينتظر Kouri Harness ردّك.',
+      turnDoneTitle: 'أنهى Kouri Harness',
       turnDoneBody: 'اكتملت الرسالة.',
       turnErrorTitle: 'فشلت الجولة',
       backgroundDoneTitle: 'انتهت المهمة في الخلفية',
       backgroundFailedTitle: 'فشلت المهمة في الخلفية'
-    }
+    },
+    sharedProfileWarning:
+      'تستخدم نسخة أخرى من Kouri Harness هذا الملف الشخصي. تتشارك النسختان إعداداته وبياناته، لذا قد تتعارض التغييرات. يمكنك المتابعة أو إغلاق النسخة الأخرى قبل إجراء تغييرات.'
   },
   errors: {
     genericFailure: 'حدث خطأ',

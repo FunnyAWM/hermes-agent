@@ -6,6 +6,7 @@ export interface ApprovalCopy {
   openSafetySettings: string
   run: string
   command: string
+  justification: string
   commandDetails: string
   moreOptions: string
   allowSession: string
@@ -61,7 +62,7 @@ export interface ApprovalCopy {
   boundary: ApprovalBoundaryCopy
 }
 
-/** The facts under the runs-on line (approval/boundary.py), each labelled by how Hermes knows it. */
+/** The facts under the runs-on line (approval/boundary.py), each labelled by how Kouri Harness knows it. */
 export interface ApprovalBoundaryCopy {
   hostLabel: string
   toolHost: string

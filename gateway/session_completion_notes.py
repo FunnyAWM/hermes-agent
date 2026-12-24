@@ -33,7 +33,7 @@ _NOTED_PRODUCERS = frozenset({'async_delegation', 'completion', 'watch_match', '
 # A cron result for a local chat (``session_cron.deliver_to_local_chat``) is finished text: a note
 # with or without a viewer, since a turn over it would only spend a model call (#143547 CRON-11).
 # A plugin card (``gateway/plugin_cards.py``) is never a turn either, on a local or a messaging route.
-_ALWAYS_NOTED = frozenset({'cron', 'plugin-card'})
+_ALWAYS_NOTED = frozenset({'cron', 'plugin-card', 'plugin_notice'})
 _NATIVE_NOTED = frozenset({'plugin-card'})
 # A finished card a local chat subscribed to (``gateway/wake.py``) is a turn with or without a viewer,
 # except in a chat the user archived (``_archived_by_user``). Exit, /new and a TUI close do not stop it.
@@ -170,9 +170,19 @@ async def note_if_unviewed(authority, ref, row):
                      if key in descriptor})
     target = _physical_target(authority, ref.session_id)
     # Keyed by its admission: a claim is never replayed, and this keeps a write retry exact.
-    await tracked_write(authority, partial(
-        authority_persistence(authority).messages.append_completion_note, target, row['admission_id'], row['payload']['text'],
-        descriptor.get('display_kind', 'internal_notification'), metadata))
+    messages = authority_persistence(authority).messages
+    if _producer(descriptor['identity']) == 'plugin_notice':
+        from persistence.conversation.messages import NewMessage
+
+        def append_reply():
+            if not messages.has_platform_message_id(target, row['admission_id']):
+                messages.append(target, NewMessage(role='assistant', content=row['payload']['text'],
+                                                   platform_message_id=row['admission_id']))
+        await tracked_write(authority, append_reply)
+    else:
+        await tracked_write(authority, partial(
+            messages.append_completion_note, target, row['admission_id'], row['payload']['text'],
+            descriptor.get('display_kind', 'internal_notification'), metadata))
     refresh = getattr(authority.runner, '_refresh_agent_cache_message_count', None)
     if refresh is not None:  # the owner's own row: a cached agent stays, as after a turn's writes
         await refresh(live.route, target)

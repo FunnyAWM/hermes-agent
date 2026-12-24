@@ -7,7 +7,7 @@
  */
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "fs"
-import { resolve, join, relative, posix } from "path"
+import { resolve, join, relative, posix, isAbsolute } from "path"
 import productIdentity from "../product-identity.cjs"
 import { COMMIT_TAG_RE, channelBuildRequest, releaseVersion } from "../../../scripts/msix-shared.mjs"
 import { validateBundleEnvironment } from "./bundle-env.mjs"
@@ -66,6 +66,39 @@ export function fromLocalGit(repoRoot = REPO_ROOT, execFn = tryExec) {
   }
 }
 
+/** The checkout's declared version: the `version` key of pyproject.toml's [project] table. */
+export function projectVersion(repoRoot = REPO_ROOT) {
+  let text
+  try {
+    text = readFileSync(join(repoRoot, "pyproject.toml"), "utf8")
+  } catch {
+    return null
+  }
+  let inProject = false
+  for (const line of text.split(/\r?\n/)) {
+    const trimmed = line.trim()
+    if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
+      inProject = trimmed === "[project]"
+      continue
+    }
+    if (!inProject) continue
+    const match = /^version\s*=\s*["']([^"']+)["']/.exec(trimmed)
+    if (match) return match[1].trim() || null
+  }
+  return null
+}
+
+/**
+ * A local (or no-git) build still knows the version it was cut from. Record it so the
+ * packaged CLI reports that version instead of "unknown"; tag and channel lanes set
+ * their own fields and never reach here.
+ */
+function declareVersion(stamp, repoRoot) {
+  const version = projectVersion(repoRoot)
+  if (!version) return stamp
+  return { ...stamp, baseVersion: version.split(/[+-]/)[0], displayVersion: version }
+}
+
 export function fromFallback(branch = FALLBACK_BRANCH) {
   // Non-git builds (ZIP download, bootstrap installer without a resolvable
   // HEAD) cannot determine a real commit.  Use a placeholder so local /
@@ -108,7 +141,10 @@ export function resolveStamp({
     }
     return { ...local, branch: null, source: 'commit-build' }
   }
-  return fromCI(env) || fromLocalGit(repoRoot, execFn) || fromFallback(fallbackBranch)
+  const stamp = fromCI(env) || fromLocalGit(repoRoot, execFn) || fromFallback(fallbackBranch)
+  // CI lanes carry their own identity (tag / commit / channel); a local or no-git build
+  // only has pyproject.toml to say what version it packaged.
+  return stamp.source === 'ci' ? stamp : declareVersion(stamp, repoRoot)
 }
 
 export function isFallbackCommit(commit) {
@@ -260,7 +296,8 @@ export function buildStampPayload(stamp, env = process.env, platform = process.p
     store: 'microsoft-store',
     // Linux bundles ship only an AppImage; the app falls back to external when it runs as anything else.
     bundled: { win32: 'app-installer', darwin: 'electron-updater', linux: 'electron-updater' }[platform] || 'external',
-    light: platform === 'darwin' ? 'electron-updater' : 'external'
+    light: platform === 'darwin' ? 'electron-updater' : 'external',
+    headless: 'external'
   }[variant]
   if (!updateMechanism) throw new Error(`Unknown desktop variant: ${variant}`)
   if (channelBuild && (updateMechanism === 'external' || platform === 'linux')) throw new Error('Channel builds require a supported native update owner')
@@ -268,6 +305,7 @@ export function buildStampPayload(stamp, env = process.env, platform = process.p
   if (bundled && !payload?.runtime?.commands?.hermes) {
     throw new Error('PM payload has no completed launch contract; stage the bundle before packaging')
   }
+  const localRuntimeRoot = variant === 'headless' ? recordedLocalRoot(env) : null
   return {
     ...base,
     payload: variant === "store" ? "bundled" : variant || "bootstrap",
@@ -276,8 +314,19 @@ export function buildStampPayload(stamp, env = process.env, platform = process.p
     updateMechanism: commitBuild ? 'external' : updateMechanism,
     tag: channelBuild?.receiverCandidate ? channelBuild.releaseTag : env.HERMES_PAYLOAD_TAG || null,
     ...(bundleEnv ? { bundleEnv } : {}),
-    ...(bundled ? { runtime: payload.runtime } : {})
+    ...(bundled ? { runtime: payload.runtime } : {}),
+    ...(localRuntimeRoot ? { localRuntimeRoot } : {})
   }
+}
+
+/** The checkout a headless artifact is built to drive (double-click on this machine). */
+function recordedLocalRoot(env) {
+  const recorded = (env.HERMES_DESKTOP_LOCAL_ROOT || '').trim()
+  if (!recorded) {return null}
+  if (!isAbsolute(recorded)) {
+    throw new Error(`HERMES_DESKTOP_LOCAL_ROOT must be absolute: ${recorded}`)
+  }
+  return resolve(recorded)
 }
 
 if (isMain(import.meta.url)) {

@@ -31,7 +31,7 @@ export class McpOAuthCancelled extends Error {
 }
 
 const defaultSleep = (milliseconds: number) => new Promise<void>(resolve => window.setTimeout(resolve, milliseconds))
-const UPDATE_BACKEND = 'Update the Hermes backend to support Desktop MCP OAuth callbacks.'
+const UPDATE_BACKEND = 'Update the Kouri Harness backend to support Desktop MCP OAuth callbacks.'
 
 export function pinnedCallbackOnBackendHost(serverName: string, redirectUri: string | null, profile?: string): string {
   const flag = profile && profile !== 'default' ? `--profile ${profile} ` : ''

@@ -111,6 +111,7 @@ def store(tmp_path, monkeypatch):
     return s
 
 
+@pytest.mark.platforms("posix")
 @pytest.mark.parametrize("target", ["memory", "user"])
 def test_embedded_separator_never_splits_a_saved_entry(store, target):
     original = "First\nmarker\nLast"
@@ -264,8 +265,8 @@ def test_batch_counts_only_distinct_final_entries(store):
     assert store.apply_batch("memory", [merge, {"action": "remove", "old_text": fact}])["success"]
     assert store._entries_for("memory") == [fact]
 
-
 class TestMemoryFileLockPermissions:
+    """POSIX mode bits: Windows only models the read-only bit, so chmod(0o600) reads back 0o666."""
     def test_new_lock_file_is_owner_only_under_permissive_umask(self, tmp_path):
         memory_path = tmp_path / "MEMORY.md"
         previous_umask = os.umask(0o002)

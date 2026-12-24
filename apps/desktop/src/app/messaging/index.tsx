@@ -77,6 +77,7 @@ import { RelayLinkSetup } from './relay-link'
 import { MessagingField, PlatformHint } from './sheets'
 import { TelegramQrSetup } from './telegram-qr-setup'
 import { usePendingRestart } from './use-pending-restart'
+import { WeixinQrSetup } from './weixin-qr-setup'
 
 interface MessagingViewProps extends React.ComponentProps<'section'> {
   /** Mounted inside Capabilities' Messaging tab: suppress the duplicate page header. */
@@ -766,6 +767,11 @@ export function MessagingView({ embedded = false, setStatusbarItemGroup: _setSta
     }
   }
 
+  function handleWeixinSaved(restartNeeded: boolean) {
+    pendingRestart.setNeeded(restartNeeded)
+    void refreshPlatforms(true)
+  }
+
   const platformActions = classicPlatformActions(selected, edits, saving, handleSave, handleToggle)
 
   const restartNotice = pendingRestart.shown && (
@@ -788,6 +794,7 @@ export function MessagingView({ embedded = false, setStatusbarItemGroup: _setSta
       }
       onRevoke={setPendingRevoke}
       onTelegramApplied={result => void handleTelegramApplied(result)}
+      onWeixinSaved={handleWeixinSaved}
       pendingByPlatform={pendingByPlatform}
       restartNotice={restartNotice}
       saving={saving}
@@ -1075,6 +1082,7 @@ function MessagingDetailContent({
   onEdit,
   onRevoke,
   onTelegramApplied,
+  onWeixinSaved,
   pendingByPlatform,
   restartNotice,
   saving,
@@ -1091,6 +1099,7 @@ function MessagingDetailContent({
   onEdit: (platformId: string, key: string, value: string) => void
   onRevoke: (user: PairingUser) => void
   onTelegramApplied: (result: TelegramOnboardingApplyResponse) => void
+  onWeixinSaved: (restartNeeded: boolean) => void
   pendingByPlatform: Record<string, PairingUser[]>
   restartNotice: React.ReactNode
   saving: null | string
@@ -1114,6 +1123,7 @@ function MessagingDetailContent({
           onEdit={(key, value) => onEdit(selected.id, key, value)}
           onRevoke={onRevoke}
           onTelegramApplied={onTelegramApplied}
+          onWeixinSaved={onWeixinSaved}
           pending={pendingByPlatform[selected.id] ?? []}
           platform={selected}
           saving={saving}
@@ -1210,6 +1220,7 @@ function PlatformDetail({
   onEdit,
   onRevoke,
   onTelegramApplied,
+  onWeixinSaved,
   pending,
   platform,
   saving,
@@ -1223,6 +1234,7 @@ function PlatformDetail({
   onEdit: (key: string, value: string) => void
   onRevoke: (user: PairingUser) => void
   onTelegramApplied: (result: TelegramOnboardingApplyResponse) => void
+  onWeixinSaved: (restartNeeded: boolean) => void
   pending: PairingUser[]
   platform: MessagingPlatformInfo
   saving: string | null
@@ -1341,6 +1353,13 @@ function PlatformDetail({
 
       {/* Under an exclusive relay a direct bot is switched off at every start: the shared-bot link
           above is the whole setup, so the credential sections would only lead nowhere (#141546). */}
+      {platform.id === 'weixin' && !platform.disabled_by_relay && !platform.relay_exclusive && (
+        <WeixinQrSetup
+          key={JSON.stringify([connectionId, scopeProfile])}
+          onSaved={onWeixinSaved}
+          scope={{ connectionId, profile: scopeProfile }}
+        />
+      )}
       {!platform.relay_exclusive && (
         <DirectSetupSections
           edits={edits}

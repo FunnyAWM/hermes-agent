@@ -15,7 +15,7 @@ provider, endpoint and reasoning effort the subagent uses, or which Hermes agent
 also add per-task parameters to the `delegate_task` schema, such as an enum of agent names or of
 titled model options, so the model picks a route per task.
 
-Hermes core keeps the whole subagent lifecycle: spawning, isolation, leaf/orchestrator roles, depth
+Kouri Harness core keeps the whole subagent lifecycle: spawning, isolation, leaf/orchestrator roles, depth
 limits, concurrency, background completion units, stop fan-out, result assembly, `output_schema`
 validation and progress. A provider only answers "which route does this task take".
 
@@ -172,7 +172,7 @@ when a fallback provider took over. The `default` backend's children leave the r
 
 `display_name` and `summary` (one user-facing line; never shown to the model) label your backend in
 pickers such as `/delegation`. A plugin uses `ctx.delegation_backends` (same methods; `list_backends()` returns
-plain dicts). It is a host remote facade, so under `plugins.isolation: host` it acts on the Hermes process, not
+plain dicts). It is a host remote facade, so under `plugins.isolation: host` it acts on the Kouri Harness process, not
 the plugin host. Core code calls `agent.delegation_backends` directly:
 
 | Call | Does |
@@ -213,7 +213,7 @@ that changes during a conversation.
 ## Process isolation
 
 Every argument and return value is plain JSON, so a provider runs unchanged under
-`plugins.isolation: host`: Hermes holds a proxy that subclasses `DelegationProvider` and every call
+`plugins.isolation: host`: Kouri Harness holds a proxy that subclasses `DelegationProvider` and every call
 runs in the plugin host process.
 
 ## Testing
@@ -222,4 +222,4 @@ Load the plugin through the real discovery path against a temporary `HERMES_HOME
 `config.yaml` sets `plugins.enabled`, `delegation.backend` and `delegation.backends.<name>`, then assert on behaviour: the
 `delegate_task` definition from `tools.registry.registry.get_definitions({"delegate_task"})` carries
 your parameter, and `agent.subagents.spawn.delegate_task(...)` hands each child the route you chose.
-`tests/tools/test_delegation_backends.py` in the Hermes repo is a complete example.
+`tests/tools/test_delegation_backends.py` in the Kouri Harness repo is a complete example.

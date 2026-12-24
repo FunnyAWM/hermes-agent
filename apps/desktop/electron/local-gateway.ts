@@ -108,7 +108,7 @@ export async function runGatewayOwnerRestart(
   return result.code === 2 && /unrecognized arguments:.*--detach/.test(result.stderr) ? run(args) : result
 }
 
-/** The Models page's "Restart Hermes" for the descriptor `connection` resolved to: restarts the owner
+/** The Models page's "Restart Kouri Harness" for the descriptor `connection` resolved to: restarts the owner
  *  only when it is this machine's gateway. Returns whether a restart ran. */
 export async function restartLocalGatewayBehind(
   connection: { gatewayEndpoint?: GatewayEndpoint } | null | undefined,
@@ -142,12 +142,12 @@ export function createStaleGatewayRestarter(
     }
 
     if (pending) {
-      log(`[gateway] owner still runs ${stale.gateway} (this Hermes is ${stale.client}) after a restart; attaching as-is`)
+      log(`[gateway] owner still runs ${stale.gateway} (this Kouri Harness is ${stale.client}) after a restart; attaching as-is`)
 
       return null
     }
 
-    log(`[gateway] owner runs ${stale.gateway} but this Hermes is ${stale.client}; restarting it`)
+    log(`[gateway] owner runs ${stale.gateway} but this Kouri Harness is ${stale.client}; restarting it`)
     const entry = { done: false, promise: restart(gatewayOwnerProfile(endpoint)).catch(() => undefined) }
     restarts.set(key, entry)
     void entry.promise.then(() => { entry.done = true })
@@ -172,7 +172,7 @@ export function parseGatewayEnsureOutput(result: { code: number; stdout: string;
 
   const reason = String(result.stderr ?? '').trim().split(/\r?\n/).filter(Boolean).pop()
 
-  throw new Error(`hermes gateway ensure produced no result (exit ${result.code})${reason ? `: ${reason}` : ''}. Update Hermes or check the profile, then retry.`)
+  throw new Error(`hermes gateway ensure produced no result (exit ${result.code})${reason ? `: ${reason}` : ''}. Update Kouri Harness or check the profile, then retry.`)
 }
 
 /** `{ gateway, client }` commits when a ready owner provably runs other code than the ensure
@@ -269,7 +269,7 @@ export async function ensureLocalGateway(
   const restartWait = isRestartWait(payload)
 
   if (!restartWait && (result.code !== 0 || payload.state !== 'ready')) {
-    // A refused replacement (another install's or a newer Hermes's gateway) names its remedy in
+    // A refused replacement (another install's or a newer Kouri Harness's gateway) names its remedy in
     // `detail`; a start that died carries its own output there. Either beats a pointer elsewhere.
     const detail = typeof payload.detail === 'string' && payload.detail.trim() ? ` ${payload.detail.trim().split(/\r?\n/)[0]}.` : ''
     const recovery = payload.reason_code === 'update_paused' ? 'restart' : 'status'
@@ -423,7 +423,7 @@ export function createLocalGatewayDials() {
         if (['origin', 'x-hermes-gateway-ticket'].includes(key.toLowerCase())) {delete headers[key]}
       }
 
-      return grant.header ? { ...headers, 'X-Hermes-Gateway-Ticket': grant.ticket } : headers
+      return grant.header ? { ...headers, 'X-Kouri Harness-Gateway-Ticket': grant.ticket } : headers
     }
   }
 }
@@ -637,7 +637,7 @@ export async function remoteGatewayHttpHeaders(descriptor: RemoteGatewayDescript
 
   const purpose = nativeGrantPurpose(url, method)
 
-  return { 'X-Hermes-Gateway-Ticket': await remoteTicketsOf(descriptor).mint(purpose, remoteTicketProfile(nativeGrantRoute(url, body, method), method)) }
+  return { 'X-Kouri Harness-Gateway-Ticket': await remoteTicketsOf(descriptor).mint(purpose, remoteTicketProfile(nativeGrantRoute(url, body, method), method)) }
 }
 
 export async function nativeGatewayHttpHeaders(descriptor: { gatewayEndpoint: GatewayEndpoint; baseUrl: string }, url: string, launchHome = descriptor.gatewayEndpoint.profile_id, method = 'GET', body?: unknown) {
@@ -653,7 +653,7 @@ export async function nativeGatewayHttpHeaders(descriptor: { gatewayEndpoint: Ga
 
   const purpose = nativeGrantPurpose(url, method)
 
-  return { 'X-Hermes-Gateway-Ticket': await mintLocalGatewayTicket(await routedTicketEndpoint(descriptor.gatewayEndpoint, nativeGrantRoute(url, body, method), launchHome, method), purpose) }
+  return { 'X-Kouri Harness-Gateway-Ticket': await mintLocalGatewayTicket(await routedTicketEndpoint(descriptor.gatewayEndpoint, nativeGrantRoute(url, body, method), launchHome, method), purpose) }
 }
 
 // The installed runtime's own ticket client: every Windows mint (SID-validated pipe), and a POSIX

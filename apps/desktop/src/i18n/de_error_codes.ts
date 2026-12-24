@@ -10,7 +10,7 @@ export const deErrorCodes: Partial<ThreadCopy['errorCodes']> = {
   },
   session_read_only: {
     title: 'Dieser Chat ist schreibgeschützt',
-    body: 'Er ist gespeicherter Verlauf, den Hermes anzeigen, aber nicht fortsetzen kann, daher wurde Ihre Nachricht nicht ausgeführt. Starten Sie einen neuen Chat, um sie zu senden.'
+    body: 'Er ist gespeicherter Verlauf, den Kouri Harness anzeigen, aber nicht fortsetzen kann, daher wurde Ihre Nachricht nicht ausgeführt. Starten Sie einen neuen Chat, um sie zu senden.'
   },
   workspace_unavailable: {
     title: 'Der Ordner dieses Chats fehlt',
@@ -24,11 +24,11 @@ export const deErrorCodes: Partial<ThreadCopy['errorCodes']> = {
     title: 'Lokaler Modellserver nicht erreichbar',
     body: 'Der lokale Modellserver läuft noch nicht: Er startet möglicherweise noch. Versuchen Sie es gleich noch einmal oder wechseln Sie zu einem anderen Modell.',
     bodyNoRetry:
-      'Wählen Sie in der Hermes-Desktop-App „Laufzeit installieren“ oder, falls sie bereits installiert ist, „Einschalten“. Sie können auch `hermes model` im Terminal ausführen oder das Modell wechseln.'
+      'Wählen Sie in der Kouri Harness-Desktop-App „Laufzeit installieren“ oder, falls sie bereits installiert ist, „Einschalten“. Sie können auch `hermes model` im Terminal ausführen oder das Modell wechseln.'
   },
   data_policy_denied: {
     title: 'Dieser Chat braucht ein Modell, das nicht mit Ihren Daten trainiert',
     body: (provider, model) =>
-      `Dieser Chat enthält ein Ergebnis aus einer verbundenen App. ${model || 'Dieses Modell'} bei ${provider} trainiert möglicherweise mit Ihren Daten, daher hat Hermes den Chat nicht gesendet. Wählen Sie ein Modell, das das nicht tut, oder starten Sie einen neuen Chat.`
+      `Dieser Chat enthält ein Ergebnis aus einer verbundenen App. ${model || 'Dieses Modell'} bei ${provider} trainiert möglicherweise mit Ihren Daten, daher hat Kouri Harness den Chat nicht gesendet. Wählen Sie ein Modell, das das nicht tut, oder starten Sie einen neuen Chat.`
   }
 }

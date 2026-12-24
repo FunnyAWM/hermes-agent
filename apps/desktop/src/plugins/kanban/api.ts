@@ -445,7 +445,7 @@ export const fetchBoards = () => call<BoardsResponse>('/boards')
 
 export const fetchProfiles = () => call<{ profiles: KanbanProfile[] }>('/profiles')
 
-/** First-class Hermes projects, for scoping a board's default workspace. */
+/** First-class Kouri Harness projects, for scoping a board's default workspace. */
 /** Every agent's projects, each tagged with its owning agent (boards are shared by all agents). */
 export async function fetchAgentProjects(): Promise<{ projects: KanbanAgentProject[] }> {
   const { projects } = await call<{ projects: Array<Omit<KanbanAgentProject, 'profile'> & { profile?: string }> }>(

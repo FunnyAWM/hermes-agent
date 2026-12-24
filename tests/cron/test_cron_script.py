@@ -129,7 +129,7 @@ class TestRunJobScript:
 
 
     def test_script_subprocess_env_sanitized(self, cron_env, monkeypatch):
-        """Cron scripts must not inherit Hermes provider env (SECURITY.md §2.3)."""
+        """Cron scripts must not inherit Kouri Harness provider env (SECURITY.md §2.3)."""
         from terminal_backends.local_env_policy import _HERMES_PROVIDER_ENV_BLOCKLIST
         from cron.scheduler_script import _run_job_script
 
@@ -300,7 +300,7 @@ class TestRunJobScript:
         self, cron_env, tmp_path, monkeypatch
     ):
         """#123044/#123440: on a POSIX managed-store install a cron ``.py`` script imports the
-        selected venv's packages, resolves Hermes from the LIVE checkout ahead of the venv's
+        selected venv's packages, resolves Kouri Harness from the LIVE checkout ahead of the venv's
         workspace snapshot, keeps ``python script.py`` path and ``__main__`` semantics, and
         leaves no ``PYTHONPATH`` for its own children to inherit."""
         from cron import scheduler_script

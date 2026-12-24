@@ -1,13 +1,13 @@
 ---
 sidebar_position: 2
 title: "Installation"
-seo_title: "Install Hermes Agent: Official Guide | Nous Research"
-description: "Install Hermes Agent with desktop bundles, source installers, Docker, Nix, or the Termux APT package"
+seo_title: "Install Kouri Harness: Official Guide | Nous Research"
+description: "Install Kouri Harness with desktop bundles, source installers, Docker, Nix, or the Termux APT package"
 ---
 
 # Installation
 
-Get Hermes Agent up and running in under two minutes!
+Get Kouri Harness up and running in under two minutes!
 
 :::tip[Platform Support]
 For the full platform support matrix (which OSes, distribution methods, and
@@ -18,9 +18,9 @@ platform-gated features are supported), see **[Platform Support](./platform-supp
 ### Desktop packages on macOS, Windows, and Linux
 
 Download the macOS or Windows package from the
-[Hermes website](https://hermesagent.com/). Linux AppImages are
+[Kouri Harness website](https://hermesagent.com/). Linux AppImages are
 built on canary and opt-in `--with linux` stable releases, but no download page
-lists them yet. Until one does, install Hermes on Linux with
+lists them yet. Until one does, install Kouri Harness on Linux with
 [`install.sh`](#linux--macos--wsl2), or build an AppImage yourself with
 `scripts/build-bundle.sh` (see the
 [desktop build guide](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/BUILDING.md)).
@@ -33,7 +33,7 @@ A local build is a one-off commit build: its CLI command is
   register its update source. Microsoft Store packages have separate Store
   ownership.
 - **macOS (macOS 13 Ventura or later, Apple Silicon `arm64`):** open the DMG,
-  then copy `Hermes Agent.app` to Applications. The ZIP artifact carries the
+  then copy `Kouri Harness.app` to Applications. The ZIP artifact carries the
   signed app used by the in-app updater.
 - **Linux (AppImage, `x86_64` or `arm64`):** make the `.AppImage` executable
   (`chmod +x HermesBundled-*.AppImage`) and run it. Requires **Ubuntu 22.04 /
@@ -58,10 +58,10 @@ optional integrations can still require network access. See
 [Bundled desktop updates](./updating.md#bundled-desktop-updates) for package
 sizes and expected download versus local install/swap times.
 
-A `Hermes-Setup` bootstrap installer is different: it downloads a source
-installation and builds the desktop app. See [Hermes Desktop](../user-guide/desktop.md).
+A `Kouri Harness-Setup` bootstrap installer is different: it downloads a source
+installation and builds the desktop app. See [Kouri Harness Desktop](../user-guide/desktop.md).
 
-There is no separate remote-only Desktop download. To use Desktop with a Hermes
+There is no separate remote-only Desktop download. To use Desktop with a Kouri Harness
 backend on another machine, install one of the packages above and connect it
 from **Settings → Machines**; see
 [Connecting to a remote backend](../user-guide/desktop.md#connecting-to-a-remote-backend).
@@ -72,8 +72,8 @@ from **Settings → Machines**; see
 - **Linux Desktop AppImage:** requires **Ubuntu 22.04 / Debian 12 (`glibc 2.35+`)** on `x86_64` (CUDA/ROCm local engines need `glibc 2.38+`) or **Ubuntu 24.04 / Debian 13 (`glibc 2.39+`)** on `arm64`, with FUSE (`libfuse2` / FUSE 3) or `--appimage-extract-and-run`. Under `--appimage-extract-and-run` the app runs from a temporary extraction that is deleted when it quits (unless `NO_CLEANUP` is set), so CLI links and the background gateway stop working then. Older glibc systems, musl distros, and headless servers use [`install.sh`](#linux--macos--wsl2) below.
 :::
 
-### Without Hermes Desktop:
-For a command-line only install without Hermes Desktop, run:
+### Without Kouri Harness Desktop:
+For a command-line only install without Kouri Harness Desktop, run:
 
 #### Linux / macOS / WSL2
 ```bash
@@ -87,7 +87,7 @@ Run in powershell:
 iex (irm https://hermesagent.com/install.ps1) 
 ```
 
-If you want to install & run Hermes Desktop after a command-line only install, simply run
+If you want to install & run Kouri Harness Desktop after a command-line only install, simply run
 ```bash
 hermes desktop
 ```
@@ -104,13 +104,13 @@ The scripts clone the source, bootstrap uv, and delegate dependency preparation
 to PM. PM provides pinned Python, Node.js, npm, pnpm, ripgrep, and FFmpeg. The source
 installation selects the `all` Python extra, not every optional extra.
 PM also installs the browser and computer-use tools by default: a pinned
-Chromium (Chrome for Testing) that Hermes launches for local browsing, and
+Chromium (Chrome for Testing) that Kouri Harness launches for local browsing, and
 `cua-driver` (the computer-use driver, on macOS, Windows and glibc Linux). If a
 download fails, the install still completes and prints the command to retry.
 The browser driver behind `browser_exec` (browser-harness, the engine of the
 Browser Use CLI) is a regular Python dependency, so every install, the Desktop
 app included, already has it. Where PM has no Chromium build (Android/Termux,
-musl Linux), Hermes uses a system `chromium` on `PATH` instead.
+musl Linux), Kouri Harness uses a system `chromium` on `PATH` instead.
 Other optional tools use their feature-specific installation paths.
 
 A new install lands on the latest stable release, the channel `hermes update`
@@ -120,7 +120,7 @@ follows from then on (see [Updating](./updating.md)). To install the tip of
 
 To leave the browser tools out, pass `--skip-browser` on POSIX or `-SkipBrowser`
 on Windows; for the computer-use driver, `--skip-computer-use` /
-`-SkipComputerUse`. Hermes remembers these choices: later installs and
+`-SkipComputerUse`. Kouri Harness remembers these choices: later installs and
 `hermes update` do not add them back. Run `hermes pm install chromium` or
 `hermes pm install cua-driver` to install them and undo the choice.
 
@@ -140,7 +140,7 @@ container, Termux) prints a warning and the install still succeeds. The second
 records that you do not want the service and installs nothing.
 
 On a terminal the scripts show one status line per step and write the output
-of git, uv and the builds to `logs/install.log` under the Hermes data
+of git, uv and the builds to `logs/install.log` under the Kouri Harness data
 directory; a failed step prints its last lines and the log path. CI (`CI` or
 `GITHUB_ACTIONS` set), redirected output, `--verbose` / `-Verbose` or
 `HERMES_INSTALL_VERBOSE=1` stream everything instead.
@@ -151,7 +151,7 @@ directory; a failed step prints its last lines and the log path. CI (`CI` or
 |---|---|---|---|
 | POSIX source script | `~/.hermes/hermes-agent/` | `~/.local/bin/hermes` wrapper | `~/.hermes/` |
 | Windows source script | `%LOCALAPPDATA%\hermes\hermes-agent\` | `%LOCALAPPDATA%\hermes\bin\` | `%LOCALAPPDATA%\hermes\` |
-| Desktop bundle (macOS / Windows) | Inside the installed app package | Packaged launchers; Windows execution aliases | Platform default Hermes data directory |
+| Desktop bundle (macOS / Windows) | Inside the installed app package | Packaged launchers; Windows execution aliases | Platform default Kouri Harness data directory |
 | Linux AppImage bundle | `agent-payload` unpacked on each build's first FUSE-mounted launch into `$XDG_DATA_HOME/hermes/bundles/<version>-<commit>-<build time>/` (default `~/.local/share/hermes/bundles/`); an extracted AppImage runs it in place | Symlinks in `~/.local/bin/`: `hermes` (stable), `hermes-canary` (canary), `hermes-<short-sha>` (local and other commit builds) | `~/.hermes/` |
 | Docker | `/opt/hermes/` | Image entrypoint and `hermes` shim | Mounted `/opt/data/` |
 | Termux APT | `$PREFIX/lib/hermes-agent/` | Symlinks in `$PREFIX/bin/` | `~/.hermes/` |
@@ -195,8 +195,8 @@ hermes setup --portal
 That logs you in, sets Nous as your provider, and turns on the Tool Gateway in one command.
 :::
 
-:::tip[Already running Hermes on another machine?]
-You don't need to rebuild your setup from scratch. Restore a full backup with `hermes import` (see [Exporting Hermes to another machine](../reference/faq.md#exporting-hermes-to-another-machine)), or bring over a single agent with `hermes profile import` (see [Moving a single agent to another machine](../reference/faq.md#moving-a-single-profile-to-another-machine)). Note that an agent export excludes credentials by design, so an export alone is not a full backup — [`hermes backup` vs `hermes profile export`](../reference/faq.md#hermes-backup-vs-hermes-profile-export) explains which to use.
+:::tip[Already running Kouri Harness on another machine?]
+You don't need to rebuild your setup from scratch. Restore a full backup with `hermes import` (see [Exporting Kouri Harness to another machine](../reference/faq.md#exporting-hermes-to-another-machine)), or bring over a single agent with `hermes profile import` (see [Moving a single agent to another machine](../reference/faq.md#moving-a-single-profile-to-another-machine)). Note that an agent export excludes credentials by design, so an export alone is not a full backup — [`hermes backup` vs `hermes profile export`](../reference/faq.md#hermes-backup-vs-hermes-profile-export) explains which to use.
 :::
 
 ---
@@ -293,13 +293,13 @@ For more diagnostics, run `hermes doctor` — it will tell you exactly what's mi
 
 ### Symlinked home directories and external storage
 
-Hermes supports a symlinked `HERMES_HOME` and symlinked home subdirectories,
+Kouri Harness supports a symlinked `HERMES_HOME` and symlinked home subdirectories,
 including `hooks`, `skills`, `sessions`, and `logs`. During home initialization,
 existing directory links are preserved, and permissions on linked directories
 (and descendants such as `logs/curator`) are left to their owner.
 
 If a link target is missing, inaccessible, or not a directory, initialization
-stops with a storage error naming the path and link target. Hermes does **not**
+stops with a storage error naming the path and link target. Kouri Harness does **not**
 replace the link or create its missing target: doing so could write data onto
 the local disk while an external or NAS volume is unmounted. Check the reported
 link, restore the mount or correct its target, and verify access permissions

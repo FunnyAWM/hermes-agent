@@ -117,7 +117,7 @@ def _is_harness_helper(fn: Any) -> bool:
 
 # Which browser the tabs may be activated on, decided by browser_exec from the route it resolved.
 ACTIVATE_NEVER = "never"        # local, connected or real-profile Chrome: a human may be looking at it
-ACTIVATE_ALWAYS = "always"      # a cloud provider's session whose CDP endpoint Hermes itself resolved
+ACTIVATE_ALWAYS = "always"      # a cloud provider's session whose CDP endpoint Kouri Harness itself resolved
 ACTIVATE_IF_CLOUD = "if-cloud"  # BU_AUTOSPAWN: the harness picks the browser (a listening local Chrome wins)
 
 

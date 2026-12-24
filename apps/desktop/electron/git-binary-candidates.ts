@@ -31,7 +31,7 @@ const UGIT_DIR = 'UGit'
 const UGIT_APP_PREFIX = 'app-'
 /** Where the UGit-bundled Git-for-Windows puts git.exe inside an app dir. */
 const UGIT_GIT_REL = path.join('resources', 'app', 'git', 'cmd', 'git.exe')
-/** PM-managed Git tool directories under the Hermes local application root. */
+/** PM-managed Git tool directories under the Kouri Harness local application root. */
 const HERMES_TOOLS_DIR = path.join('hermes', 'tools')
 const MANAGED_GIT_PREFIX = 'git-'
 

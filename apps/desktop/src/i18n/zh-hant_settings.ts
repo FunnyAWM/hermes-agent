@@ -19,8 +19,8 @@ export const zhHantSettings = {
 
   settings: {
     connections: {
-      updateAllConfirmTitle: '要在所有地方更新 Hermes 嗎？',
-      updateAllConfirmDesc: 'Hermes 會在以下每一項上更新並重新啟動。正在執行的回合會停止，直到它恢復。',
+      updateAllConfirmTitle: '要在所有地方更新 Kouri Harness 嗎？',
+      updateAllConfirmDesc: 'Kouri Harness 會在以下每一項上更新並重新啟動。正在執行的回合會停止，直到它恢復。',
       updateSkippedTargetChanged: '未更新：它現在指向的位址與你確認的不同',
       updateUpToDate: '已是最新',
       updateAvailableShort: '有可用更新',
@@ -78,14 +78,15 @@ export const zhHantSettings = {
       appUpdates: '版本與更新',
       uninstall: '解除安裝',
       billingOverview: '概覽',
-      billingPlans: '方案'
+      billingPlans: '方案',
+      chatBot: '機器人'
     },
     plugins: {
       openFolder: '開啟桌面外掛資料夾',
       installModal: {
         runInBackground: '在背景執行',
         installUncertain:
-          'Hermes 已停止等待安裝結果，但外掛可能仍在安裝中。請關閉此視窗，重新掃描外掛清單後再嘗試安裝。',
+          'Kouri Harness 已停止等待安裝結果，但外掛可能仍在安裝中。請關閉此視窗，重新掃描外掛清單後再嘗試安裝。',
         installFromGit: '從 Git 安裝',
         reviewRepository: '檢查儲存庫',
         repoPlaceholder: 'https://github.com/owner/repo',
@@ -120,7 +121,7 @@ export const zhHantSettings = {
     exportConfig: '匯出設定',
     importConfig: '匯入設定',
     resetToDefaults: '恢復預設值',
-    resetConfirm: '要將所有設定恢復為 Hermes 預設值嗎？',
+    resetConfirm: '要將所有設定恢復為 Kouri Harness 預設值嗎？',
     exportFailed: '匯出失敗',
     resetFailed: '重設失敗',
     pluginPages: {
@@ -207,10 +208,10 @@ export const zhHantSettings = {
       updated: '已更新儲存項目',
       keepSecretPlaceholder: '留空則保持不變',
       editOutdated: '此項目已變更。請關閉後重新開啟以編輯最新版本。',
-      editUnsupported: '此版本的 Hermes 尚無法編輯已儲存項目。請更新 Hermes，或刪除此項目後重新新增。',
+      editUnsupported: '此版本的 Kouri Harness 尚無法編輯已儲存項目。請更新 Kouri Harness，或刪除此項目後重新新增。',
       otpField: '驗證器金鑰',
       otpPlaceholder: 'Base32 金鑰或 otpauth:// 連結',
-      otpHint: '啟用兩步驟驗證時網站顯示的「設定金鑰」。儲存後 Hermes 會自動產生驗證碼。',
+      otpHint: '啟用兩步驟驗證時網站顯示的「設定金鑰」。儲存後 Kouri Harness 會自動產生驗證碼。',
       twoFactorBadge: '自動 2FA',
       deleteTitle: '刪除此項目？',
       deleteDescription: label => `「${label}」將從加密保險庫中移除。此操作無法復原。`,
@@ -220,11 +221,11 @@ export const zhHantSettings = {
         blurb:
           '已安裝的密碼管理器會被自動偵測。代理第一次需要其中的登入資訊時會請你解鎖（每個工作階段一次）；記憶體中只保留工作階段權杖，代理永遠看不到你的主密碼或任何登入資訊。',
         toggleFailed: '無法更新密碼管理器',
-        notInstalled: name => `未偵測到。安裝 ${name} 命令列工具並登入後，Hermes 會自動偵測。`,
-        disabledDesc: '已偵測到，但已為 Hermes 關閉。',
+        notInstalled: name => `未偵測到。安裝 ${name} 命令列工具並登入後，Kouri Harness 會自動偵測。`,
+        disabledDesc: '已偵測到，但已為 Kouri Harness 關閉。',
         lockedDesc: '已偵測到。代理需要登入資訊時會請你解鎖，也可立即解鎖。',
         unlockedDesc:
-          '在你選擇「鎖定」或 Hermes 停止執行之前，密碼管理員會保持解鎖，排程工作和聊天可繼續存取。1Password 的互動式工作階段可能會提前到期。',
+          '在你選擇「鎖定」或 Kouri Harness 停止執行之前，密碼管理員會保持解鎖，排程工作和聊天可繼續存取。1Password 的互動式工作階段可能會提前到期。',
         statusLocked: '已鎖定',
         statusNotDetected: '未偵測到',
         statusOff: '已關閉',
@@ -243,7 +244,7 @@ export const zhHantSettings = {
       intro: '原生桌面通知，與應用程式內提示不同。設定會依裝置保存，每台電腦各自獨立。',
       enableAll: '啟用通知',
       enableAllDesc: '關閉後靜音下方所有通知。',
-      focusedHint: '完成提醒僅在 Hermes 位於背景時觸發。',
+      focusedHint: '完成提醒僅在 Kouri Harness 位於背景時觸發。',
       kinds: {
         approval: {
           label: '需要核准',
@@ -251,11 +252,11 @@ export const zhHantSettings = {
         },
         input: {
           label: '需要輸入',
-          description: 'Hermes 提出了問題，或需要密碼或密鑰。'
+          description: 'Kouri Harness 提出了問題，或需要密碼或密鑰。'
         },
         turnDone: {
           label: '回覆就緒',
-          description: 'Hermes 在背景時完成了一輪對話。'
+          description: 'Kouri Harness 在背景時完成了一輪對話。'
         },
         turnError: {
           label: '本輪失敗',
@@ -275,7 +276,7 @@ export const zhHantSettings = {
         },
         plugin: {
           label: '外掛通知',
-          description: 'Hermes 在背景時，桌面外掛傳送了通知。'
+          description: 'Kouri Harness 在背景時，桌面外掛傳送了通知。'
         }
       },
       browserPermission: {
@@ -291,15 +292,15 @@ export const zhHantSettings = {
       },
       phonePresence: {
         title: '此電腦（手機通知）',
-        description: '此視窗告訴 Hermes 你是否在這裡。如何處理由手機通知外掛決定。',
+        description: '此視窗告訴 Kouri Harness 你是否在這裡。如何處理由手機通知外掛決定。',
         unsupported: '在此後端上，手機通知不受你的活動影響。',
         disconnected: '未連線。',
-        watchingComputer: (time: string) => `當此視窗中開啟對話時，Hermes 會得知你上次使用這台電腦的時間。上次輸入在 ${time} 前。`,
-        watchingWindow: (time: string) => `當此視窗中開啟對話時，Hermes 會得知你上次使用此視窗的時間。上次輸入在 ${time} 前。`,
-        watchingWindowNoInput: '當此視窗中開啟對話時，Hermes 會得知你上次使用此視窗的時間。尚未偵測到任何輸入。'
+        watchingComputer: (time: string) => `當此視窗中開啟對話時，Kouri Harness 會得知你上次使用這台電腦的時間。上次輸入在 ${time} 前。`,
+        watchingWindow: (time: string) => `當此視窗中開啟對話時，Kouri Harness 會得知你上次使用此視窗的時間。上次輸入在 ${time} 前。`,
+        watchingWindowNoInput: '當此視窗中開啟對話時，Kouri Harness 會得知你上次使用此視窗的時間。尚未偵測到任何輸入。'
       },
       test: '傳送測試通知',
-      testTitle: 'Hermes',
+      testTitle: 'Kouri Harness',
       testBody: '通知運作正常。',
       testSent: '測試已傳送。若沒有出現，請檢查系統通知權限與專注模式／勿擾模式。',
       testUnsupported: '此系統不支援原生通知。',
@@ -322,7 +323,7 @@ export const zhHantSettings = {
       advanced: '進階'
     },
     searchPlaceholder: {
-      about: '關於 Hermes Desktop',
+      about: '關於 Kouri Harness Desktop',
       config: '搜尋設定…',
       gateway: '閘道連線…',
       keys: '搜尋 API 金鑰…',
@@ -347,7 +348,7 @@ export const zhHantSettings = {
       title: '外觀',
       intro: '這些是僅限桌面端的顯示偏好。模式控制亮度；主題控制強調色與聊天介面樣式。',
       colorMode: '色彩模式',
-      colorModeDesc: '選擇固定模式，或讓 Hermes 跟隨系統設定。',
+      colorModeDesc: '選擇固定模式，或讓 Kouri Harness 跟隨系統設定。',
       toolViewTitle: '工具呼叫顯示',
       toolViewDesc: '產品模式會隱藏原始工具 payload；技術模式會顯示完整輸入/輸出。',
       hideCodeDiffsTitle: '隱藏程式碼差異',
@@ -421,12 +422,12 @@ export const zhHantSettings = {
       modelPricingTitle: '模型價格',
       modelPricingDesc: '在模型選擇器中顯示每百萬 token 的輸入、輸出和快取讀取價格。',
       reactionsTitle: '訊息回應',
-      reactionsDesc: 'iMessage 風格的表情回應 — 你可以對訊息做出回應，Hermes 也能回應你的訊息。',
+      reactionsDesc: 'iMessage 風格的表情回應 — 你可以對訊息做出回應，Kouri Harness 也能回應你的訊息。',
       tipsTitle: '應用程式內提示',
-      tipsDesc: '偶爾顯示來自應用程式和 Hermes 的提示，每則提示只出現一次。開始使用滿30天後自動關閉，你可以重新開啟。',
+      tipsDesc: '偶爾顯示來自應用程式和 Kouri Harness 的提示，每則提示只出現一次。開始使用滿30天後自動關閉，你可以重新開啟。',
       tipsReset: (count: number) => `再次顯示 ${count} 則提示`,
       toursTitle: '導覽',
-      toursDesc: '讓 Hermes 逐步標示每個位置，帶你認識應用程式。開始使用滿30天後自動關閉，你可以重新開啟。',
+      toursDesc: '讓 Kouri Harness 逐步標示每個位置，帶你認識應用程式。開始使用滿30天後自動關閉，你可以重新開啟。',
       composerPopoutTitle: '懸浮輸入框',
       composerPopoutDesc: '允許將輸入框拖出底部停靠區。關閉時，輸入框停靠在底部。',
       fileBrowserTitle: '檔案瀏覽器',
@@ -462,8 +463,8 @@ export const zhHantSettings = {
       pet: {
         title: '寵物',
         intro:
-          '領養一隻懸浮在應用上的 petdex 動畫寵物，它會根據 Hermes 的狀態做出反應——工具執行時奔跑、成功時歡呼、出錯時沮喪。',
-        restartHint: '寵物功能需要重新啟動——目前執行的應用在此功能加入前啟動。請結束並重新開啟 Hermes，然後回到此處。',
+          '領養一隻懸浮在應用上的 petdex 動畫寵物，它會根據 Kouri Harness 的狀態做出反應——工具執行時奔跑、成功時歡呼、出錯時沮喪。',
+        restartHint: '寵物功能需要重新啟動——目前執行的應用在此功能加入前啟動。請結束並重新開啟 Kouri Harness，然後回到此處。',
         scaleTitle: '大小',
         scaleDesc: '調整懸浮寵物的大小，所有介面即時生效。',
         roamTitle: '漫遊',
@@ -533,7 +534,12 @@ export const zhHantSettings = {
         dockerImage: 'Docker 映像',
         singularityImage: 'Singularity 映像',
         modalImage: 'Modal 映像',
-        daytonaImage: 'Daytona 映像'
+        daytonaImage: 'Daytona 映像',
+        sandbox: {
+          enabled: '指令沙箱',
+          escalation: '單次指令提權',
+          backend: '沙箱隔離等級'
+        }
       },
       fileReadMaxChars: '檔案讀取上限',
       toolOutput: {
@@ -547,7 +553,13 @@ export const zhHantSettings = {
       approvals: {
         mode: '批准模式',
         timeout: '批准逾時',
-        mcpReloadConfirm: '確認 MCP 重新載入'
+        mcpReloadConfirm: '確認 MCP 重新載入',
+        autoReview: {
+          policy: '自動審查策略',
+          historyMessages: '審查歷史視窗',
+          maxArgChars: '審查參數上限',
+          skipTools: '跳過審查的工具'
+        }
       },
       commandAllowlist: '指令允許清單',
       security: {
@@ -676,7 +688,9 @@ export const zhHantSettings = {
         provider: '記憶提供方'
       },
       context: {
-        engine: '上下文引擎'
+        engine: '上下文引擎',
+        sessionWindowTurns: '會話滑動視窗（輪）',
+        frozenWindowTurns: '凍結視窗（輪）'
       },
       compression: {
         enabled: '自動壓縮',
@@ -718,10 +732,10 @@ export const zhHantSettings = {
         repoScanRoots: '要掃描的資料夾。留空時掃描主目錄。',
         repoScanExcludePaths: '探索程式碼儲存庫時略過這些資料夾及其子目錄。'
       },
-      timezone: 'Hermes 需要本機時間上下文時使用。留空則使用系統時區。',
+      timezone: 'Kouri Harness 需要本機時間上下文時使用。留空則使用系統時區。',
       agent: {
         imageInputMode: '控制圖片附件如何傳送給模型。',
-        maxTurns: 'Hermes 停止一次執行前的工具呼叫輪次上限。'
+        maxTurns: 'Kouri Harness 停止一次執行前的工具呼叫輪次上限。'
       },
       terminal: {
         cwd: '工具與終端機操作的預設專案資料夾。',
@@ -730,15 +744,29 @@ export const zhHantSettings = {
         dockerImage: '執行後端為 Docker 時使用的容器映像。',
         singularityImage: '執行後端為 Singularity 時使用的映像。',
         modalImage: '執行後端為 Modal 時使用的映像。',
-        daytonaImage: '執行後端為 Daytona 時使用的映像。'
+        daytonaImage: '執行後端為 Daytona 時使用的映像。',
+        sandbox: {
+          enabled:
+            '讓每條代理程式指令都在 sandctl 內執行；完全存取會繞過它。Windows 沙箱工作階段使用 PowerShell。下方啟用的設定決定工作區允許做什麼，所有設定都禁止網路。',
+          escalation:
+            '代理程式可以針對單條指令要求更高的沙箱等級（最高到完全存取）。你逐次核准，之後設定的等級繼續對下一條指令生效。',
+          backend:
+            '所有指令的隔離等級：l1（處理序邊界）、l2（gVisor）或 l3（Kata 虛擬機），也可以填具體後端名稱。沙箱設定可個別覆寫。'
+        }
       },
       codeExecution: {
         mode: '程式碼執行被限制在目前專案中的嚴格程度。'
       },
-      fileReadMaxChars: 'Hermes 單次檔案讀取可讀取的最大字元數。',
+      fileReadMaxChars: 'Kouri Harness 單次檔案讀取可讀取的最大字元數。',
       approvals: {
-        mode: 'Hermes 如何處理需要明確批准的指令。',
-        timeout: '批准提示逾時前等待的時間。'
+        mode: 'Kouri Harness 如何處理需要明確批准的指令。',
+        timeout: '批准提示逾時前等待的時間。',
+        autoReview: {
+          policy: '審查器的附加規則。這段文字來自你，視為可信；工具呼叫本身始終不可信。',
+          historyMessages: '審查器可見的最近對話訊息數（0-50）。',
+          maxArgChars: '審查器可見的每條工具參數長度（500-20000 字元）。',
+          skipTools: '永不審查的工具名稱。本機唯讀工具始終跳過。'
+        }
       },
       security: {
         redactSecrets: '盡可能從模型可見內容中隱藏偵測到的密鑰。'
@@ -751,7 +779,10 @@ export const zhHantSettings = {
         userProfileEnabled: '維護一份精簡的使用者偏好設定檔。'
       },
       context: {
-        engine: '長對話接近上下文上限時的管理策略。'
+        engine: '長對話接近上下文上限時的管理策略。',
+        sessionWindowTurns: '每次請求只傳送最近 N 輪使用者訊息（0 = 傳送全部歷史）。對本設定下的所有對話生效。',
+        frozenWindowTurns:
+          '會話視窗滿時，把最近 M 輪凍結為固定的快取前綴，之後只追加新輪，直到再次填滿視窗（0 = 關閉；須小於會話視窗）。'
       },
       compression: {
         enabled: '對話變大時摘要較早的上下文。',
@@ -764,35 +795,35 @@ export const zhHantSettings = {
       },
       browser: {
         useRealProfile:
-          '本機瀏覽會使用你的真實登入狀態。Hermes 會將預設瀏覽器的設定（Cookie、登入資訊與偏好）複製成受管理的快照，再以內建的 Chromium 驅動它——不會直接開啟你正在使用的設定檔，且每次執行都會從目前的設定檔重新整理副本。設定雲端瀏覽器後端時，也允許代理視需要開啟本機真實設定檔工作階段。僅支援 Chromium 系瀏覽器（Chrome、Edge、Brave、Brave Origin、Chromium）；若預設瀏覽器並非 Chromium 系，會顯示明確錯誤。預設關閉。'
+          '本機瀏覽會使用你的真實登入狀態。Kouri Harness 會將預設瀏覽器的設定（Cookie、登入資訊與偏好）複製成受管理的快照，再以內建的 Chromium 驅動它——不會直接開啟你正在使用的設定檔，且每次執行都會從目前的設定檔重新整理副本。設定雲端瀏覽器後端時，也允許代理視需要開啟本機真實設定檔工作階段。僅支援 Chromium 系瀏覽器（Chrome、Edge、Brave、Brave Origin、Chromium）；若預設瀏覽器並非 Chromium 系，會顯示明確錯誤。預設關閉。'
       },
       voice: {
-        instructions: '用你自己的話說明 Hermes 在每次語音對話中應如何與你交談（語言、詳略、讀音）。隨每個語音輪次傳送，並附加到 GPT-Live 人設中；輸入的訊息不會帶上。',
+        instructions: '用你自己的話說明 Kouri Harness 在每次語音對話中應如何與你交談（語言、詳略、讀音）。隨每個語音輪次傳送，並附加到 GPT-Live 人設中；輸入的訊息不會帶上。',
         conciseResponses: '回覆會被朗讀時，要求用幾句簡短、適合口語的話作答（不用表格或程式碼區塊）。關閉後口述視同輸入。',
         autoTts: '自動朗讀助手回覆。',
         voiceChatMode:
-          'chained：語音轉文字 → Hermes → 文字轉語音，使用下方的提供方。gpt-live：由全雙工 OpenAI 語音模型負責聆聽與說話，並將每個實際請求交給 Hermes——由你選擇的任意模型使用完整工具集作答。可使用 ChatGPT 登入或 OpenAI API 金鑰（使用金鑰時語音層每分鐘收費 $0.05）；由下方的帳戶設定決定使用哪一個。 Auto 下 gpt-live 先使用登入，再使用金鑰，最後使用 Nous 額度（有付費權限的 Nous 帳戶，按秒計費），其他方式無法接通時也會改用它。',
+          'chained：語音轉文字 → Kouri Harness → 文字轉語音，使用下方的提供方。gpt-live：由全雙工 OpenAI 語音模型負責聆聽與說話，並將每個實際請求交給 Kouri Harness——由你選擇的任意模型使用完整工具集作答。可使用 ChatGPT 登入或 OpenAI API 金鑰（使用金鑰時語音層每分鐘收費 $0.05）；由下方的帳戶設定決定使用哪一個。 Auto 下 gpt-live 先使用登入，再使用金鑰，最後使用 Nous 額度（有付費權限的 Nous 帳戶，按秒計費），其他方式無法接通時也會改用它。',
         gptLive: {
           model:
             'OpenAI 即時語音模型。留空時，使用 Nous 額度執行 gpt-live-1.2，使用 OpenAI API 金鑰執行 gpt-live-1.1；ChatGPT 登入一律使用其自帶的模型。gpt-live-1 已停用。',
           voice: 'GPT-Live 模式使用的音色，可填入自訂音色 ID。',
-          instructions: '附加至即時語音人設的句子（語氣、語速、語言）。Hermes 會保留自己的系統提示詞。'
+          instructions: '附加至即時語音人設的句子（語氣、語速、語言）。Kouri Harness 會保留自己的系統提示詞。'
         },
         greeting: '通話一接通，即時語音就會簡短問候（「嗨，需要我做什麼？」）。',
         grokLive: {
           model: '用於全雙工語音聊天的 xAI 即時語音模型。',
           voice: 'Grok Voice 模式使用的音色。',
-          instructions: 'Grok Voice 角色設定的附加說明（語氣、語速、語言）。Hermes 保留自己的系統提示詞。'
+          instructions: 'Grok Voice 角色設定的附加說明（語氣、語速、語言）。Kouri Harness 保留自己的系統提示詞。'
         },
         elevenlabsLive: {
           model: 'ElevenLabs Realtime 模型：Mini 最快最便宜，Max 會先推理再回答。',
           voice: 'ElevenLabs Realtime 模式的語音（ElevenLabs Realtime 語音名稱）。',
-          instructions: '為 ElevenLabs 語音人設追加的句子（語氣、語速、語言）。Hermes 保留自己的系統提示詞。'
+          instructions: '為 ElevenLabs 語音人設追加的句子（語氣、語速、語言）。Kouri Harness 保留自己的系統提示詞。'
         },
         geminiLive: {
           model: '用於全雙工語音聊天的 Gemini Live 原生音訊模型。',
           voice: 'Gemini Live 模式使用的音色。',
-          instructions: '附加至 Gemini Live 語音人設的句子（語氣、語速、語言）。Hermes 會保留自己的系統提示詞。',
+          instructions: '附加至 Gemini Live 語音人設的句子（語氣、語速、語言）。Kouri Harness 會保留自己的系統提示詞。',
           googleSearch: '允許 Gemini Live 使用 Google 搜尋輔助快速語音回覆。',
           turnDetection: 'Gemini Live 語音活動與回合偵測靈敏度。'
         }
@@ -821,13 +852,13 @@ export const zhHantSettings = {
       },
       updates: {
         nonInteractiveLocalChanges:
-          'Hermes 從應用程式內更新自身時，保留本機原始碼變更（stash）或丟棄（discard）。終端機更新一律會詢問。'
+          'Kouri Harness 從應用程式內更新自身時，保留本機原始碼變更（stash）或丟棄（discard）。終端機更新一律會詢問。'
       }
     }),
     uninstallSection: {
       dangerZone: '危險操作',
       checkingInstalled: '正在檢查已安裝內容…',
-      uninstallHermes: '解除安裝 Hermes',
+      uninstallHermes: '解除安裝 Kouri Harness',
       chooseHowMuch: '選擇要移除的內容。應用程式會關閉以完成作業；隨時重新開啟安裝程式即可返回。',
       confirmUninstall: '確認解除安裝',
       confirmBody: what => `這將移除${what}。此操作無法復原。`,
@@ -838,18 +869,18 @@ export const zhHantSettings = {
       options: {
         gui: {
           title: '僅解除安裝聊天 GUI',
-          description: '移除此桌面應用程式。Hermes 代理、你的設定和聊天記錄都會保留。',
+          description: '移除此桌面應用程式。Kouri Harness 代理、你的設定和聊天記錄都會保留。',
           consequence: '桌面聊天 GUI（此應用程式及其資料）'
         },
         lite: {
           title: '解除安裝 GUI 與代理，保留資料',
-          description: '移除應用程式和 Hermes 代理，但保留設定、聊天記錄和機密，以便日後重新安裝。',
-          consequence: '聊天 GUI 和 Hermes 代理（設定、聊天記錄和機密會保留）'
+          description: '移除應用程式和 Kouri Harness 代理，但保留設定、聊天記錄和機密，以便日後重新安裝。',
+          consequence: '聊天 GUI 和 Kouri Harness 代理（設定、聊天記錄和機密會保留）'
         },
         full: {
           title: '解除安裝全部',
           description: '移除應用程式、代理和所有使用者資料——設定、聊天記錄、排程工作、機密和日誌。',
-          consequence: '全部內容——聊天 GUI、Hermes 代理，以及你的所有設定、聊天記錄、機密和日誌'
+          consequence: '全部內容——聊天 GUI、Kouri Harness 代理，以及你的所有設定、聊天記錄、機密和日誌'
         }
       }
     },
@@ -903,13 +934,17 @@ export const zhHantSettings = {
       updates: '更新',
       channel: zhHantUpdateChannel,
       prestageTitle: '在背景準備更新',
-      prestageDesc: '在 Hermes 執行時下載並準備應用程式更新，讓重新啟動只需幾秒鐘。',
-      prestageFailed: '無法儲存背景更新設定'
+      prestageDesc: '在 Kouri Harness 執行時下載並準備應用程式更新，讓重新啟動只需幾秒鐘。',
+      prestageFailed: '無法儲存背景更新設定',
+      attribution: {
+        builtOn: '基於 Kouri Harness 開發',
+        copyright: 'Kouri Harness © 2025 Nous Research · MIT License'
+      }
     },
     config: {
       minimizeToTrayTitle: '最小化至系統匣',
       minimizeToTrayDesc:
-        '最小化視窗或關閉主視窗時，將其隱藏至系統匣（macOS 上為選單列），讓 Hermes 繼續執行。透過系統匣選單中的「結束 Hermes」或 Cmd+Q 結束。預設關閉，僅適用於此裝置。',
+        '最小化視窗或關閉主視窗時，將其隱藏至系統匣（macOS 上為選單列），讓 Kouri Harness 繼續執行。透過系統匣選單中的「結束 Kouri Harness」或 Cmd+Q 結束。預設關閉，僅適用於此裝置。',
       minimizeToTrayUnavailable: '系統匣無法使用。視窗將正常最小化和關閉。關閉此選項後重新開啟即可重試。',
       none: '無',
       noneParen: '(無)',
@@ -920,7 +955,7 @@ export const zhHantSettings = {
       searchPlaceholder: '搜尋…',
       noResults: '找不到結果',
       systemDefault: '系統預設',
-      loading: '正在載入 Hermes 設定...',
+      loading: '正在載入 Kouri Harness 設定...',
       emptyTitle: '無可設定項目',
       emptyDesc: '此區段沒有可調整的設定。',
       failedLoad: '設定載入失敗',
@@ -945,24 +980,24 @@ export const zhHantSettings = {
       title: '輕按叫出 HUD',
       description:
         '在 Mac 上按下並放開 ⌘ + Option，在 Windows/Linux 上按下並放開 Ctrl + Alt，即可從任何應用程式將 HUD 帶到前景。預設關閉，僅適用於此裝置。',
-      permission: '請在系統設定 → 隱私權與安全性 → 輸入監控中允許 Hermes，然後重試。此手勢不會記錄按鍵或擷取畫面。',
-      unavailable: 'HUD 手勢輔助程式無法啟動或意外停止。請重試或重新啟動 Hermes。Hermes 內原有的 HUD 快速鍵仍可使用。',
-      missingHelper: '此 Hermes 安裝缺少 HUD 手勢輔助程式。請更新或重新安裝 Hermes，然後重試。',
+      permission: '請在系統設定 → 隱私權與安全性 → 輸入監控中允許 Kouri Harness，然後重試。此手勢不會記錄按鍵或擷取畫面。',
+      unavailable: 'HUD 手勢輔助程式無法啟動或意外停止。請重試或重新啟動 Kouri Harness。Kouri Harness 內原有的 HUD 快速鍵仍可使用。',
+      missingHelper: '此 Kouri Harness 安裝缺少 HUD 手勢輔助程式。請更新或重新安裝 Kouri Harness，然後重試。',
       unsupportedSession: '此桌面工作階段不支援全域修飾鍵輕按事件。Linux 需要 X11；不支援 Wayland。'
     },
     screenshot: {
       enabledTitle: '螢幕截圖快速鍵',
       enabledDesc:
-        '在任何應用程式中同時按下左右兩個 Command 鍵，即可擷取最前方的視窗並附加到目前的 Hermes 草稿。絕不會自動傳送。預設關閉，僅適用於這台 Mac。視窗可能包含敏感內容，請在傳送前檢查附件。',
+        '在任何應用程式中同時按下左右兩個 Command 鍵，即可擷取最前方的視窗並附加到目前的 Kouri Harness 草稿。絕不會自動傳送。預設關閉，僅適用於這台 Mac。視窗可能包含敏感內容，請在傳送前檢查附件。',
       statusTitle: '螢幕截圖快速鍵狀態',
       checking: '正在檢查螢幕截圖快速鍵…',
       disabled: '螢幕截圖快速鍵已關閉。',
       starting: '正在啟動快速鍵偵測，尚未就緒。',
       ready: '快速鍵已就緒。截圖會附加到目前的草稿，不會傳送。',
       inputPermission:
-        '輸入監控權限可讓 Hermes 在其他應用程式使用中時偵測兩個 Command 鍵。請在系統設定 → 隱私權與安全性 → 輸入監控中允許 Hermes，然後返回此處重試。',
+        '輸入監控權限可讓 Kouri Harness 在其他應用程式使用中時偵測兩個 Command 鍵。請在系統設定 → 隱私權與安全性 → 輸入監控中允許 Kouri Harness，然後返回此處重試。',
       screenPermission:
-        '螢幕錄製權限可讓 Hermes 在你使用此快速鍵時擷取最前方的應用程式視窗。請在系統設定 → 隱私權與安全性 → 螢幕錄製中允許 Hermes，然後返回此處重試。如果 macOS 提示，請重新啟動 Hermes。',
+        '螢幕錄製權限可讓 Kouri Harness 在你使用此快速鍵時擷取最前方的應用程式視窗。請在系統設定 → 隱私權與安全性 → 螢幕錄製中允許 Kouri Harness，然後返回此處重試。如果 macOS 提示，請重新啟動 Kouri Harness。',
       openSettings: '開啟系統設定',
       retry: '重試',
       unavailable: '螢幕截圖快速鍵無法使用。請重試或將其關閉。',
@@ -975,14 +1010,14 @@ export const zhHantSettings = {
     },
     quickEntry: {
       enabledTitle: '快速輸入',
-      enabledDesc: '用全域快速鍵在任何地方喚出一個小輸入框，無需開啟 Hermes 即可送出提示。',
+      enabledDesc: '用全域快速鍵在任何地方喚出一個小輸入框，無需開啟 Kouri Harness 即可送出提示。',
       shortcutTitle: '快速輸入快速鍵',
       shortcutDesc: '至少需要一個修飾鍵，例如 CommandOrControl+Shift+Space。',
       active: '快速鍵已生效。',
       takenBy: '此快速鍵已被其他應用程式占用，請換一個。',
       invalidShortcut: '不是有效的快速鍵。請至少包含一個修飾鍵。',
-      ask: '詢問 Hermes…',
-      disconnected: '未連線，請開啟 Hermes 重新連線',
+      ask: '詢問 Kouri Harness…',
+      disconnected: '未連線，請開啟 Kouri Harness 重新連線',
       sendTo: '傳送至',
       targetSession: '目標工作階段',
       currentChat: '目前的聊天',
@@ -997,7 +1032,7 @@ export const zhHantSettings = {
       windowRemove: '移除視窗',
       windowCaptureFailed: '該視窗已關閉或無法擷取。未附加任何內容。',
       windowExpired: '視窗清單已過期。請重新搜尋。',
-      windowPermission: '請允許 Hermes 錄製螢幕，以擷取其他 App 的視窗。',
+      windowPermission: '請允許 Kouri Harness 錄製螢幕，以擷取其他 App 的視窗。',
       windowOwnerUnavailable: '無法確認這些視窗屬於哪個應用程式。請嘗試其他應用程式的視窗。',
       windowX11FrameUnavailable: '無法驗證 X11 視窗外框。請使用為每個視窗提供獨立外框的視窗管理員，或只傳送文字。',
       windowX11Unavailable: '無法列出視窗。請確認 X11 或 XWayland 正在執行，且已安裝 xprop 和 xwininfo。',
@@ -1028,9 +1063,9 @@ export const zhHantSettings = {
       loading: '正在載入閘道設定...',
       unavailableTitle: '閘道設定不可用',
       unavailableDesc: '桌面 IPC 橋接器未公開閘道設定。',
-      webappHostTitle: 'Hermes 主機',
+      webappHostTitle: 'Kouri Harness 主機',
       webappHostDesc:
-        'Webapp 一律在提供它的 Hermes 主機上執行。下方已儲存的連線是這台機器的清單，與 Hermes Desktop 應用程式共用；其他閘道透過此主機連線。',
+        'Webapp 一律在提供它的 Kouri Harness 主機上執行。下方已儲存的連線是這台機器的清單，與 Kouri Harness Desktop 應用程式共用；其他閘道透過此主機連線。',
       webappOauthPaste: {
         title: '完成登入',
         description: '如果登入分頁停在無法開啟的位址（此瀏覽器不在閘道所在的機器上），請將該位址貼到這裡。',
@@ -1041,14 +1076,14 @@ export const zhHantSettings = {
       title: '閘道連線',
       envOverride: '環境變數覆寫',
       intro:
-        'Hermes Desktop 預設會啟動自己的本機閘道。如果您希望此應用程式控制另一台機器或可信代理後面已執行的 Hermes 後端，請使用遠端閘道。閘道連線屬於本機層級設定；設定檔是從已連線的閘道中探索出來的。',
+        'Kouri Harness Desktop 預設會啟動自己的本機閘道。如果您希望此應用程式控制另一台機器或可信代理後面已執行的 Kouri Harness 後端，請使用遠端閘道。閘道連線屬於本機層級設定；設定檔是從已連線的閘道中探索出來的。',
       envOverrideTitle: '環境變數正在控制此桌面工作階段。',
       envOverrideDesc: '取消設定 HERMES_DESKTOP_REMOTE_URL 和 HERMES_DESKTOP_REMOTE_TOKEN 後才會使用下方儲存的設定。',
       localTitle: '本機閘道',
-      localDesc: '在 localhost 啟動私有 Hermes 後端。這是預設方式，可離線使用。',
+      localDesc: '在 localhost 啟動私有 Kouri Harness 後端。這是預設方式，可離線使用。',
       remoteTitle: '遠端閘道',
       remoteDesc:
-        '將此桌面殼層連線至遠端 Hermes 後端。託管閘道使用 OAuth 或帳號密碼；自託管閘道也可使用工作階段 Token。',
+        '將此桌面殼層連線至遠端 Kouri Harness 後端。託管閘道使用 OAuth 或帳號密碼；自託管閘道也可使用工作階段 Token。',
       remoteUrlTitle: '遠端 URL',
       remoteUrlDesc: '遠端儀表板後端的基礎 URL。支援路徑前綴，例如 /hermes。',
       probing: '正在檢查此閘道的驗證方式…',
@@ -1092,9 +1127,9 @@ export const zhHantSettings = {
       enterUrlFirst: '請先輸入遠端 URL。',
       restartingTitle: '閘道連線正在重新啟動',
       savedTitle: '閘道設定已儲存',
-      restartingMessage: 'Hermes Desktop 將使用已儲存的設定重新連線。',
+      restartingMessage: 'Kouri Harness Desktop 將使用已儲存的設定重新連線。',
       savedMessage: '已儲存，下次重新啟動後生效。',
-      connectedTo: (baseUrl, version) => `已連線至 ${baseUrl}${version ? ` · Hermes ${version}` : ''}`,
+      connectedTo: (baseUrl, version) => `已連線至 ${baseUrl}${version ? ` · Kouri Harness ${version}` : ''}`,
       reachableTitle: '遠端閘道可連線',
       signedOutTitle: '已登出',
       signOutUnconfirmed: '已在本機登出。無法確認是否已從遠端登出。',
@@ -1107,7 +1142,7 @@ export const zhHantSettings = {
       saveFailed: '無法儲存閘道設定',
       sshTitle: '透過 SSH 連線',
       sshDesc:
-        'Hermes 會透過 SSH 在遠端啟動並以通道連線到本應用程式——無需自行啟動或公開任何服務。前提：已具備到該主機的金鑰 SSH 存取。',
+        'Kouri Harness 會透過 SSH 在遠端啟動並以通道連線到本應用程式——無需自行啟動或公開任何服務。前提：已具備到該主機的金鑰 SSH 存取。',
       sshTrustHint: '首次提供的主機金鑰會被信任並固定；後續變更將被拒絕。',
       sshHostTitle: '主機',
       sshHostDesc: 'user@host，或 ~/.ssh/config 中的 Host 別名。',
@@ -1122,30 +1157,30 @@ export const zhHantSettings = {
       sshPortDesc: '留空 = 22 或 ~/.ssh/config 中的連接埠。',
       sshKeyTitle: '金鑰檔案',
       sshKeyDesc: '私密金鑰路徑。留空 = ssh-agent 或 ~/.ssh/config。',
-      sshHermesPathTitle: 'Hermes 路徑（選用）',
+      sshHermesPathTitle: 'Kouri Harness 路徑（選用）',
       sshHermesPathDesc: '遠端 hermes 執行檔的完整路徑。留空 = 自動偵測。',
       sshHermesPathPlaceholder: '自動偵測',
       sshTestConnection: '測試 SSH',
       sshConnect: '連線',
       sshButtonsHint: '「儲存」會在下次啟動時生效，「連線」則立即重新連線。',
-      sshReachable: (host, platform) => `可連線：${host}（${platform}）——已找到 Hermes`,
+      sshReachable: (host, platform) => `可連線：${host}（${platform}）——已找到 Kouri Harness`,
       sshIncompleteHost: '連線前請輸入 SSH 主機。',
       sshErrUnreachable: '無法透過 SSH 連線到該主機。請檢查主機、連接埠和網路。',
       sshErrAuth:
-        'SSH 驗證失敗。請將金鑰載入 ssh-agent（ssh-add），或在 ~/.ssh/config 中設定 IdentityFile——Hermes 以非互動方式執行 ssh。',
+        'SSH 驗證失敗。請將金鑰載入 ssh-agent（ssh-add），或在 ~/.ssh/config 中設定 IdentityFile——Kouri Harness 以非互動方式執行 ssh。',
       sshErrHostKey: '自上次連線以來主機金鑰已變更。請確認這是預期的，然後執行 ssh-keygen -R <host> 並重新連線。',
       sshErrNotInstalled:
-        '遠端主機上未安裝 Hermes。請在遠端安裝（curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh）或設定 Hermes 路徑。',
-      sshErrPlatform: '不支援的遠端平台。Hermes Desktop 的 SSH 模式支援 Linux、macOS 和 Windows 遠端主機。',
+        '遠端主機上未安裝 Kouri Harness。請在遠端安裝（curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh）或設定 Kouri Harness 路徑。',
+      sshErrPlatform: '不支援的遠端平台。Kouri Harness Desktop 的 SSH 模式支援 Linux、macOS 和 Windows 遠端主機。',
       sshRetryPaused: (seconds: number) => `重試已暫停，請在 ${seconds} 秒後再試。`,
       sshErrTimeout: 'SSH 連線逾時。主機可能無法存取或處於睡眠狀態。',
-      sshErrUpdateRequired: '使用 Desktop SSH 連線前，請更新遠端主機上的 Hermes。',
+      sshErrUpdateRequired: '使用 Desktop SSH 連線前，請更新遠端主機上的 Kouri Harness。',
       sshErrInteractiveAuth:
-        'Tailscale SSH 需要互動式瀏覽器驗證。請在終端機執行 `ssh <host> true` 完成驗證後重試——Hermes 以非互動方式執行 SSH。',
+        'Tailscale SSH 需要互動式瀏覽器驗證。請在終端機執行 `ssh <host> true` 完成驗證後重試——Kouri Harness 以非互動方式執行 SSH。',
       sshErrUnknown: 'SSH 連線失敗。',
       webAccess: {
         title: '網頁存取',
-        intro: '用手機或其他電腦，以你的 Nous 帳戶登入並開啟這台電腦上的 Hermes。登入的人可以在這台電腦上執行指令。',
+        intro: '用手機或其他電腦，以你的 Nous 帳戶登入並開啟這台電腦上的 Kouri Harness。登入的人可以在這台電腦上執行指令。',
         failed: '無法變更網頁存取',
         running: '執行中',
         stopped: '已停止',
@@ -1153,7 +1188,7 @@ export const zhHantSettings = {
         stopping: '正在停止',
         restartNeeded: '需要重新啟動',
         unavailable: '無法使用',
-        notRunningDetail: '啟動後即可從其他裝置開啟 Hermes。',
+        notRunningDetail: '啟動後即可從其他裝置開啟 Kouri Harness。',
         needsNous: '請先在「供應商」中登入你的 Nous 帳戶。',
         runningLan: '在同一網路中的裝置上開啟此網址。',
         runningPublic: '透過你的網址提供服務。',
@@ -1184,22 +1219,22 @@ export const zhHantSettings = {
         modePublicDetail: port =>
           `你已有的 HTTPS 網址（例如 Tailscale Serve 或通道），並轉送到 http://127.0.0.1:${port}。`,
         multiAccount: providers =>
-          `透過 ${providers} 登入可能允許多個帳戶進入。每個登入的人都以你的身分操作，使用相同的聊天、記憶、代理和終端機。請為每個人提供獨立的設定檔或 Hermes 執行個體。`,
-        multiAccountDocs: '每個 Hermes 只有一個擁有者'
+          `透過 ${providers} 登入可能允許多個帳戶進入。每個登入的人都以你的身分操作，使用相同的聊天、記憶、代理和終端機。請為每個人提供獨立的設定檔或 Kouri Harness 執行個體。`,
+        multiAccountDocs: '每個 Kouri Harness 只有一個擁有者'
       },
       userDevice: {
         section: '你的電腦',
         title: '在此電腦上執行',
         description:
-          '允許這個在另一台機器上執行的代理在這台電腦上執行命令、讀取和編輯檔案以及使用應用程式。每個代理都有各自的設定。Hermes 的命令核准仍然適用。',
+          '允許這個在另一台機器上執行的代理在這台電腦上執行命令、讀取和編輯檔案以及使用應用程式。每個代理都有各自的設定。Kouri Harness 的命令核准仍然適用。',
         overviewDescription: '在這台電腦上執行命令、編輯檔案和使用應用程式',
         status: (os, shell) => `${os} · ${shell}`,
         noGitBash:
-          '需要 Git for Windows 才能在此執行命令。請從 git-scm.com 安裝，然後重新啟動 Hermes。',
+          '需要 Git for Windows 才能在此執行命令。請從 git-scm.com 安裝，然後重新啟動 Kouri Harness。',
         computerUseOn: '電腦操控可用。',
         computerUseOff: '此電腦未安裝電腦操控。',
         failed: '無法變更此設定',
-        notAsked: '尚未詢問：該代理第一次想使用這台電腦時，Hermes 會先問你。'
+        notAsked: '尚未詢問：該代理第一次想使用這台電腦時，Kouri Harness 會先問你。'
       }
     },
     keys: {
@@ -1208,7 +1243,7 @@ export const zhHantSettings = {
       empty: '此類別尚未有任何設定。',
       customTitle: '自訂金鑰',
       customHint:
-        '.env 中、Hermes 本身未定義的環境變數。可用於技能、指令碼、MCP 伺服器或你自己的工具。',
+        '.env 中、Kouri Harness 本身未定義的環境變數。可用於技能、指令碼、MCP 伺服器或你自己的工具。',
       addCustomKey: '新增自訂金鑰',
       customKeyName: '變數名稱',
       customKeyNamePlaceholder: '例如 MY_SERVICE_API_KEY',
@@ -1257,7 +1292,7 @@ export const zhHantSettings = {
       authenticate: '驗證',
       noOutput: '尚無輸出。',
       deepLinkTitle: '新增 MCP 伺服器？',
-      deepLinkDescription: '一個連結要求將此 MCP 伺服器加入 Hermes。請檢查下方的完整設定——它來自該連結，而非 Hermes。',
+      deepLinkDescription: '一個連結要求將此 MCP 伺服器加入 Kouri Harness。請檢查下方的完整設定——它來自該連結，而非 Kouri Harness。',
       deepLinkStdioWarning: '此伺服器會使用下方所示指令在你的電腦上執行本機程序。僅在信任其來源時繼續。',
       deepLinkConfirm: '新增伺服器',
       deepLinkNameInvalid: '名稱須為 1-64 個字母、數字、點、連字號或底線。',
@@ -1354,7 +1389,7 @@ export const zhHantSettings = {
       runtimeReady: backend => `就緒 · ${backend}`,
       serverRunning: '執行中',
       runtimeInstalled: '已安裝 llama.cpp 執行環境',
-      runtimeInstalledDetail: (tag, backend) => `組建 ${tag}，${backend} 後端。Hermes 會為您啟動並管理伺服器。`,
+      runtimeInstalledDetail: (tag, backend) => `組建 ${tag}，${backend} 後端。Kouri Harness 會為您啟動並管理伺服器。`,
       installTitle: '安裝本地執行環境',
       installDetail: '下載 llama.cpp 推理引擎（數百 MB）。下載的模型完全在本機執行——無需帳號，資料不會離開您的電腦。',
       installAction: '安裝執行環境',
@@ -1395,7 +1430,7 @@ export const zhHantSettings = {
       updateDetail: (next, current) =>
         `新的 llama.cpp 組建（${next}）可以安裝——目前為 ${current}。下載期間模型仍可正常使用。`,
       updateSameBuildDetail: tag =>
-        `Hermes 現在為 llama.cpp ${tag} 附帶執行所需的檔案。更新會重新下載引擎，下載期間模型仍可正常使用。`,
+        `Kouri Harness 現在為 llama.cpp ${tag} 附帶執行所需的檔案。更新會重新下載引擎，下載期間模型仍可正常使用。`,
       updateAction: '更新引擎',
       updating: '正在更新引擎…',
       upToDateTitle: '引擎已是最新',
@@ -1549,7 +1584,7 @@ export const zhHantSettings = {
       },
       keepGoingOnCredits: {
         title: '用額度繼續',
-        description: '包含的用量用完後，使用你的額度。關閉時，Hermes 等待重設。',
+        description: '包含的用量用完後，使用你的額度。關閉時，Kouri Harness 等待重設。',
         approveInBrowser: '請在瀏覽器中核准 Remote Spending 以變更此設定。核准後立即生效。',
         openAgain: '再次開啟',
         cancel: '取消',
@@ -1668,7 +1703,7 @@ export const zhHantSettings = {
         sessionRevoked: { title: '工作階段已登出', message: '你的工作階段已登出。請從「設定 → 閘道」重新登入。' },
         cliBillingDisabled: {
           title: '遠端支出已關閉',
-          message: '此帳戶的遠端支出已關閉，帳單管理員可在入口網站的 Hermes Agent 頁面開啟。'
+          message: '此帳戶的遠端支出已關閉，帳單管理員可在入口網站的 Kouri Harness 頁面開啟。'
         },
         roleRequired: {
           title: '需要管理員權限',
@@ -1706,7 +1741,7 @@ export const zhHantSettings = {
     providers: {
       connectAccount: '連結帳號',
       haveApiKey: '改用 API 金鑰？',
-      intro: '使用訂閱登入，無需複製 API 金鑰。Hermes 會在應用程式中為您完成瀏覽器登入。',
+      intro: '使用訂閱登入，無需複製 API 金鑰。Kouri Harness 會在應用程式中為您完成瀏覽器登入。',
       connected: '已連線',
       collapse: '收合',
       connectAnother: '連結其他提供方',
@@ -1722,14 +1757,14 @@ export const zhHantSettings = {
       signOutLocal: '在此裝置上登出',
       disconnectAccount: '中斷帳戶連結',
       signOutConfirm: '登入此帳戶的其他裝置將保持連線。',
-      disconnectConfirm: '這會在服務提供者處撤銷 Hermes 的存取權，並移除此裝置上的憑證。',
+      disconnectConfirm: '這會在服務提供者處撤銷 Kouri Harness 的存取權，並移除此裝置上的憑證。',
       failedRemove: provider => `無法移除 ${provider}`,
       noProviderKeys: '沒有可用的提供方 API 金鑰。',
       searchKeys: '搜尋提供方…',
       noKeysMatch: '沒有符合的提供方。',
       localEndpoint: {
         title: '本地 / 自訂端點',
-        description: '將 Hermes 指向任意 OpenAI 相容端點（Zyphra、vLLM、llama.cpp、Ollama 等）。'
+        description: '將 Kouri Harness 指向任意 OpenAI 相容端點（Zyphra、vLLM、llama.cpp、Ollama 等）。'
       },
       loading: '正在載入提供方...'
     },
@@ -1766,12 +1801,12 @@ export const zhHantSettings = {
     },
     backup: {
       sourceChanged: '來源位址已變更或無法驗證。請重新開始，在移轉前確認來源。',
-      allowAccessTitle: '允許存取你的 Hermes Cloud 機器',
-      allowAccessHelp: '你已登入 Nous Portal。允許此 Hermes 開啟你的 Hermes Cloud 機器一次，它們就會顯示在這裡。',
-      allowAccess: '允許存取你的 Hermes Cloud 機器',
+      allowAccessTitle: '允許存取你的 Kouri Harness Cloud 機器',
+      allowAccessHelp: '你已登入 Nous Portal。允許此 Kouri Harness 開啟你的 Kouri Harness Cloud 機器一次，它們就會顯示在這裡。',
+      allowAccess: '允許存取你的 Kouri Harness Cloud 機器',
       machinesNotListed: '暫時無法列出你的雲端機器。',
       newAgentTitle: '新的雲端機器',
-      pitchTitle: '為什麼移到 Hermes Cloud？',
+      pitchTitle: '為什麼移到 Kouri Harness Cloud？',
       pitchPoints: [
         '永遠在線：即使這台電腦休眠或關機，你的代理也會繼續工作、回覆並執行例行工作。',
         '行動 App 中無縫使用：在手機上與同樣的代理聊天，歷史紀錄一併保留。',
@@ -1868,9 +1903,9 @@ export const zhHantSettings = {
       },
       browserRealProfile: {
         unavailable:
-          '無法使用：執行 Hermes 的機器沒有將 Chrome、Edge、Brave 或 Chromium 設為預設瀏覽器，因此沒有可複製的設定檔。雲端代理永遠不會有。',
+          '無法使用：執行 Kouri Harness 的機器沒有將 Chrome、Edge、Brave 或 Chromium 設為預設瀏覽器，因此沒有可複製的設定檔。雲端代理永遠不會有。',
         unavailableNoProfile:
-          '尚無法使用：執行 Hermes 的機器上的預設瀏覽器從未開啟過，因此沒有可複製的設定檔。請先開啟一次以建立設定檔，再回來。',
+          '尚無法使用：執行 Kouri Harness 的機器上的預設瀏覽器從未開啟過，因此沒有可複製的設定檔。請先開啟一次以建立設定檔，再回來。',
         label: '使用我的真實瀏覽器設定檔',
         description:
           '將預設瀏覽器的登入資訊與 Cookie 複製到受管理的快照中，代理使用該快照進行瀏覽，應用程式內瀏覽器也會用它們登入。絕不會直接開啟你的真實設定檔。將套用於新工作階段。',
@@ -1886,7 +1921,7 @@ export const zhHantSettings = {
         signinsFailed: '無法將登入資訊匯入應用程式內瀏覽器',
         prompt: {
           title: '讓網站保持登入狀態',
-          body: '讓 Hermes 使用預設瀏覽器設定檔的快照進行瀏覽，無論是代理還是應用程式內瀏覽器，網站開啟時即已登入。',
+          body: '讓 Kouri Harness 使用預設瀏覽器設定檔的快照進行瀏覽，無論是代理還是應用程式內瀏覽器，網站開啟時即已登入。',
           bulletSnapshot: 'Cookie 與登入資訊會複製到受管理的快照中。',
           bulletLiveProfile: '絕不會直接開啟你的真實瀏覽器設定檔。',
           bulletLocal: '所有資料都不會離開這台電腦。',
@@ -1894,6 +1929,103 @@ export const zhHantSettings = {
           notNow: '暫不',
           enable: '使用我的設定檔'
         }
+      }
+    },
+    sandboxProfiles: {
+      title: '指令沙箱設定',
+      activeTitle: '目前設定',
+      activeDesc:
+        '除完全存取外，每條指令都在目前設定內執行。設定會依指令讀取，切換後下一條指令即生效，無需重開工作階段。',
+      profileName: '設定名稱',
+      addProfile: '新增設定',
+      deleteProfile: '刪除設定',
+      readDirectories: '可讀目錄',
+      readDirectoriesDesc: '此設定額外可讀的路徑，每行一個。',
+      writeDirectories: '可寫目錄',
+      writeDirectoriesDesc: '此設定額外可寫的路徑，每行一個。',
+      pathsPlaceholder: '每行一個路徑',
+      presets: {
+        readOnly: {
+          title: '唯讀',
+          description: '可讀取工作區。所有寫入保持關閉，網路同樣關閉。'
+        },
+        workspaceWrite: {
+          title: '工作區可寫',
+          description: '可讀寫工作區。網路保持關閉。'
+        },
+        workspaceExec: {
+          title: '工作區可執行',
+          description: '可讀寫並執行工作區指令。網路保持關閉。'
+        },
+        fullAccess: {
+          title: '完全存取',
+          description: '在 sandctl 之外執行指令，不受任何限制。'
+        },
+        custom: {
+          title: '自訂',
+          description: '只能讀寫下列路徑，並疊加下方的 sandctl 覆寫項。'
+        }
+      },
+      fullAccess: {
+        title: '啟用完全存取？',
+        description: '完全存取會在本機直接執行指令，不受 sandctl 限制。只有在你信任代理程式執行的一切時才繼續。',
+        confirmLabel: '啟用完全存取',
+        cancelLabel: '保留沙箱'
+      },
+      widen: {
+        title: '放寬沙箱限制？',
+        description: '此變更會讓指令權限超出預設範圍：網路、Syscall 過濾或密鑰注入會變得更寬鬆。',
+        confirmLabel: '放寬限制',
+        cancelLabel: '取消'
+      },
+      policy: {
+        title: 'sandctl 原則覆寫',
+        subtitle: '疊加在預設之上。留空的項目維持預設值。',
+        isolation: '隔離等級',
+        inheritGlobal: '跟隨全域',
+        l1: 'L1 — 處理序邊界',
+        l2: 'L2 — gVisor',
+        l3: 'L3 — Kata 虛擬機',
+        syscall: 'Syscall 過濾',
+        inherit: '跟隨預設',
+        none: '不過濾',
+        platformDefault: '平台預設',
+        restricted: '受限',
+        strict: '嚴格',
+        networkMode: '網路模式',
+        networkModeDefault: '跟隨預設',
+        networkModeAllowlist: '允許清單',
+        networkModeDenylist: '封鎖清單',
+        networkDefault: '網路預設動作',
+        networkDefaultDefault: '跟隨預設',
+        deny: '拒絕',
+        allow: '允許',
+        allowedHosts: '允許的主機',
+        allowedHostsDesc: '此設定可存取的主機名稱，每行一個。只會疊加到預設之上。',
+        allowedHostsPlaceholder: 'api.example.com:443',
+        allowedCidrs: '允許的 CIDR',
+        allowedCidrsDesc: '此設定可存取的 CIDR 範圍，每行一個。只會疊加到預設之上。',
+        allowedCidrsPlaceholder: '10.0.0.0/8:443',
+        blockedTargets: '拒絕的目標',
+        blockedTargetsDesc: '要拒絕的主機名稱或 CIDR，每行一個。',
+        blockedTargetsPlaceholder: '169.254.0.0/16',
+        fsMode: '檔案系統模式',
+        fsModeDefault: '跟隨預設',
+        allowlist: '允許清單',
+        denylist: '封鎖清單',
+        cpu: 'CPU 上限',
+        memory: '記憶體上限',
+        pids: '處理序數上限',
+        wallTime: '實際耗時上限',
+        noNewPrivs: '禁止提權',
+        noNewPrivsDesc: '設定 no_new_privs，讓指令無法透過 setuid 執行檔取得新權限。',
+        injectSecrets: '注入密鑰',
+        injectSecretsDesc: '把密鑰值直接注入沙箱環境。比預設更寬鬆。',
+        proxySecrets: '代理密鑰',
+        proxySecretsDesc: '密鑰不進入沙箱，改由出口代理注入。',
+        allowedSecrets: '允許的密鑰',
+        allowedSecretsDesc: '此設定可使用的密鑰名稱，每行一個。',
+        allowedSecretsPlaceholder: 'OPENAI_API_KEY'
       }
     }
   },
@@ -1940,7 +2072,9 @@ export const zhHantSettings = {
     usageMultiplierTip: (multiplier, model) => `每次請求消耗的方案用量約為 ${model} 的 ${multiplier}×。`,
     usageLessTip: model => `每次請求消耗的方案用量少於 ${model}。`,
     sectionRecommended: '推薦',
-    sectionOther: '其他模型'
+    sectionOther: '其他模型',
+    usageLevels: { free: '免費', top_tier: '大' },
+    largeFootnote: '大型模型也會消耗你的每月大型模型額度。'
   },
 
   modelVisibility: {

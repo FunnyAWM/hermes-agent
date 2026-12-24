@@ -105,7 +105,7 @@ export const deOverrides = {
       kindManaged: 'Verwaltet',
       kindCustom: 'MCP · Benutzerdefiniert',
       kindPlugin: (plugin: string) => `MCP · Plugin ${plugin}`,
-      inCatalog: 'Im Hermes-Katalog',
+      inCatalog: 'Im Kouri Harness-Katalog',
       open: (name: string) => `${name} öffnen`,
       turnServerOn: (name: string) => `${name} einschalten`,
       turnServerOff: (name: string) => `${name} ausschalten`,
@@ -138,20 +138,24 @@ export const deOverrides = {
         reconnect: 'Neu verbinden',
         stopWaiting: 'Warten beenden',
         tryAgain: 'Erneut versuchen',
-        turnBackOn: 'Wieder einschalten'
+        turnBackOn: 'Wieder einschalten',
+        install: 'Installieren'
       },
       reason: {
         finishSignIn: 'Schließen Sie die Anmeldung in Ihrem Browser ab.',
         reconnect: 'Verbinden Sie sich neu, damit diese App weiter funktioniert.',
         serverError: 'Der Server hat die Verbindung abgelehnt.',
         serverNeedsAuth: 'Melden Sie sich an, damit dieser Server antworten kann.'
-      }
+      },
+      kindCatalog: 'MCP · Katalog',
+      hostedTwin: 'Verwaltete Version verfügbar',
+      alsoLocal: 'Läuft auch auf diesem Gerät'
     },
     page: {
       loading: 'Katalog und Server auf diesem Computer werden gelesen',
       emptyTitle: 'Noch keine Apps. Fügen Sie einen Server auf diesem Computer hinzu, um loszulegen.',
       noMatchTitle: 'Keine passenden Apps',
-      noMatchBody: 'Keine Treffer. Verweisen Sie Hermes auf Ihren eigenen MCP-Server, um ihn hinzuzufügen.',
+      noMatchBody: 'Keine Treffer. Verweisen Sie Kouri Harness auf Ihren eigenen MCP-Server, um ihn hinzuzufügen.',
       clearSearch: 'Suche löschen',
       hostedFailedTitle: 'Die gehosteten Apps sind nicht erreichbar.',
       hostedFailedBody:
@@ -167,7 +171,7 @@ export const deOverrides = {
       writeFailed: 'Diese Änderung wurde nicht gespeichert.',
       refreshFailed: 'Die Tool-Liste wurde nicht aktualisiert.',
       disconnectNoAccount:
-        'Hermes hat hier kein Konto zum Trennen. Aktualisieren Sie die Seite und versuchen Sie es erneut.',
+        'Kouri Harness hat hier kein Konto zum Trennen. Aktualisieren Sie die Seite und versuchen Sie es erneut.',
       disconnectRefused:
         'Nous kann diese Anmeldung gerade nicht entfernen. Schalten Sie die App stattdessen mit dem Schalter aus oder versuchen Sie es später erneut.'
     },
@@ -207,18 +211,18 @@ export const deOverrides = {
     dialog: {
       disconnect: 'Trennen',
       disconnectTitle: (name: string) => `${name} trennen?`,
-      disconnectBody: 'Hermes handelt nicht mehr über dieses Konto. Sie können sich jederzeit wieder verbinden.',
+      disconnectBody: 'Kouri Harness handelt nicht mehr über dieses Konto. Sie können sich jederzeit wieder verbinden.',
       menuRefreshTools: 'Tools aktualisieren',
       moreActions: 'Weitere Aktionen',
       removeServerTitle: (name: string) => `${name} entfernen?`,
       removeServerBody: 'Der Eintrag wird aus mcp.json auf diesem Computer entfernt. Sonst wird nichts gelöscht.',
-      appSwitch: (name: string) => `Hermes darf ${name} verwenden`,
+      appSwitch: (name: string) => `Kouri Harness darf ${name} verwenden`,
       providedByPlugin: (plugin: string) => `Bereitgestellt vom Plugin ${plugin}`,
       openPlugins: 'Tab „Plugins“ öffnen',
       nousLine: 'Nous-Apps folgen Ihrem Konto, nicht dem Profil.',
       rulesReadOnly: 'Die Regeln können gerade nicht geändert werden.',
       rulesAppOff: (name: string) => `Schalten Sie ${name} ein, um die Tools zu ändern.`,
-      rulesSignIn: 'Melden Sie sich an, um festzulegen, was Hermes hier darf.',
+      rulesSignIn: 'Melden Sie sich an, um festzulegen, was Kouri Harness hier darf.',
       orgNote: (count: number) => `Ihre Organisation hat ${count} Tool${count === 1 ? '' : 's'} deaktiviert.`,
       orgLink: 'Konnektor-Verwaltung öffnen',
       connectEnded: 'Die Anmeldung wurde nicht abgeschlossen.',
@@ -226,15 +230,20 @@ export const deOverrides = {
       tokensPerCall: 'Tokens pro Aufruf',
       usesPerMonth: 'Nutzungen in 30 Tagen',
       advanced: 'Erweitert',
-      advancedHint: 'der mcp.json-Eintrag und die Logs'
+      advancedHint: 'der mcp.json-Eintrag und die Logs',
+      waysTitle: (name: string) => `Wo ${name} läuft`,
+      wayNotConnected: (name: string) => `Noch nicht verbunden. Melden Sie sich im Browser bei ${name} an.`,
+      wayHosted: 'Verwaltet',
+      bothOn: (name: string) => `Beide sind an, daher sieht Kouri Harness jedes ${name}-Tool doppelt.`,
+      turnOffLocal: 'Lokalen Server ausschalten'
     },
 
     accounts: deConnectorAccounts,
 
     tools: {
       title: 'Tools',
-      summaryTitle: (name: string) => `Was Hermes mit ${name} tun darf`,
-      summaryPreviewTitle: (name: string) => `Was Hermes mit ${name} tun könnte, sobald Sie verbunden sind`,
+      summaryTitle: (name: string) => `Was Kouri Harness mit ${name} tun darf`,
+      summaryPreviewTitle: (name: string) => `Was Kouri Harness mit ${name} tun könnte, sobald Sie verbunden sind`,
       summaryCount: (count: number) => `${count} Tool${count === 1 ? '' : 's'}`,
       summaryAllTools: 'Alle Tools',
       summaryOther: 'Sonstige',
@@ -268,7 +277,7 @@ export const deOverrides = {
       retry: 'Erneut versuchen',
       goneTitle: (name: string) => `${name} ist nicht mehr im Katalog.`,
       goneBody:
-        'Hermes kann ihn nicht mehr aufrufen. Die Zeile bleibt, bis Sie sie entfernen, damit nichts verschwindet.',
+        'Kouri Harness kann ihn nicht mehr aufrufen. Die Zeile bleibt, bis Sie sie entfernen, damit nichts verschwindet.',
       remove: 'Entfernen',
       offTitle: (name: string) => `${name} ist aus.`,
       offBody: 'Schalten Sie ihn mit dem Schalter oben ein, um seine Tools zu laden.',
@@ -290,7 +299,8 @@ export const deOverrides = {
         `${off} Tool${off === 1 ? '' : 's'} aus, ${backOn === 0 ? 'keines' : backOn} wieder an`,
       discard: 'Verwerfen',
       save: 'Änderungen speichern',
-      saving: 'Wird gespeichert...'
+      saving: 'Wird gespeichert...',
+      notInstalledBody: 'Installieren Sie ihn auf diesem Gerät, um seine Tools zu sehen.'
     },
     vocabulary: {
       facetRead: {
@@ -341,7 +351,7 @@ export const deOverrides = {
   },
   sessionImport: {
     title: 'Von einer anderen App fortfahren',
-    subtitle: 'Holen Sie eine Konversation in Hermes und machen Sie dort weiter, wo Sie aufgehört haben.',
+    subtitle: 'Holen Sie eine Konversation in Kouri Harness und machen Sie dort weiter, wo Sie aufgehört haben.',
     action: 'Session importieren',
     readingFrom: 'Lesen von',
     connectedComputer: 'dem verbundenen Computer',
@@ -360,19 +370,19 @@ export const deOverrides = {
     more: 'Weitere Sessions laden',
     messages: 'Nachrichten',
     choose: 'Eine Konversation, die sich lohnt',
-    chooseHelp: 'Wählen Sie eine Session, um ihren Verlauf zu lesen, bevor Sie sie in Hermes übernehmen.',
+    chooseHelp: 'Wählen Sie eine Session, um ihren Verlauf zu lesen, bevor Sie sie in Kouri Harness übernehmen.',
     previewLoading: 'Vorschau wird geöffnet',
     previewError: 'Vorschau nicht verfügbar',
     previewHelp:
       'Die Quelle wurde möglicherweise verschoben oder geändert. Aktualisieren Sie die Liste und versuchen Sie es erneut.',
     previewLimit: 'Vorschau für bessere Lesbarkeit gekürzt. Die vollständige Konversation wird importiert.',
     you: 'Sie',
-    snapshot: 'Diese Konversation ist bereits in Hermes. Öffnen Sie Ihre vorhandene Kopie, um weiterzumachen.',
+    snapshot: 'Diese Konversation ist bereits in Kouri Harness. Öffnen Sie Ihre vorhandene Kopie, um weiterzumachen.',
     copyNotice:
       'Kopiert den Konversationstext. Quelldateien bleiben unverändert. Tool-Ausgaben und Überlegungen werden nicht übernommen.',
     importing: 'Importieren…',
-    open: 'In Hermes öffnen',
-    continue: 'In Hermes fortfahren',
+    open: 'In Kouri Harness öffnen',
+    continue: 'In Kouri Harness fortfahren',
     importError: 'Diese Konversation konnte nicht importiert werden.'
   },
   common: {
@@ -456,13 +466,13 @@ export const deOverrides = {
     copyDetailFailed: 'Notification-Detail konnte nicht kopiert werden',
     backendOutOfDateTitle: 'Backend veraltet',
     backendOutOfDateMessage:
-      'Ihr Hermes-Backend ist älter als dieser Desktop-Build und funktioniert möglicherweise nicht richtig. Aktualisieren Sie, um beide abzugleichen.',
-    desktopOutOfDateTitle: 'Hermes-App veraltet',
+      'Ihr Kouri Harness-Backend ist älter als dieser Desktop-Build und funktioniert möglicherweise nicht richtig. Aktualisieren Sie, um beide abzugleichen.',
+    desktopOutOfDateTitle: 'Kouri Harness-App veraltet',
     desktopOutOfDateMessage:
-      'Diese Hermes-App ist älter als das verbundene Backend und funktioniert möglicherweise nicht richtig. Aktualisieren Sie die App, um beide abzugleichen.',
+      'Diese Kouri Harness-App ist älter als das verbundene Backend und funktioniert möglicherweise nicht richtig. Aktualisieren Sie die App, um beide abzugleichen.',
     updateDesktopApp: 'App aktualisieren',
     installMethodUnsupportedTitle: 'Nicht unterstützte Installationsmethode',
-    updateHermes: 'Hermes aktualisieren',
+    updateHermes: 'Kouri Harness aktualisieren',
     updateReadyTitle: 'Update bereit',
     updateReadyMessage: count => `${count} neue Änderung${count === 1 ? '' : 'en'} verfügbar.`,
     updateReadyMessageUnknown: 'Ein neues Update ist verfügbar.',
@@ -481,7 +491,7 @@ export const deOverrides = {
     },
     configIssues: {
       title: 'Probleme in config.yaml',
-      message: (count: number) => `Hermes hat ${count} ${count === 1 ? 'Problem' : 'Probleme'} in config.yaml gefunden. Diese Einstellungen werden bis zur Korrektur eventuell ignoriert.`
+      message: (count: number) => `Kouri Harness hat ${count} ${count === 1 ? 'Problem' : 'Probleme'} in config.yaml gefunden. Diese Einstellungen werden bis zur Korrektur eventuell ignoriert.`
     },
     errors: {
       elevenLabsNeedsKey: 'ElevenLabs-STT braucht ELEVENLABS_API_KEY.',
@@ -489,10 +499,10 @@ export const deOverrides = {
       elevenLabsRejectedKey: 'ElevenLabs hat den API-Key abgelehnt (401).',
       diskFull: 'Festplatte voll – geben Sie Speicherplatz frei und versuchen Sie es dann erneut.',
       storageFailure:
-        'Hermes konnte nicht in seinen Datenordner speichern. Öffnen Sie die Wartung, um das Problem zu prüfen und zu beheben.',
+        'Kouri Harness konnte nicht in seinen Datenordner speichern. Öffnen Sie die Wartung, um das Problem zu prüfen und zu beheben.',
       gatewayAuthFailed: 'Gateway-Authentifizierung fehlgeschlagen – überprüfen Sie Ihren API_SERVER_KEY.',
       methodNotAllowed:
-        'Das Desktop-Backend hat diese Anfrage abgelehnt (405 Method Not Allowed). Starten Sie Hermes Desktop neu.',
+        'Das Desktop-Backend hat diese Anfrage abgelehnt (405 Method Not Allowed). Starten Sie Kouri Harness Desktop neu.',
       microphonePermission: 'Die Mikrofonberechtigung wurde verweigert.',
       tooLarge: 'Die Fehlermeldung war zu groß, um sie anzuzeigen.',
       errorPage: (status: null | number) =>
@@ -505,16 +515,16 @@ export const deOverrides = {
       codeSkewRestartRequired:
         'Dieses Backend läuft nach einem Update mit altem Code. Starten Sie es neu, um den neuen Code zu laden.',
       rpcOutOfSync: 'App und Backend laufen in unterschiedlichen Versionen. Aktualisieren Sie beide.',
-      restartHermesFailed: 'Hermes konnte nicht neu gestartet werden',
-      gatewayNoReply: 'Hermes braucht zu lange für eine Antwort. Vielleicht ist es ausgelastet; versuchen Sie es gleich noch einmal.',
-      gatewayDisconnected: 'Die Verbindung zu Hermes ist abgebrochen. Sie wird automatisch wiederhergestellt; versuchen Sie es gleich noch einmal.',
-      gatewayConnectionChanged: 'Hermes hat sich währenddessen neu verbunden. Versuchen Sie es erneut.',
-      gatewayNotConnected: 'Hermes ist noch nicht verbunden. Versuchen Sie es gleich noch einmal.',
-      gatewayUnreachable: 'Hermes ist nicht erreichbar. Prüfen Sie, ob es läuft, und versuchen Sie es dann erneut.',
-      gatewayRestarting: 'Hermes startet neu. Versuchen Sie es gleich noch einmal.'
+      restartHermesFailed: 'Kouri Harness konnte nicht neu gestartet werden',
+      gatewayNoReply: 'Kouri Harness braucht zu lange für eine Antwort. Vielleicht ist es ausgelastet; versuchen Sie es gleich noch einmal.',
+      gatewayDisconnected: 'Die Verbindung zu Kouri Harness ist abgebrochen. Sie wird automatisch wiederhergestellt; versuchen Sie es gleich noch einmal.',
+      gatewayConnectionChanged: 'Kouri Harness hat sich währenddessen neu verbunden. Versuchen Sie es erneut.',
+      gatewayNotConnected: 'Kouri Harness ist noch nicht verbunden. Versuchen Sie es gleich noch einmal.',
+      gatewayUnreachable: 'Kouri Harness ist nicht erreichbar. Prüfen Sie, ob es läuft, und versuchen Sie es dann erneut.',
+      gatewayRestarting: 'Kouri Harness startet neu. Versuchen Sie es gleich noch einmal.'
     },
     actions: {
-      restartHermes: 'Hermes neu starten',
+      restartHermes: 'Kouri Harness neu starten',
       openKeys: 'Schlüssel öffnen',
       openGateways: 'Gateways öffnen',
       openMaintenance: 'Wartung öffnen',
@@ -545,7 +555,7 @@ export const deOverrides = {
       ackDefault: 'Einen Moment.',
       ackSteer: 'Alles klar, nehme ich mit auf.',
       ackWeb: 'Ich sehe gleich nach.',
-      promptApproval: what => `Hermes möchte ${what}. Soll es weitermachen? Sag ja oder nein.`,
+      promptApproval: what => `Kouri Harness möchte ${what}. Soll es weitermachen? Sag ja oder nein.`,
       promptChoices: list => `Deine Optionen: ${list}.`,
       fullAnswerInChat: 'Die vollständige Antwort steht im Chat.',
       progressCode: 'Ich bin noch dran und gehe die Details durch.',
@@ -572,7 +582,7 @@ export const deOverrides = {
       liveEndedSessionLimit: 'Der Live-Sprachanruf hat das 10-Minuten-Limit des Dienstes erreicht.',
       liveCallAgain: 'Erneut anrufen',
       liveError: 'Live-Sprache',
-      liveDelegationFailed: 'Anfrage konnte nicht an Hermes übergeben werden',
+      liveDelegationFailed: 'Anfrage konnte nicht an Kouri Harness übergeben werden',
       liveUnavailable: reason =>
         `Live-Sprachchat ist nicht verfügbar: ${reason}. Stattdessen wird Sprache-zu-Text verwendet.`
     },
@@ -587,16 +597,16 @@ export const deOverrides = {
       accessReadWriteBody: folder => `Lesen und schreiben: ${folder}`,
       networkTitle: 'Website-Zugriff erforderlich',
       networkTitleNamed: session => `Website-Zugriff erforderlich — ${session}`,
-      scheduleTitle: 'Hermes möchte einen Job planen',
-      scheduleTitleNamed: session => `Hermes möchte einen Job planen — ${session}`,
-      scheduleEditTitle: 'Hermes möchte einen geplanten Job ändern',
-      scheduleEditTitleNamed: session => `Hermes möchte einen geplanten Job ändern — ${session}`,
+      scheduleTitle: 'Kouri Harness möchte einen Job planen',
+      scheduleTitleNamed: session => `Kouri Harness möchte einen Job planen — ${session}`,
+      scheduleEditTitle: 'Kouri Harness möchte einen geplanten Job ändern',
+      scheduleEditTitleNamed: session => `Kouri Harness möchte einen geplanten Job ändern — ${session}`,
       allowAction: 'Erlauben',
       denyAction: 'Ablehnen',
       inputTitle: 'Eingabe erforderlich',
       inputTitleNamed: session => `Eingabe erforderlich — ${session}`,
-      inputBody: 'Hermes wartet auf Ihre Antwort.',
-      turnDoneTitle: 'Hermes fertig',
+      inputBody: 'Kouri Harness wartet auf Ihre Antwort.',
+      turnDoneTitle: 'Kouri Harness fertig',
       turnDoneBody: '',
       turnErrorTitle: 'Turn fehlgeschlagen',
       backgroundDoneTitle: 'Hintergrundaufgabe abgeschlossen',
@@ -842,13 +852,14 @@ export const deOverrides = {
       appUpdates: 'Version & Updates',
       uninstall: 'Deinstallieren',
       billingOverview: 'Übersicht',
-      billingPlans: 'Tarife'
+      billingPlans: 'Tarife',
+      chatBot: 'Bot'
     },
     closeSettings: 'Einstellungen schließen',
     exportConfig: 'Konfiguration exportieren',
     importConfig: 'Konfiguration importieren',
     resetToDefaults: 'Auf Standard zurücksetzen',
-    resetConfirm: 'Alle Einstellungen auf Hermes-Standard zurücksetzen?',
+    resetConfirm: 'Alle Einstellungen auf Kouri Harness-Standard zurücksetzen?',
     exportFailed: 'Export fehlgeschlagen',
     resetFailed: 'Zurücksetzen fehlgeschlagen',
     pluginPages: {
@@ -943,7 +954,7 @@ export const deOverrides = {
         desktopSuccess: name => `Desktop-Plugin ${name} installiert`,
         agentFailed: 'Installation des Agent-Plugins fehlgeschlagen',
         installUncertain:
-          'Hermes wartet nicht mehr auf das Installationsergebnis, aber das Plugin wird möglicherweise noch installiert. Schließe dieses Fenster und aktualisiere die Pluginliste, bevor du die Installation erneut startest.',
+          'Kouri Harness wartet nicht mehr auf das Installationsergebnis, aber das Plugin wird möglicherweise noch installiert. Schließe dieses Fenster und aktualisiere die Pluginliste, bevor du die Installation erneut startest.',
         desktopFailed: 'Installation des Desktop-Plugins fehlgeschlagen',
         missingEnv: (name, vars) =>
           `${name} ist installiert, benötigt aber einen Schlüssel, um zu funktionieren: ${vars}. Fügen Sie ihn jetzt hinzu, sonst schlagen die Tools des Plugins fehl.`,
@@ -1032,11 +1043,11 @@ export const deOverrides = {
       keepSecretPlaceholder: 'Leer lassen zum Beibehalten',
       editOutdated: 'Dieser Eintrag wurde geändert. Schließe ihn und öffne ihn erneut, um die aktuelle Version zu bearbeiten.',
       editUnsupported:
-        'Diese Hermes-Version kann gespeicherte Einträge noch nicht bearbeiten. Aktualisieren Sie Hermes oder löschen Sie den Eintrag und fügen Sie ihn neu hinzu.',
+        'Diese Kouri Harness-Version kann gespeicherte Einträge noch nicht bearbeiten. Aktualisieren Sie Kouri Harness oder löschen Sie den Eintrag und fügen Sie ihn neu hinzu.',
       otpField: 'Authentifizierungsschlüssel',
       otpPlaceholder: 'Base32-Geheimnis oder otpauth://-Link',
       otpHint:
-        'Der „Einrichtungsschlüssel", den die Seite beim Aktivieren von 2FA anzeigt. Ist er gespeichert, erzeugt Hermes die Codes selbst.',
+        'Der „Einrichtungsschlüssel", den die Seite beim Aktivieren von 2FA anzeigt. Ist er gespeichert, erzeugt Kouri Harness die Codes selbst.',
       twoFactorBadge: '2FA automatisch',
       deleteTitle: 'Diesen Eintrag löschen?',
       deleteDescription: label => `„${label}" wird entfernt. Das kann nicht rückgängig gemacht werden.`,
@@ -1047,12 +1058,12 @@ export const deOverrides = {
           'Installierte Passwortmanager werden automatisch erkannt. Der Agent bittet Sie, einen zu entsperren, wenn er zum ersten Mal einen Login daraus braucht (einmal pro Session); nur ein Session-Token bleibt im Speicher, und der Agent sieht weder Ihr Master-Passwort noch einen Login.',
         toggleFailed: 'Passwortmanager konnte nicht geändert werden',
         notInstalled: name =>
-          `Nicht erkannt. Installieren Sie das ${name}-Kommandozeilenwerkzeug und melden Sie sich dort an; Hermes erkennt es automatisch.`,
-        disabledDesc: 'Erkannt, aber für Hermes ausgeschaltet.',
+          `Nicht erkannt. Installieren Sie das ${name}-Kommandozeilenwerkzeug und melden Sie sich dort an; Kouri Harness erkennt es automatisch.`,
+        disabledDesc: 'Erkannt, aber für Kouri Harness ausgeschaltet.',
         lockedDesc:
           'Erkannt. Der Agent bittet Sie, ihn zu entsperren, wenn er einen Login braucht – oder entsperren Sie ihn jetzt.',
         unlockedDesc:
-          'Bleibt entsperrt, bis Sie „Sperren“ wählen oder Hermes beendet wird. So behalten geplante Aufgaben und Chats Zugriff. Interaktive 1Password-Sitzungen können früher ablaufen.',
+          'Bleibt entsperrt, bis Sie „Sperren“ wählen oder Kouri Harness beendet wird. So behalten geplante Aufgaben und Chats Zugriff. Interaktive 1Password-Sitzungen können früher ablaufen.',
         statusLocked: 'Gesperrt',
         statusNotDetected: 'Nicht erkannt',
         statusOff: 'Aus',
@@ -1079,7 +1090,7 @@ export const deOverrides = {
       advanced: 'Erweitert'
     },
     searchPlaceholder: {
-      about: 'Über Hermes Desktop',
+      about: 'Über Kouri Harness Desktop',
       config: 'Einstellungen durchsuchen…',
       gateway: 'Gateway-Verbindung…',
       keys: 'API-Schlüssel durchsuchen…',
@@ -1114,7 +1125,7 @@ export const deOverrides = {
       title: 'Darstellung',
       intro: 'Nur für Desktop. Modus ist die Helligkeit; Theme ist Farbpalette und Chat-Design.',
       colorMode: 'Farbmodus',
-      colorModeDesc: 'Wählen Sie einen festen Modus oder lassen Sie Hermes Ihrer Systemeinstellung folgen.',
+      colorModeDesc: 'Wählen Sie einen festen Modus oder lassen Sie Kouri Harness Ihrer Systemeinstellung folgen.',
       toolViewTitle: 'Tool-Aufruf-Anzeige',
       toolViewDesc: 'Produkt versteckt rohe Tool-Payloads; Technisch zeigt vollständige Ein-/Ausgabe.',
       hideCodeDiffsTitle: 'Code-Diffs ausblenden',
@@ -1197,14 +1208,14 @@ export const deOverrides = {
       modelPricingDesc: 'Eingabe-, Ausgabe- und Cache-Lesepreise pro Million Tokens in der Modellauswahl anzeigen.',
       reactionsTitle: 'Nachrichten-Reaktionen',
       reactionsDesc:
-        'Emoji-Tapbacks im iMessage-Stil – reagieren Sie auf Nachrichten, und Hermes kann auf Ihre reagieren.',
+        'Emoji-Tapbacks im iMessage-Stil – reagieren Sie auf Nachrichten, und Kouri Harness kann auf Ihre reagieren.',
       tipsTitle: 'In-App-Tipps',
       tipsDesc:
-        'Eine kleine Blase, die auf einen Teil der App zeigt und gelegentlich im Leerlauf sowie von Hermes erscheint, wenn es hilft. Beim Schließen wird sie für immer ausgeblendet.',
+        'Eine kleine Blase, die auf einen Teil der App zeigt und gelegentlich im Leerlauf sowie von Kouri Harness erscheint, wenn es hilft. Beim Schließen wird sie für immer ausgeblendet.',
       tipsReset: (count: number) => `${count} geschlossene ${count === 1 ? 'Blase' : 'Blasen'} zurückholen`,
       toursTitle: 'Geführte Touren',
       toursDesc:
-        'Lassen Sie sich von Hermes durch die App führen – der Bildschirm wird abgedunkelt und jeder Schritt hervorgehoben.',
+        'Lassen Sie sich von Kouri Harness durch die App führen – der Bildschirm wird abgedunkelt und jeder Schritt hervorgehoben.',
       composerPopoutTitle: 'Schwebender Composer',
       composerPopoutDesc:
         'Erlaubt, den Composer aus seiner Ablage herauszuziehen. Wenn aus, bleibt er unten angedockt.',
@@ -1245,9 +1256,9 @@ export const deOverrides = {
       pet: {
         title: 'Haustier',
         intro:
-          'Adoptieren Sie ein animiertes Petdex-Maskottchen, das über der App schwebt und darauf reagiert, was Hermes gerade tut – es rennt, während Tools laufen, feiert bei Erfolg und schmollt bei Fehlern.',
+          'Adoptieren Sie ein animiertes Petdex-Maskottchen, das über der App schwebt und darauf reagiert, was Kouri Harness gerade tut – es rennt, während Tools laufen, feiert bei Erfolg und schmollt bei Fehlern.',
         restartHint:
-          'Haustiere erfordern einen kurzen Neustart – die laufende App wurde gestartet, bevor diese Funktion hinzugefügt wurde. Schließen Sie Hermes, öffnen Sie es erneut und kehren Sie dann hierher zurück.',
+          'Haustiere erfordern einen kurzen Neustart – die laufende App wurde gestartet, bevor diese Funktion hinzugefügt wurde. Schließen Sie Kouri Harness, öffnen Sie es erneut und kehren Sie dann hierher zurück.',
         scaleTitle: 'Größe',
         scaleDesc: 'Ändert die Größe des schwebenden Maskottchens. Wirkt überall sofort.',
         roamTitle: 'Herumstreifen',
@@ -1317,7 +1328,12 @@ export const deOverrides = {
         dockerImage: 'Docker-Image',
         singularityImage: 'Singularity-Image',
         modalImage: 'Modal-Image',
-        daytonaImage: 'Daytona-Image'
+        daytonaImage: 'Daytona-Image',
+        sandbox: {
+          enabled: 'Befehlssandbox',
+          escalation: 'Einmalige Befehlsfreigabe',
+          backend: 'Sandbox-Isolationsstufe'
+        }
       },
       fileReadMaxChars: 'Datei-Lesegrenze',
       toolOutput: {
@@ -1329,7 +1345,13 @@ export const deOverrides = {
       approvals: {
         mode: 'Genehmigungsmodus',
         timeout: 'Genehmigungs-Timeout',
-        mcpReloadConfirm: 'MCP-Neuladen bestätigen'
+        mcpReloadConfirm: 'MCP-Neuladen bestätigen',
+        autoReview: {
+          policy: 'Auto-Review-Richtlinie',
+          historyMessages: 'Verlaufsfenster der Prüfung',
+          maxArgChars: 'Argumentlimit der Prüfung',
+          skipTools: 'Von der Prüfung übersprungene Tools'
+        }
       },
       commandAllowlist: 'Befehls-Whitelist',
       security: {
@@ -1458,7 +1480,9 @@ export const deOverrides = {
         provider: 'Gedächtnis-Anbieter'
       },
       context: {
-        engine: 'Kontext-Engine'
+        engine: 'Kontext-Engine',
+        sessionWindowTurns: 'Sitzungsfenster (Runden)',
+        frozenWindowTurns: 'Eingefrorenes Fenster (Runden)'
       },
       compression: {
         enabled: 'Auto-Kompression',
@@ -1504,11 +1528,11 @@ export const deOverrides = {
       timezone: 'IANA-Zeitzonenkennung. Leer verwendet die Systemzeitzone.',
       browser: {
         useRealProfile:
-          'Lokales Browsen nutzt Ihre echten Anmeldungen. Hermes kopiert das Profil Ihres Standardbrowsers (Cookies, Anmeldungen, Einstellungen) in einen verwalteten Schnappschuss und steuert ihn mit seinem gebündelten Chromium – Ihr Live-Profil wird nie direkt geöffnet, und die Kopie wird bei jedem Lauf daraus aktualisiert. Erlaubt dem Agenten außerdem, auf Anfrage eine lokale Session mit echtem Profil zu öffnen, selbst wenn ein Cloud-Browser-Backend konfiguriert ist. Nur Chromium-Browser (Chrome, Edge, Brave, Brave Origin, Chromium) werden unterstützt; ein Nicht-Chromium-Standard schlägt mit einer klaren Meldung fehl. Standardmäßig aus.'
+          'Lokales Browsen nutzt Ihre echten Anmeldungen. Kouri Harness kopiert das Profil Ihres Standardbrowsers (Cookies, Anmeldungen, Einstellungen) in einen verwalteten Schnappschuss und steuert ihn mit seinem gebündelten Chromium – Ihr Live-Profil wird nie direkt geöffnet, und die Kopie wird bei jedem Lauf daraus aktualisiert. Erlaubt dem Agenten außerdem, auf Anfrage eine lokale Session mit echtem Profil zu öffnen, selbst wenn ein Cloud-Browser-Backend konfiguriert ist. Nur Chromium-Browser (Chrome, Edge, Brave, Brave Origin, Chromium) werden unterstützt; ein Nicht-Chromium-Standard schlägt mit einer klaren Meldung fehl. Standardmäßig aus.'
       },
       agent: {
         imageInputMode: 'Steuert, wie Bildanhänge an das Modell gesendet werden.',
-        maxTurns: 'Obergrenze für Tool-Aufruf-Runden, bevor Hermes einen Lauf stoppt.'
+        maxTurns: 'Obergrenze für Tool-Aufruf-Runden, bevor Kouri Harness einen Lauf stoppt.'
       },
       terminal: {
         cwd: 'Standard-Projektordner für Tool- und Terminal-Arbeit.',
@@ -1517,15 +1541,30 @@ export const deOverrides = {
         dockerImage: 'Container-Image, das verwendet wird, wenn das Ausführungs-Backend Docker ist.',
         singularityImage: 'Image, das verwendet wird, wenn das Ausführungs-Backend Singularity ist.',
         modalImage: 'Image, das verwendet wird, wenn das Ausführungs-Backend Modal ist.',
-        daytonaImage: 'Image, das verwendet wird, wenn das Ausführungs-Backend Daytona ist.'
+        daytonaImage: 'Image, das verwendet wird, wenn das Ausführungs-Backend Daytona ist.',
+        sandbox: {
+          enabled:
+            'Jeden Agent-Befehl in sandctl ausführen; Vollzugriff umgeht sie. Sandbox-Sitzungen unter Windows nutzen PowerShell. Das aktive Profil unten entscheidet, was der Arbeitsbereich erlaubt, und jedes Profil blockiert das Netzwerk.',
+          escalation:
+            'Der Agent kann für einen einzelnen Befehl eine weitere Sandbox-Stufe anfragen (bis Vollzugriff). Du bestätigst jede Anfrage, danach gilt wieder das konfigurierte Profil.',
+          backend:
+            'Isolationsstufe für jeden Befehl: l1 (Prozessgrenze), l2 (gVisor) oder l3 (Kata-VM), oder ein konkreter Backend-Name. Ein Sandbox-Profil kann sie überschreiben.'
+        }
       },
       codeExecution: {
         mode: 'Wie streng die Code-Ausführung auf das aktuelle Projekt begrenzt ist.'
       },
-      fileReadMaxChars: 'Maximale Zeichenzahl, die Hermes aus einer Dateianfrage lesen kann.',
+      fileReadMaxChars: 'Maximale Zeichenzahl, die Kouri Harness aus einer Dateianfrage lesen kann.',
       approvals: {
-        mode: 'Wie Hermes Befehle behandelt, die eine explizite Genehmigung benötigen.',
-        timeout: 'Wie lange Genehmigungsaufforderungen warten, bevor sie ablaufen.'
+        mode: 'Wie Kouri Harness Befehle behandelt, die eine explizite Genehmigung benötigen.',
+        timeout: 'Wie lange Genehmigungsaufforderungen warten, bevor sie ablaufen.',
+        autoReview: {
+          policy:
+            'Zusätzliche Regeln für den Prüfer. Sie stammen von dir und gelten als vertrauenswürdig; der Tool-Aufruf selbst bleibt immer nicht vertrauenswürdig.',
+          historyMessages: 'Wie viele der letzten Konversationsnachrichten der Prüfer sieht (0–50).',
+          maxArgChars: 'Wie viel jedes Tool-Arguments dem Prüfer gezeigt wird (500–20000 Zeichen).',
+          skipTools: 'Tool-Namen, die nie geprüft werden. Lokale Nur-Lese-Tools werden immer übersprungen.'
+        }
       },
       security: {
         redactSecrets: 'Erkannte Geheimnisse nach Möglichkeit aus modellsichtbarem Inhalt ausblenden.'
@@ -1538,7 +1577,11 @@ export const deOverrides = {
         userProfileEnabled: 'Ein kompaktes Profil der Benutzerpräferenzen pflegen.'
       },
       context: {
-        engine: 'Strategie zur Verwaltung langer Gespräche nahe der Kontextgrenze.'
+        engine: 'Strategie zur Verwaltung langer Gespräche nahe der Kontextgrenze.',
+        sessionWindowTurns:
+          'Jede Anfrage sendet nur die letzten N Nutzerrunden (0 = gesamter Verlauf). Gilt für alle Gespräche dieser Konfiguration.',
+        frozenWindowTurns:
+          'Wenn das Sitzungsfenster voll ist, werden die letzten M Runden als fester Cache-Präfix eingefroren; danach kommen nur neue Runden hinzu, bis das Fenster erneut voll ist (0 = aus; muss kleiner als das Sitzungsfenster sein).'
       },
       compression: {
         enabled: 'Älteren Kontext zusammenfassen, wenn Gespräche groß werden.',
@@ -1551,34 +1594,34 @@ export const deOverrides = {
         }
       },
       voice: {
-        instructions: 'Wie Hermes in jedem Sprachgespräch mit Ihnen reden soll, in Ihren eigenen Worten (Sprache, Detailgrad, Aussprache). Wird mit jedem gesprochenen Zug gesendet und der GPT-Live-Persona hinzugefügt; getippte Nachrichten sehen sie nie.',
+        instructions: 'Wie Kouri Harness in jedem Sprachgespräch mit Ihnen reden soll, in Ihren eigenen Worten (Sprache, Detailgrad, Aussprache). Wird mit jedem gesprochenen Zug gesendet und der GPT-Live-Persona hinzugefügt; getippte Nachrichten sehen sie nie.',
         conciseResponses: 'Bittet um wenige kurze, sprechbare Sätze (keine Tabellen oder Codeblöcke), wenn die Antwort vorgelesen wird. Ausschalten, um Diktat wie getippte Eingabe zu behandeln.',
         autoTts: 'Assistentenantworten automatisch vorlesen.',
         voiceChatMode:
-          'chained: Sprache zu Text → Hermes → Text zu Sprache mit den Anbietern unten. gpt-live: Ein Vollduplex-Sprachmodell von OpenAI hört zu und spricht und übergibt jede echte Anfrage an Hermes – das von Ihnen gewählte Modell antwortet mit allen Tools. Läuft über deine ChatGPT-Anmeldung oder einen OpenAI-API-Schlüssel (die Sprachschicht kostet dann 0,05 $ pro Minute); die Konten unten legen fest, was genutzt wird. Unter Auto läuft gpt-live zuerst über die Anmeldung, dann über den Schlüssel und zuletzt über dein Nous-Guthaben (Nous-Konto mit bezahltem Zugang, sekundengenau abgerechnet), auch wenn die anderen den Anruf nicht übernehmen können.',
+          'chained: Sprache zu Text → Kouri Harness → Text zu Sprache mit den Anbietern unten. gpt-live: Ein Vollduplex-Sprachmodell von OpenAI hört zu und spricht und übergibt jede echte Anfrage an Kouri Harness – das von Ihnen gewählte Modell antwortet mit allen Tools. Läuft über deine ChatGPT-Anmeldung oder einen OpenAI-API-Schlüssel (die Sprachschicht kostet dann 0,05 $ pro Minute); die Konten unten legen fest, was genutzt wird. Unter Auto läuft gpt-live zuerst über die Anmeldung, dann über den Schlüssel und zuletzt über dein Nous-Guthaben (Nous-Konto mit bezahltem Zugang, sekundengenau abgerechnet), auch wenn die anderen den Anruf nicht übernehmen können.',
         gptLive: {
           model:
             'OpenAI-Live-Sprachmodell. Leer lassen, um mit Nous-Guthaben gpt-live-1.2 und mit einem OpenAI-API-Schlüssel gpt-live-1.1 zu nutzen; eine ChatGPT-Anmeldung nutzt immer ihr eigenes Modell. gpt-live-1 ist veraltet.',
           voice: 'Stimme für den GPT-Live-Modus. Eigene Stimm-IDs werden akzeptiert.',
           instructions:
-            'Zusätzliche Sätze für die Live-Sprachpersona (Ton, Tempo, Sprache). Hermes behält seinen eigenen System-Prompt.'
+            'Zusätzliche Sätze für die Live-Sprachpersona (Ton, Tempo, Sprache). Kouri Harness behält seinen eigenen System-Prompt.'
         },
         greeting: 'Die Live-Stimme sagt ein kurzes Hallo („Hey, was kann ich tun?“), sobald ein Anruf verbunden ist.',
         grokLive: {
           model: 'xAI-Echtzeit-Sprachmodell für Vollduplex-Sprachchat.',
           voice: 'Stimme für den Grok Voice-Modus.',
-          instructions: 'Zusätzliche Sätze für die Grok Voice-Persona (Ton, Tempo, Sprache). Hermes behält seinen eigenen Systemprompt.'
+          instructions: 'Zusätzliche Sätze für die Grok Voice-Persona (Ton, Tempo, Sprache). Kouri Harness behält seinen eigenen Systemprompt.'
         },
         elevenlabsLive: {
           model: 'ElevenLabs-Realtime-Modell: Mini ist am schnellsten und günstigsten, Max denkt vor der Antwort nach.',
           voice: 'Stimme für den ElevenLabs-Realtime-Modus (ein ElevenLabs-Realtime-Stimmenname).',
-          instructions: 'Zusätzliche Sätze für die ElevenLabs-Persona (Ton, Tempo, Sprache). Hermes behält seinen eigenen Systemprompt.'
+          instructions: 'Zusätzliche Sätze für die ElevenLabs-Persona (Ton, Tempo, Sprache). Kouri Harness behält seinen eigenen Systemprompt.'
         },
         geminiLive: {
           model: 'Natives Gemini-Live-Audiomodell für den Vollduplex-Sprachchat.',
           voice: 'Stimme für den Gemini-Live-Modus.',
           instructions:
-            'Zusätzliche Sätze für die Gemini-Live-Sprachpersona (Ton, Tempo, Sprache). Hermes behält seinen eigenen System-Prompt.',
+            'Zusätzliche Sätze für die Gemini-Live-Sprachpersona (Ton, Tempo, Sprache). Kouri Harness behält seinen eigenen System-Prompt.',
           googleSearch: 'Erlaubt Gemini Live, schnelle gesprochene Antworten mit der Google-Suche zu fundieren.',
           turnDetection: 'Empfindlichkeit der Sprachaktivitätserkennung für Gemini-Live-Beiträge.'
         }
@@ -1608,13 +1651,13 @@ export const deOverrides = {
       },
       updates: {
         nonInteractiveLocalChanges:
-          'Wenn Hermes sich aus der App selbst aktualisiert (ohne Terminal-Aufforderung), lokale Quellcode-Änderungen behalten (stash) oder verwerfen (discard). Terminal-Updates fragen immer nach.'
+          'Wenn Kouri Harness sich aus der App selbst aktualisiert (ohne Terminal-Aufforderung), lokale Quellcode-Änderungen behalten (stash) oder verwerfen (discard). Terminal-Updates fragen immer nach.'
       }
     }),
     uninstallSection: {
       dangerZone: 'Gefahrenzone',
       checkingInstalled: 'Installierte Komponenten werden geprüft…',
-      uninstallHermes: 'Hermes deinstallieren',
+      uninstallHermes: 'Kouri Harness deinstallieren',
       chooseHowMuch:
         'Wählen Sie, wie viel entfernt werden soll. Die App wird zum Abschluss geschlossen; Sie können das Installationsprogramm jederzeit erneut öffnen, um zurückzukehren.',
       confirmUninstall: 'Deinstallation bestätigen',
@@ -1627,22 +1670,22 @@ export const deOverrides = {
         gui: {
           title: 'Nur die Chat-Oberfläche deinstallieren',
           description:
-            'Entfernt diese Desktop-App. Der Hermes-Agent, Ihre Konfiguration und Ihre Chats bleiben erhalten.',
+            'Entfernt diese Desktop-App. Der Kouri Harness-Agent, Ihre Konfiguration und Ihre Chats bleiben erhalten.',
           consequence: 'die Desktop-Chat-Oberfläche (diese App und ihre Daten)'
         },
         lite: {
           title: 'Oberfläche + Agent deinstallieren, Daten behalten',
           description:
-            'Entfernt die App und den Hermes-Agent, behält aber Konfiguration, Chats und Geheimnisse für eine spätere Neuinstallation.',
+            'Entfernt die App und den Kouri Harness-Agent, behält aber Konfiguration, Chats und Geheimnisse für eine spätere Neuinstallation.',
           consequence:
-            'die Chat-Oberfläche und den Hermes-Agent (Konfiguration, Chats und Geheimnisse bleiben erhalten)'
+            'die Chat-Oberfläche und den Kouri Harness-Agent (Konfiguration, Chats und Geheimnisse bleiben erhalten)'
         },
         full: {
           title: 'Alles deinstallieren',
           description:
             'Entfernt die App, den Agent und alle Benutzerdaten – Konfiguration, Chats, geplante Jobs, Geheimnisse, Logs.',
           consequence:
-            'ALLES – die Chat-Oberfläche, den Hermes-Agent sowie Ihre gesamte Konfiguration, Chats, Geheimnisse und Logs'
+            'ALLES – die Chat-Oberfläche, den Kouri Harness-Agent sowie Ihre gesamte Konfiguration, Chats, Geheimnisse und Logs'
         }
       }
     },
@@ -1696,13 +1739,17 @@ export const deOverrides = {
       updates: 'Updates',
       channel: deUpdateChannel,
       prestageTitle: 'Updates im Hintergrund vorbereiten',
-      prestageDesc: 'App-Updates herunterladen und vorbereiten, während Hermes läuft, damit der Neustart nur Sekunden dauert.',
-      prestageFailed: 'Hintergrund-Update-Einstellung konnte nicht gespeichert werden'
+      prestageDesc: 'App-Updates herunterladen und vorbereiten, während Kouri Harness läuft, damit der Neustart nur Sekunden dauert.',
+      prestageFailed: 'Hintergrund-Update-Einstellung konnte nicht gespeichert werden',
+      attribution: {
+        builtOn: 'Basiert auf Kouri Harness',
+        copyright: 'Kouri Harness © 2025 Nous Research · MIT License'
+      }
     },
     config: {
       minimizeToTrayTitle: 'In den Infobereich minimieren',
       minimizeToTrayDesc:
-        'Beim Minimieren von Fenstern oder Schließen des Hauptfensters werden diese im Infobereich (Menüleiste unter macOS) ausgeblendet und Hermes läuft weiter. Beenden Sie über „Hermes beenden“ im Infobereich-Menü oder mit Cmd+Q. Standardmäßig aus; gilt nur für dieses Gerät.',
+        'Beim Minimieren von Fenstern oder Schließen des Hauptfensters werden diese im Infobereich (Menüleiste unter macOS) ausgeblendet und Kouri Harness läuft weiter. Beenden Sie über „Kouri Harness beenden“ im Infobereich-Menü oder mit Cmd+Q. Standardmäßig aus; gilt nur für dieses Gerät.',
       minimizeToTrayUnavailable:
         'Der Infobereich ist nicht verfügbar. Fenster werden normal minimiert und geschlossen. Schalten Sie die Option aus und wieder ein, um es erneut zu versuchen.',
       none: 'Keine',
@@ -1714,7 +1761,7 @@ export const deOverrides = {
       searchPlaceholder: 'Suchen…',
       noResults: 'Keine Ergebnisse gefunden',
       systemDefault: 'Systemstandard',
-      loading: 'Hermes-Konfiguration wird geladen...',
+      loading: 'Kouri Harness-Konfiguration wird geladen...',
       emptyTitle: 'Nichts zu konfigurieren',
       emptyDesc: 'Dieser Bereich hat keine einstellbaren Optionen.',
       failedLoad: 'Einstellungen konnten nicht geladen werden',
@@ -1750,18 +1797,18 @@ export const deOverrides = {
       description:
         'Tippen Sie kurz auf ⌘ + Option (Mac) bzw. Strg + Alt (Windows/Linux), um das HUD aus jeder App nach vorn zu holen. Standardmäßig aus; gilt nur für dieses Gerät.',
       permission:
-        'Erlauben Sie Hermes unter Systemeinstellungen → Datenschutz & Sicherheit → Eingabeüberwachung und versuchen Sie es erneut. Diese Geste zeichnet keine Tastenanschläge auf und nimmt Ihren Bildschirm nicht auf.',
+        'Erlauben Sie Kouri Harness unter Systemeinstellungen → Datenschutz & Sicherheit → Eingabeüberwachung und versuchen Sie es erneut. Diese Geste zeichnet keine Tastenanschläge auf und nimmt Ihren Bildschirm nicht auf.',
       unavailable:
-        'Das Hilfsprogramm für die HUD-Geste konnte nicht starten oder wurde unerwartet beendet. Versuchen Sie es erneut oder starten Sie Hermes neu. Das bestehende HUD-Tastenkürzel funktioniert innerhalb von Hermes weiterhin.',
+        'Das Hilfsprogramm für die HUD-Geste konnte nicht starten oder wurde unerwartet beendet. Versuchen Sie es erneut oder starten Sie Kouri Harness neu. Das bestehende HUD-Tastenkürzel funktioniert innerhalb von Kouri Harness weiterhin.',
       missingHelper:
-        'In dieser Hermes-Installation fehlt das Hilfsprogramm für die HUD-Geste. Aktualisieren oder installieren Sie Hermes neu und versuchen Sie es erneut.',
+        'In dieser Kouri Harness-Installation fehlt das Hilfsprogramm für die HUD-Geste. Aktualisieren oder installieren Sie Kouri Harness neu und versuchen Sie es erneut.',
       unsupportedSession:
         'Diese Desktop-Session unterstützt keine globalen Modifikator-Taps. Linux erfordert X11; Wayland wird nicht unterstützt.'
     },
     screenshot: {
       enabledTitle: 'Screenshot-Kurzbefehl',
       enabledDesc:
-        'Drücken Sie in einer beliebigen App beide Befehlstasten gleichzeitig, um deren vorderstes Fenster aufzunehmen und an Ihren aktuellen Hermes-Entwurf anzuhängen. Es wird nie automatisch gesendet. Standardmäßig aus; gilt nur für diesen Mac. Fensterinhalte können vertraulich sein – prüfen Sie den Anhang vor dem Senden.',
+        'Drücken Sie in einer beliebigen App beide Befehlstasten gleichzeitig, um deren vorderstes Fenster aufzunehmen und an Ihren aktuellen Kouri Harness-Entwurf anzuhängen. Es wird nie automatisch gesendet. Standardmäßig aus; gilt nur für diesen Mac. Fensterinhalte können vertraulich sein – prüfen Sie den Anhang vor dem Senden.',
       statusTitle: 'Status des Screenshot-Kurzbefehls',
       checking: 'Screenshot-Kurzbefehl wird geprüft…',
       disabled: 'Der Screenshot-Kurzbefehl ist aus.',
@@ -1769,9 +1816,9 @@ export const deOverrides = {
       ready:
         'Der Kurzbefehl ist bereit. Screenshots werden an Ihren aktuellen Entwurf angehängt, ohne gesendet zu werden.',
       inputPermission:
-        'Mit der Berechtigung „Eingabeüberwachung“ kann Hermes beide Befehlstasten erkennen, während eine andere App aktiv ist. Erlauben Sie Hermes unter Systemeinstellungen → Datenschutz & Sicherheit → Eingabeüberwachung, kehren Sie dann hierher zurück und versuchen Sie es erneut.',
+        'Mit der Berechtigung „Eingabeüberwachung“ kann Kouri Harness beide Befehlstasten erkennen, während eine andere App aktiv ist. Erlauben Sie Kouri Harness unter Systemeinstellungen → Datenschutz & Sicherheit → Eingabeüberwachung, kehren Sie dann hierher zurück und versuchen Sie es erneut.',
       screenPermission:
-        'Mit der Berechtigung „Bildschirmaufnahme“ kann Hermes das vorderste App-Fenster aufnehmen, wenn Sie diesen Kurzbefehl verwenden. Erlauben Sie Hermes unter Systemeinstellungen → Datenschutz & Sicherheit → Bildschirmaufnahme, kehren Sie dann hierher zurück und versuchen Sie es erneut. Starten Sie Hermes neu, wenn macOS dazu auffordert.',
+        'Mit der Berechtigung „Bildschirmaufnahme“ kann Kouri Harness das vorderste App-Fenster aufnehmen, wenn Sie diesen Kurzbefehl verwenden. Erlauben Sie Kouri Harness unter Systemeinstellungen → Datenschutz & Sicherheit → Bildschirmaufnahme, kehren Sie dann hierher zurück und versuchen Sie es erneut. Starten Sie Kouri Harness neu, wenn macOS dazu auffordert.',
       openSettings: 'Systemeinstellungen öffnen',
       retry: 'Erneut versuchen',
       unavailable: 'Der Screenshot-Kurzbefehl ist nicht verfügbar. Versuchen Sie es erneut oder schalten Sie ihn aus.',
@@ -1789,14 +1836,14 @@ export const deOverrides = {
     quickEntry: {
       enabledTitle: 'Schnelleingabe',
       enabledDesc:
-        'Öffnen Sie mit einem globalen Tastaturkürzel von überall einen kleinen Eingabebereich und senden Sie einen Prompt, ohne Hermes zu öffnen.',
+        'Öffnen Sie mit einem globalen Tastaturkürzel von überall einen kleinen Eingabebereich und senden Sie einen Prompt, ohne Kouri Harness zu öffnen.',
       shortcutTitle: 'Tastaturkürzel der Schnelleingabe',
       shortcutDesc: 'Benötigt mindestens eine Zusatztaste, z. B. CommandOrControl+Shift+Leertaste.',
       active: 'Das Tastaturkürzel ist aktiv.',
       takenBy: 'Eine andere App verwendet dieses Tastaturkürzel bereits — wählen Sie ein anderes.',
       invalidShortcut: 'Kein gültiges Tastaturkürzel. Fügen Sie mindestens eine Zusatztaste hinzu.',
-      ask: 'Hermes fragen…',
-      disconnected: 'Nicht verbunden – öffne Hermes zum erneuten Verbinden',
+      ask: 'Kouri Harness fragen…',
+      disconnected: 'Nicht verbunden – öffne Kouri Harness zum erneuten Verbinden',
       sendTo: 'Senden an',
       targetSession: 'Zielsitzung',
       currentChat: 'Aktueller Chat',
@@ -1811,7 +1858,7 @@ export const deOverrides = {
       windowRemove: 'Fenster entfernen',
       windowCaptureFailed: 'Dieses Fenster ist geschlossen oder konnte nicht aufgenommen werden. Nichts wurde angehängt.',
       windowExpired: 'Diese Fensterliste ist veraltet. Suchen Sie erneut.',
-      windowPermission: 'Erlauben Sie Hermes die Bildschirmaufnahme, um das Fenster einer anderen App aufzunehmen.',
+      windowPermission: 'Erlauben Sie Kouri Harness die Bildschirmaufnahme, um das Fenster einer anderen App aufzunehmen.',
       windowOwnerUnavailable: 'Die zugehörige App konnte nicht ermittelt werden. Versuche es mit einem Fenster einer anderen App.',
       windowX11FrameUnavailable: 'X11-Fensterrahmen nicht überprüfbar. Verwende einen Fenstermanager mit eigenem Rahmen pro Fenster oder sende nur Text.',
       windowX11Unavailable: 'Fenster können nicht aufgelistet werden. Prüfe, ob X11 oder XWayland läuft und xprop und xwininfo installiert sind.',
@@ -1841,7 +1888,7 @@ export const deOverrides = {
     connections: {
       title: 'Registrierte Gateways',
       intro:
-        'Verwalten Sie dieses Gerät und jedes Hermes Gateway, das es über Remote-, SSH- oder Cloud-Verbindungen erreichen kann.',
+        'Verwalten Sie dieses Gerät und jedes Kouri Harness Gateway, das es über Remote-, SSH- oder Cloud-Verbindungen erreichen kann.',
       stagedNote:
         'Jedes Gateway bleibt verbunden. Profile, Chats, Nachrichten und Cron-Jobs bleiben bei ihrem Gateway, und Sessions kann alle gleichzeitig anzeigen.',
       launchModeTitle: 'Beim Start zu Sessions auf dem zuletzt verwendeten Gateway zurückkehren',
@@ -1868,10 +1915,10 @@ export const deOverrides = {
       updateAllRunning: 'Alle Instanzen werden aktualisiert…',
       updateAllDone: 'Updates versendet',
       updateAllFailed: 'Update-Verteilung fehlgeschlagen',
-      updateAllConfirmTitle: 'Hermes überall aktualisieren?',
+      updateAllConfirmTitle: 'Kouri Harness überall aktualisieren?',
       updateAllConfirmDesc:
-        'Hermes wird auf jedem dieser Systeme aktualisiert und neu gestartet. Laufende Turns stoppen, bis es wieder da ist.',
-      updateSkippedCloud: 'Wird von Hermes Cloud verwaltet',
+        'Kouri Harness wird auf jedem dieser Systeme aktualisiert und neu gestartet. Laufende Turns stoppen, bis es wieder da ist.',
+      updateSkippedCloud: 'Wird von Kouri Harness Cloud verwaltet',
       updateSkippedTargetChanged: 'Nicht aktualisiert: Die Verbindung zeigt jetzt auf eine andere Adresse als die bestätigte',
       updateUpToDate: 'Aktuell',
       updateAvailableShort: 'Update verfügbar',
@@ -1879,12 +1926,12 @@ export const deOverrides = {
       updateAllUnknown: 'Konnte nicht geprüft werden, bleibt unverändert',
       kindLocal: 'Lokal',
       kindRemote: 'Remote-Gateway',
-      kindCloud: 'Hermes Cloud',
+      kindCloud: 'Kouri Harness Cloud',
       kindSsh: 'SSH',
-      kindLocalDesc: 'Die Hermes-Laufzeitumgebung, die von dieser App verwaltet wird.',
-      kindRemoteDesc: 'Ein Hermes Gateway, das über HTTP(S) erreichbar ist – LAN, Tailscale oder das Internet.',
-      kindCloudDesc: 'Eine Hermes-Cloud-Maschine, die nach der Anmeldung automatisch gespeichert wird.',
-      kindSshDesc: 'Eine Hermes-Installation, die über SSH erreicht wird.',
+      kindLocalDesc: 'Die Kouri Harness-Laufzeitumgebung, die von dieser App verwaltet wird.',
+      kindRemoteDesc: 'Ein Kouri Harness Gateway, das über HTTP(S) erreichbar ist – LAN, Tailscale oder das Internet.',
+      kindCloudDesc: 'Eine Kouri Harness-Cloud-Maschine, die nach der Anmeldung automatisch gespeichert wird.',
+      kindSshDesc: 'Eine Kouri Harness-Installation, die über SSH erreicht wird.',
       labelTitle: 'Name',
       labelDesc:
         'Pflichtfeld. Wird überall angezeigt, wo diese Instanz erscheint; muss eindeutig sein (z. B. „Homelab“, „Arbeitslaptop“).',
@@ -1893,7 +1940,7 @@ export const deOverrides = {
       sshHostTitle: 'SSH-Host',
       headersTitle: 'Zusätzliche Gateway-Header',
       headersDesc:
-        'Wird mit jeder HTTP- und WebSocket-Anfrage an dieses Gateway gesendet – für Zugriffs-Proxys wie Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Werte werden verschlüsselt gespeichert. Header, die Hermes verwaltet (Authorization, Cookie, Host…), werden ignoriert.',
+        'Wird mit jeder HTTP- und WebSocket-Anfrage an dieses Gateway gesendet – für Zugriffs-Proxys wie Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Werte werden verschlüsselt gespeichert. Header, die Kouri Harness verwaltet (Authorization, Cookie, Host…), werden ignoriert.',
       headerValuePlaceholder: 'Wert',
       headerValueSaved: 'Gespeichert – leer lassen, um zu behalten',
       headerAdd: 'Header hinzufügen',
@@ -1904,7 +1951,7 @@ export const deOverrides = {
       sameBackendHint: (label: string) => `Gleiches Backend wie „${label}“`,
       localAddHint: 'Lokal ist nicht verfügbar: Die verwaltete lokale Verbindung existiert bereits (es gibt nur eine).',
       cloudAddHint:
-        'Tipp: Die Anmeldung unter Hermes Cloud oben fügt Ihre Maschinen automatisch hinzu – verwenden Sie dieses Formular nur, um eine bekannte Maschinen-URL manuell zu registrieren.',
+        'Tipp: Die Anmeldung unter Kouri Harness Cloud oben fügt Ihre Maschinen automatisch hinzu – verwenden Sie dieses Formular nur, um eine bekannte Maschinen-URL manuell zu registrieren.',
       save: 'Verbindung speichern',
       saving: 'Wird gespeichert…',
       cancel: 'Abbrechen',
@@ -1935,23 +1982,23 @@ export const deOverrides = {
       title: 'Gateway-Verbindung',
       envOverride: 'ENV-Überschreibung',
       intro:
-        'Standardmäßig lokal. Verwenden Sie Remote, wenn diese App ein Hermes-Backend an einem anderen Ort steuern soll. Gateway-Verbindungen gelten pro Gerät; Profile werden von den Gateways ermittelt, mit denen Sie sich verbinden.',
+        'Standardmäßig lokal. Verwenden Sie Remote, wenn diese App ein Kouri Harness-Backend an einem anderen Ort steuern soll. Gateway-Verbindungen gelten pro Gerät; Profile werden von den Gateways ermittelt, mit denen Sie sich verbinden.',
       envOverrideTitle: 'Umgebungsvariablen steuern diese Desktop-Session.',
       envOverrideDesc:
         'Entfernen Sie HERMES_DESKTOP_REMOTE_URL und HERMES_DESKTOP_REMOTE_TOKEN, um die unten gespeicherte Einstellung zu verwenden.',
       modeTitle: 'Verbindungsmodus',
       localTitle: 'Lokales Gateway',
-      localDesc: 'Startet ein privates Hermes-Backend auf localhost. Das ist der Standard und funktioniert offline.',
+      localDesc: 'Startet ein privates Kouri Harness-Backend auf localhost. Das ist der Standard und funktioniert offline.',
       remoteTitle: 'Remote-Gateway',
-      remoteDesc: 'Verbindet diese Desktop-Shell mit einem entfernten Hermes-Backend.',
+      remoteDesc: 'Verbindet diese Desktop-Shell mit einem entfernten Kouri Harness-Backend.',
       remoteAuthHint:
         'Gehostete Gateways verwenden OAuth oder Benutzername und Passwort; selbst gehostete können ein Session-Token verwenden.',
-      cloudTitle: 'Hermes Cloud',
+      cloudTitle: 'Kouri Harness Cloud',
       cloudDesc:
-        'Melden Sie sich einmal bei Hermes Cloud an und wählen Sie aus den Agents in Ihrem Konto – ohne eine URL einzufügen.',
+        'Melden Sie sich einmal bei Kouri Harness Cloud an und wählen Sie aus den Agents in Ihrem Konto – ohne eine URL einzufügen.',
       ...deCloudSignIn,
       cloudConnectFailed: 'Keine Verbindung zu diesem Agent möglich',
-      cloudSignInFailed: 'Anmeldung bei Hermes Cloud fehlgeschlagen',
+      cloudSignInFailed: 'Anmeldung bei Kouri Harness Cloud fehlgeschlagen',
       remoteUrlTitle: 'Remote-URL',
       remoteUrlDesc: 'Basis-URL für das Remote-Dashboard-Backend. Pfad-Präfixe werden unterstützt, z. B. /hermes.',
       probing: 'Authentifizierungsmethode dieses Gateways wird geprüft…',
@@ -2002,9 +2049,9 @@ export const deOverrides = {
       restartingTitle: 'Gateway-Verbindung wird neu gestartet',
       savedTitle: 'Gateway-Einstellungen gespeichert',
       restartingMessage:
-        'Hermes Desktop stellt mit den gespeicherten Einstellungen die Verbindung wieder her — die Shell bleibt offen.',
+        'Kouri Harness Desktop stellt mit den gespeicherten Einstellungen die Verbindung wieder her — die Shell bleibt offen.',
       savedMessage: 'Für den nächsten Neustart gespeichert.',
-      connectedTo: (baseUrl, version) => `Verbunden mit ${baseUrl}${version ? ` · Hermes ${version}` : ''}`,
+      connectedTo: (baseUrl, version) => `Verbunden mit ${baseUrl}${version ? ` · Kouri Harness ${version}` : ''}`,
       reachableTitle: 'Remote-Gateway erreichbar',
       signedOutTitle: 'Abgemeldet',
       signOutUnconfirmed: 'Lokal abgemeldet. Die Abmeldung auf dem entfernten Rechner wurde nicht bestätigt.',
@@ -2017,7 +2064,7 @@ export const deOverrides = {
       saveFailed: 'Gateway-Einstellungen konnten nicht gespeichert werden',
       sshTitle: 'Über SSH verbinden',
       sshDesc:
-        'Hermes wird per SSH auf dem Remote-Gerät gestartet und in diese App getunnelt – Sie müssen nichts selbst starten oder freigeben. Erfordert funktionierenden, schlüsselbasierten SSH-Zugriff auf den Host.',
+        'Kouri Harness wird per SSH auf dem Remote-Gerät gestartet und in diese App getunnelt – Sie müssen nichts selbst starten oder freigeben. Erfordert funktionierenden, schlüsselbasierten SSH-Zugriff auf den Host.',
       sshTrustHint: 'Der erste präsentierte Host-Key wird vertraut und gepinnt; spätere Änderungen schlagen fehl.',
       sshHostTitle: 'Host',
       sshHostDesc: 'user@host oder ein Host-Alias aus ~/.ssh/config.',
@@ -2032,29 +2079,62 @@ export const deOverrides = {
       sshPortDesc: 'Leer = 22 oder der Port aus ~/.ssh/config.',
       sshKeyTitle: 'Identitätsdatei',
       sshKeyDesc: 'Pfad zum privaten Schlüssel. Leer = ssh-agent oder ~/.ssh/config.',
-      sshHermesPathTitle: 'Hermes-Pfad (optional)',
-      sshHermesPathDesc: 'Vollständiger Pfad zum Remote-Hermes-Binary. Leer = automatisch erkennen.',
+      sshHermesPathTitle: 'Kouri Harness-Pfad (optional)',
+      sshHermesPathDesc: 'Vollständiger Pfad zum Remote-Kouri Harness-Binary. Leer = automatisch erkennen.',
       sshHermesPathPlaceholder: 'automatisch erkennen',
       sshTestConnection: 'SSH testen',
       sshConnect: 'Verbinden',
       sshButtonsHint: 'Speichern wird beim nächsten Start angewendet. Verbinden verbindet sofort neu.',
-      sshReachable: (host, platform) => `Erreichbar: ${host} (${platform}) — Hermes gefunden`,
+      sshReachable: (host, platform) => `Erreichbar: ${host} (${platform}) — Kouri Harness gefunden`,
       sshIncompleteHost: 'Geben Sie einen SSH-Host ein, bevor Sie sich verbinden.',
       sshErrUnreachable: 'Dieser Host ist über SSH nicht erreichbar. Prüfen Sie Host, Port und Ihr Netzwerk.',
       sshErrAuth:
-        'SSH-Authentifizierung fehlgeschlagen. Laden Sie Ihren Schlüssel in den ssh-agent (ssh-add) oder setzen Sie eine IdentityFile in ~/.ssh/config – Hermes führt ssh nicht interaktiv aus.',
+        'SSH-Authentifizierung fehlgeschlagen. Laden Sie Ihren Schlüssel in den ssh-agent (ssh-add) oder setzen Sie eine IdentityFile in ~/.ssh/config – Kouri Harness führt ssh nicht interaktiv aus.',
       sshErrHostKey:
         'Der Host-Key hat sich seit Ihrer letzten Verbindung GEÄNDERT. Prüfen Sie, ob das erwartet ist, führen Sie dann ssh-keygen -R <host> aus und verbinden Sie sich erneut.',
       sshErrNotInstalled:
-        'Hermes ist auf dem Remote-Host nicht installiert. Installieren Sie es dort (curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh) oder legen Sie den Hermes-Pfad fest.',
+        'Kouri Harness ist auf dem Remote-Host nicht installiert. Installieren Sie es dort (curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh) oder legen Sie den Kouri Harness-Pfad fest.',
       sshErrPlatform:
-        'Nicht unterstützte Remote-Plattform. Der Desktop-SSH-Modus von Hermes unterstützt Linux-, macOS- und Windows-Remote-Hosts.',
+        'Nicht unterstützte Remote-Plattform. Der Desktop-SSH-Modus von Kouri Harness unterstützt Linux-, macOS- und Windows-Remote-Hosts.',
       sshRetryPaused: (seconds: number) => `Erneuter Versuch für ${seconds} Sek. pausiert.`,
       sshErrTimeout: 'SSH-Verbindung ist ausgelaufen. Der Host ist möglicherweise nicht erreichbar oder schläft.',
-      sshErrUpdateRequired: 'Aktualisieren Sie Hermes auf dem Remote-Host, bevor Sie sich mit Desktop-SSH verbinden.',
+      sshErrUpdateRequired: 'Aktualisieren Sie Kouri Harness auf dem Remote-Host, bevor Sie sich mit Desktop-SSH verbinden.',
       sshErrInteractiveAuth:
-        'Tailscale SSH erfordert eine interaktive Browser-Prüfung. Führen Sie im Terminal `ssh <host> true` aus, schließen Sie die Prüfung ab und versuchen Sie es erneut – Hermes führt SSH nicht interaktiv aus.',
-      sshErrUnknown: 'SSH-Verbindung fehlgeschlagen.'
+        'Tailscale SSH erfordert eine interaktive Browser-Prüfung. Führen Sie im Terminal `ssh <host> true` aus, schließen Sie die Prüfung ab und versuchen Sie es erneut – Kouri Harness führt SSH nicht interaktiv aus.',
+      sshErrUnknown: 'SSH-Verbindung fehlgeschlagen.',
+      cloudSignInTitle: 'Kouri Harness Cloud',
+      cloudSignIn: 'Bei Kouri Harness Cloud anmelden',
+      cloudSignedIn: 'Bei Kouri Harness Cloud angemeldet',
+      cloudNeedsSignIn: 'Melden Sie sich bei Kouri Harness Cloud an, um die Agents in Ihrem Konto zu finden.',
+      cloudSignedInDesc:
+        'Sie sind angemeldet. Wählen Sie unten einen Agent; die Session wird automatisch aktualisiert.',
+      cloudAgentsTitle: 'Ihre Agents',
+      cloudOrgPickerTitle: 'Organisation auswählen',
+      cloudOrgSelect: 'Auswählen',
+      cloudOrgChange: 'Organisation ändern',
+      cloudOrgRole: role => `Rolle: ${role}`,
+      cloudLoadingAgents: 'Ihre Agents werden geladen…',
+      cloudNoAgents: {
+        before: 'Keine Agents in diesem Konto gefunden. Legen Sie einen im ',
+        linkText: 'Nous-Portal',
+        after: ' an und aktualisieren Sie dann.'
+      },
+      cloudRefresh: 'Aktualisieren',
+      cloudConnect: 'Verbinden',
+      cloudSavedTitle: 'Gespeicherte Cloud-Gateways',
+      cloudSavedDesc:
+        'Verwenden Sie ein gespeichertes Gateway, ohne Ihren Standard zu ändern. Melden Sie sich unten an, um Instanzen hinzuzufügen. Namen und Anmeldung verwalten Sie in der Liste der gespeicherten Verbindungen.',
+      cloudUseSaved: 'Gateway verwenden',
+      cloudActive: 'In diesem Fenster aktiv',
+      cloudConnecting: 'Verbindung wird hergestellt…',
+      cloudDiscoverFailed: 'Ihre Kouri Harness-Cloud-Agents konnten nicht geladen werden',
+      cloudSignedOutTitle: 'Von Kouri Harness Cloud abgemeldet',
+      cloudSignedOutMessage: 'Die Kouri Harness-Cloud-Session wurde geleert.',
+      cloudConnectedTitle: 'Verbunden',
+      cloudConnectedPill: 'Verbunden',
+      cloudConnectedTo: name => `Mit ${name} verbunden.`,
+      cloudAgentProvisioning: 'Provisionierung…',
+      cloudStatusLabel: status => `Status: ${status}`
     },
     keys: {
       loading: 'API-Schlüssel und Anmeldedaten werden geladen…',
@@ -2062,7 +2142,7 @@ export const deOverrides = {
       empty: 'In dieser Kategorie ist noch nichts konfiguriert.',
       customTitle: 'Eigene Schlüssel',
       customHint:
-        'Umgebungsvariablen in der .env, die Hermes nicht selbst definiert. Nutze sie für Skills, Skripte, MCP-Server oder eigene Tools.',
+        'Umgebungsvariablen in der .env, die Kouri Harness nicht selbst definiert. Nutze sie für Skills, Skripte, MCP-Server oder eigene Tools.',
       addCustomKey: 'Eigenen Schlüssel hinzufügen',
       customKeyName: 'Variablenname',
       customKeyNamePlaceholder: 'z. B. MY_SERVICE_API_KEY',
@@ -2113,7 +2193,7 @@ export const deOverrides = {
       noOutput: 'Noch keine Ausgabe.',
       deepLinkTitle: 'MCP-Server hinzufügen?',
       deepLinkDescription:
-        'Ein Link möchte diesen MCP-Server zu Hermes hinzufügen. Prüfen Sie die genaue Konfiguration unten – sie stammt vom Link, nicht von Hermes.',
+        'Ein Link möchte diesen MCP-Server zu Kouri Harness hinzufügen. Prüfen Sie die genaue Konfiguration unten – sie stammt vom Link, nicht von Kouri Harness.',
       deepLinkStdioWarning:
         'Dieser Server führt mit dem unten angezeigten Befehl einen lokalen Prozess auf Ihrem Rechner aus. Fahren Sie nur fort, wenn Sie seiner Quelle vertrauen.',
       deepLinkConfirm: 'Server hinzufügen',
@@ -2125,7 +2205,10 @@ export const deOverrides = {
       deepLinkErrorConfig: 'Die Config des Links ist kein gültiges base64-kodiertes JSON.',
       deepLinkErrorShape: 'Die Config muss ein JSON-Objekt mit einem String-Feld `url` oder `command` sein.',
       deepLinkErrorUrl: 'Nur http:// und https:// Server-URLs sind erlaubt.',
-      deepLinkErrorTooLarge: 'Die Config-Payload überschreitet das 32-KB-Limit.'
+      deepLinkErrorTooLarge: 'Die Config-Payload überschreitet das 32-KB-Limit.',
+      catalogLoading: 'MCP-Katalog wird geladen…',
+      catalogInstallFailed: name => `${name} konnte nicht installiert werden`,
+      catalogEnvRequired: 'Füllen Sie die erforderlichen Werte aus, bevor Sie installieren.'
     },
     model: deModelSettings,
     localModels: deLocalModels,
@@ -2234,7 +2317,7 @@ export const deOverrides = {
       keepGoingOnCredits: {
         title: 'Mit Credits weitermachen',
         description:
-          'Nutzt Ihre Credits, wenn die enthaltene Nutzung aufgebraucht ist. Aus: Hermes wartet auf das Zurücksetzen.',
+          'Nutzt Ihre Credits, wenn die enthaltene Nutzung aufgebraucht ist. Aus: Kouri Harness wartet auf das Zurücksetzen.',
         approveInBrowser:
           'Bestätige Remote Spending im Browser, um das zu ändern. Es wird übernommen, sobald du bestätigst.',
         openAgain: 'Erneut öffnen',
@@ -2373,7 +2456,7 @@ export const deOverrides = {
         cliBillingDisabled: {
           title: 'Remote-Ausgaben sind deaktiviert',
           message:
-            'Remote-Ausgaben sind für dieses Konto deaktiviert – ein Abrechnungsadministrator kann sie auf der Hermes-Agent-Seite des Portals aktivieren.'
+            'Remote-Ausgaben sind für dieses Konto deaktiviert – ein Abrechnungsadministrator kann sie auf der Kouri Harness-Agent-Seite des Portals aktivieren.'
         },
         roleRequired: {
           title: 'Administratorrolle erforderlich',
@@ -2442,7 +2525,7 @@ export const deOverrides = {
       connectAccount: 'Ein Konto verbinden',
       haveApiKey: 'Haben Sie stattdessen einen API-Key?',
       intro:
-        'Melden Sie sich mit einem Abo an – kein API-Key zum Kopieren. Hermes übernimmt die Browser-Anmeldung für Sie, direkt hier in der App.',
+        'Melden Sie sich mit einem Abo an – kein API-Key zum Kopieren. Kouri Harness übernimmt die Browser-Anmeldung für Sie, direkt hier in der App.',
       connected: 'Verbunden',
       collapse: 'Einklappen',
       connectAnother: 'Weiteren Provider verbinden',
@@ -2465,7 +2548,7 @@ export const deOverrides = {
       signOutLocal: 'Auf diesem Gerät abmelden',
       disconnectAccount: 'Konto trennen',
       signOutConfirm: 'Andere mit diesem Konto angemeldete Geräte bleiben verbunden.',
-      disconnectConfirm: 'Dadurch wird der Zugriff von Hermes beim Anbieter widerrufen und die Anmeldedaten auf diesem Gerät werden entfernt.',
+      disconnectConfirm: 'Dadurch wird der Zugriff von Kouri Harness beim Anbieter widerrufen und die Anmeldedaten auf diesem Gerät werden entfernt.',
       failedRemove: provider => `${provider} konnte nicht entfernt werden`,
       noProviderKeys: 'Keine Provider-API-Keys verfügbar.',
       searchKeys: 'Provider suchen…',
@@ -2473,7 +2556,7 @@ export const deOverrides = {
       localEndpoint: {
         title: 'Lokaler / eigener Endpoint',
         description:
-          'Verbinden Sie Hermes mit einem beliebigen OpenAI-kompatiblen Endpunkt (Zyphra, vLLM, llama.cpp, Ollama usw.).'
+          'Verbinden Sie Kouri Harness mit einem beliebigen OpenAI-kompatiblen Endpunkt (Zyphra, vLLM, llama.cpp, Ollama usw.).'
       },
       loading: 'Provider werden geladen…'
     },
@@ -2513,12 +2596,12 @@ export const deOverrides = {
     },
     backup: {
       sourceChanged: 'Die Quelladresse hat sich geändert oder konnte nicht geprüft werden. Beginne von vorn, um die Quelle vor der Übertragung zu bestätigen.',
-      allowAccessTitle: 'Zugriff auf deine Hermes-Cloud-Maschinen erlauben',
-      allowAccessHelp: 'Du bist bei Nous Portal angemeldet. Erlaube diesem Hermes einmal, deine Hermes-Cloud-Maschinen zu öffnen, dann erscheinen sie hier.',
-      allowAccess: 'Zugriff auf deine Hermes-Cloud-Maschinen erlauben',
+      allowAccessTitle: 'Zugriff auf deine Kouri Harness-Cloud-Maschinen erlauben',
+      allowAccessHelp: 'Du bist bei Nous Portal angemeldet. Erlaube diesem Kouri Harness einmal, deine Kouri Harness-Cloud-Maschinen zu öffnen, dann erscheinen sie hier.',
+      allowAccess: 'Zugriff auf deine Kouri Harness-Cloud-Maschinen erlauben',
       machinesNotListed: 'Deine Cloud-Maschinen konnten noch nicht aufgelistet werden.',
       newAgentTitle: 'Neue Cloud-Maschine',
-      pitchTitle: 'Warum zu Hermes Cloud wechseln?',
+      pitchTitle: 'Warum zu Kouri Harness Cloud wechseln?',
       pitchPoints: [
         'Immer an: Deine Agenten arbeiten, antworten und führen Routinen aus, auch wenn dieser Computer schläft oder aus ist.',
         'Nahtlos in der Mobile-App: Chatte mit denselben Agenten samt Verlauf auf deinem Handy.',
@@ -2633,16 +2716,16 @@ export const deOverrides = {
         needsSetupConfirmAction: 'Trotzdem auswählen',
         unavailableTitle: 'Terminalbefehle sind nicht verfügbar',
         unavailableMessage: backend =>
-          `Hermes kann gerade keine Shell-Befehle ausführen: ${backend} ist nicht bereit. Wechseln Sie zu Lokal oder schließen Sie die Einrichtung von ${backend} ab und versuchen Sie es erneut.`,
+          `Kouri Harness kann gerade keine Shell-Befehle ausführen: ${backend} ist nicht bereit. Wechseln Sie zu Lokal oder schließen Sie die Einrichtung von ${backend} ab und versuchen Sie es erneut.`,
         openBackendSettings: 'Terminal-Einstellungen öffnen',
         useLocal: 'Lokal verwenden',
         switchedToLocal: 'Terminalbefehle laufen jetzt lokal. Gilt für neue Sessions.'
       },
       browserRealProfile: {
         unavailable:
-          'Nicht verfügbar: Auf dem Rechner, auf dem Hermes läuft, ist weder Chrome, Edge, Brave noch Chromium als Standardbrowser eingestellt, daher gibt es kein Profil zum Kopieren. Cloud-Agenten haben nie eines.',
+          'Nicht verfügbar: Auf dem Rechner, auf dem Kouri Harness läuft, ist weder Chrome, Edge, Brave noch Chromium als Standardbrowser eingestellt, daher gibt es kein Profil zum Kopieren. Cloud-Agenten haben nie eines.',
         unavailableNoProfile:
-          'Noch nicht verfügbar: Der Standardbrowser auf dem Rechner, auf dem Hermes läuft, wurde noch nie geöffnet und hat daher kein Profil zum Kopieren. Öffnen Sie ihn einmal, um eines anzulegen, und kommen Sie dann zurück.',
+          'Noch nicht verfügbar: Der Standardbrowser auf dem Rechner, auf dem Kouri Harness läuft, wurde noch nie geöffnet und hat daher kein Profil zum Kopieren. Öffnen Sie ihn einmal, um eines anzulegen, und kommen Sie dann zurück.',
         label: 'Mein echtes Browser-Profil verwenden',
         description:
           'Kopiert die Anmeldungen und Cookies Ihres Standardbrowsers in einen verwalteten Schnappschuss, mit dem der Agent browst, und meldet auch den In-App-Browser damit an. Ihr Live-Profil wird nie direkt geöffnet. Gilt für neue Sessions.',
@@ -2661,7 +2744,7 @@ export const deOverrides = {
         signinsFailed: 'Anmeldungen konnten nicht in den In-App-Browser importiert werden',
         prompt: {
           title: 'Auf Ihren Websites angemeldet bleiben',
-          body: 'Lassen Sie Hermes mit einem Schnappschuss Ihres Standard-Browserprofils browsen, damit Websites bereits angemeldet öffnen, für den Agenten und im In-App-Browser.',
+          body: 'Lassen Sie Kouri Harness mit einem Schnappschuss Ihres Standard-Browserprofils browsen, damit Websites bereits angemeldet öffnen, für den Agenten und im In-App-Browser.',
           bulletSnapshot: 'Cookies und Anmeldungen werden in einen verwalteten Schnappschuss kopiert.',
           bulletLiveProfile: 'Ihr Live-Browserprofil wird nie direkt geöffnet.',
           bulletLocal: 'Nichts verlässt diesen Computer.',
@@ -2669,6 +2752,105 @@ export const deOverrides = {
           notNow: 'Jetzt nicht',
           enable: 'Mein Profil verwenden'
         }
+      }
+    },
+    sandboxProfiles: {
+      title: 'Befehlssandbox-Profile',
+      activeTitle: 'Aktives Profil',
+      activeDesc:
+        'Jeder Befehl außer Vollzugriff läuft im aktiven Profil. Das Profil wird pro Befehl gelesen, daher gilt ein Wechsel ab dem nächsten Befehl ohne Neustart der Sitzung.',
+      profileName: 'Profilname',
+      addProfile: 'Profil hinzufügen',
+      deleteProfile: 'Profil löschen',
+      readDirectories: 'Leseverzeichnisse',
+      readDirectoriesDesc: 'Zusätzliche Pfade, die dieses Profil lesen darf, einer pro Zeile.',
+      writeDirectories: 'Schreibverzeichnisse',
+      writeDirectoriesDesc: 'Zusätzliche Pfade, die dieses Profil schreiben darf, einer pro Zeile.',
+      pathsPlaceholder: 'Ein Pfad pro Zeile',
+      presets: {
+        readOnly: {
+          title: 'Nur lesen',
+          description: 'Liest den Arbeitsbereich. Jedes Schreiben bleibt gesperrt, ebenso das Netzwerk.'
+        },
+        workspaceWrite: {
+          title: 'Arbeitsbereich beschreibbar',
+          description: 'Liest und schreibt den Arbeitsbereich. Das Netzwerk bleibt gesperrt.'
+        },
+        workspaceExec: {
+          title: 'Arbeitsbereich ausführbar',
+          description: 'Liest, schreibt und führt Befehle im Arbeitsbereich aus. Das Netzwerk bleibt gesperrt.'
+        },
+        fullAccess: {
+          title: 'Vollzugriff',
+          description: 'Führt Befehle außerhalb von sandctl ohne Einschränkung aus.'
+        },
+        custom: {
+          title: 'Benutzerdefiniert',
+          description: 'Liest und schreibt nur die aufgeführten Pfade, plus die sandctl-Überschreibungen unten.'
+        }
+      },
+      fullAccess: {
+        title: 'Vollzugriff aktivieren?',
+        description:
+          'Vollzugriff führt Befehle auf diesem Rechner ohne sandctl-Einschränkung aus. Fahre nur fort, wenn du allem vertraust, was der Agent ausführt.',
+        confirmLabel: 'Vollzugriff aktivieren',
+        cancelLabel: 'Sandbox behalten'
+      },
+      widen: {
+        title: 'Sandbox erweitern?',
+        description:
+          'Diese Änderung lässt Befehle weiter reichen als das Preset erlaubt: Netzwerk, Syscall-Filter oder Secret-Injektion werden großzügiger.',
+        confirmLabel: 'Erweitern',
+        cancelLabel: 'Abbrechen'
+      },
+      policy: {
+        title: 'sandctl-Richtlinien-Überschreibungen',
+        subtitle: 'Gilt zusätzlich zum Preset. Leer gelassene Felder behalten den Preset-Wert.',
+        isolation: 'Isolationsstufe',
+        inheritGlobal: 'Global erben',
+        l1: 'L1 — Prozessgrenze',
+        l2: 'L2 — gVisor',
+        l3: 'L3 — Kata-VM',
+        syscall: 'Syscall-Filter',
+        inherit: 'Preset erben',
+        none: 'Keiner (ungefiltert)',
+        platformDefault: 'Plattformstandard',
+        restricted: 'Eingeschränkt',
+        strict: 'Streng',
+        networkMode: 'Netzwerkmodus',
+        networkModeDefault: 'Preset erben',
+        networkModeAllowlist: 'Positivliste',
+        networkModeDenylist: 'Sperrliste',
+        networkDefault: 'Netzwerk-Standardaktion',
+        networkDefaultDefault: 'Preset erben',
+        deny: 'Verweigern',
+        allow: 'Erlauben',
+        allowedHosts: 'Erlaubte Hosts',
+        allowedHostsDesc: 'Hostnamen, die dieses Profil erreichen darf, einer pro Zeile. Ergänzt nur das Preset.',
+        allowedHostsPlaceholder: 'api.example.com:443',
+        allowedCidrs: 'Erlaubte CIDRs',
+        allowedCidrsDesc: 'CIDR-Bereiche, die dieses Profil erreichen darf, einer pro Zeile. Ergänzt nur das Preset.',
+        allowedCidrsPlaceholder: '10.0.0.0/8:443',
+        blockedTargets: 'Blockierte Ziele',
+        blockedTargetsDesc: 'Hostnamen oder CIDRs, die verweigert werden, einer pro Zeile.',
+        blockedTargetsPlaceholder: '169.254.0.0/16',
+        fsMode: 'Dateisystemmodus',
+        fsModeDefault: 'Preset erben',
+        allowlist: 'Positivliste',
+        denylist: 'Sperrliste',
+        cpu: 'CPU-Limit',
+        memory: 'Speicherlimit',
+        pids: 'Prozesslimit',
+        wallTime: 'Laufzeitlimit',
+        noNewPrivs: 'Rechteausweitung blockieren',
+        noNewPrivsDesc: 'Setzt no_new_privs, damit ein Befehl über setuid-Binaries keine Rechte gewinnen kann.',
+        injectSecrets: 'Secrets injizieren',
+        injectSecretsDesc: 'Übergibt Secret-Werte in die Sandbox-Umgebung. Weiter als das Preset.',
+        proxySecrets: 'Secrets über Proxy',
+        proxySecretsDesc: 'Hält Secrets aus der Sandbox heraus und injiziert sie stattdessen am Egress-Proxy.',
+        allowedSecrets: 'Erlaubte Secrets',
+        allowedSecretsDesc: 'Secret-Namen, die dieses Profil nutzen darf, einer pro Zeile.',
+        allowedSecretsPlaceholder: 'OPENAI_API_KEY'
       }
     }
   },
@@ -2752,7 +2934,7 @@ export const deOverrides = {
       halfDesktopHint: 'diese App, gleich für jedes Profil',
       halfAgent: 'Agent',
       halfAgentIn: profile => `Agent in ${profile}`,
-      defaultProfile: 'Hermes (Standard)',
+      defaultProfile: 'Kouri Harness (Standard)',
       kindAgent: 'Agent',
       kindDesktop: 'Desktop',
       kindBoth: 'Agent + Desktop',
@@ -2773,18 +2955,18 @@ export const deOverrides = {
       loadFailed: 'Agent-Plugins konnten nicht geladen werden',
       toggleFailed: name => `${name} konnte nicht umgeschaltet werden`,
       restartRequired: 'Neustart erforderlich',
-      restartRequiredTip: 'Starten Sie Hermes neu, damit dieses Plugin wirksam wird.',
-      restartRequiredToast: (name: string) => `${name} ist aktiviert. Starten Sie Hermes neu, damit es wirksam wird.`,
+      restartRequiredTip: 'Starten Sie Kouri Harness neu, damit dieses Plugin wirksam wird.',
+      restartRequiredToast: (name: string) => `${name} ist aktiviert. Starten Sie Kouri Harness neu, damit es wirksam wird.`,
       restartRequiredBanner: (count: number, names: string) =>
         count === 1
-          ? `${names} erfordert einen Neustart von Hermes, um wirksam zu werden.`
-          : `${count} Plugins erfordern einen Neustart von Hermes, um wirksam zu werden: ${names}.`,
+          ? `${names} erfordert einen Neustart von Kouri Harness, um wirksam zu werden.`
+          : `${count} Plugins erfordern einen Neustart von Kouri Harness, um wirksam zu werden: ${names}.`,
       toolsetOn: (name: string, profile: string) => `${name}-Agent-Tools für ${profile} aktiviert`,
       toolsetOff: (name: string, profile: string) => `${name}-Agent-Tools für ${profile} deaktiviert`,
       toolsetToggleFailed: (name: string) =>
         `Die ${name}-Agent-Tools konnten nicht umgeschaltet werden; das Desktop-Panel bleibt unverändert`,
       legacyBackend:
-        'Dieses Backend ist älter als schlüsseladressierte Plugin-Schalter — aktualisieren Sie Hermes, um es hier zu verwalten.',
+        'Dieses Backend ist älter als schlüsseladressierte Plugin-Schalter — aktualisieren Sie Kouri Harness, um es hier zu verwalten.',
       portableBadge: 'tragbar',
       serverStates: {
         connected: 'verbunden',
@@ -2798,7 +2980,7 @@ export const deOverrides = {
         unknown: 'Status unbekannt'
       },
       alreadyInstalled: name => `${name} ist in diesem Profil bereits installiert.`,
-      catalogProvenance: sha => `Aus dem Hermes-Katalog installiert${sha ? ` am Pin ${sha}` : ''}.`,
+      catalogProvenance: sha => `Aus dem Kouri Harness-Katalog installiert${sha ? ` am Pin ${sha}` : ''}.`,
       pinnedProvenance: sha =>
         `An Commit ${sha} gepinnt. Updates werden abgelehnt, bis es mit einem neuen Pin neu installiert wird.`,
       pinnedBadge: sha => `gepinnt @ ${sha}`,
@@ -2820,9 +3002,9 @@ export const deOverrides = {
       deepLinkErrorTitle: 'Plugin-Installationslink abgelehnt',
       deepLinkCatalogInvalidName: 'Der Katalogname im Link fehlt oder ist ungültig.',
       deepLinkCatalogUnknown: (name: string) =>
-        `\u201E${name}\u201C ist nicht im Hermes-Plugin-Katalog. Es wurde nichts installiert.`,
+        `\u201E${name}\u201C ist nicht im Kouri Harness-Plugin-Katalog. Es wurde nichts installiert.`,
       deepLinkCatalogUnavailable:
-        'Der Hermes-Plugin-Katalog konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und öffnen Sie den Link erneut.',
+        'Der Kouri Harness-Plugin-Katalog konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und öffnen Sie den Link erneut.',
       settingsToggle: (name: string) => `Einstellungen: ${name}`,
       settingsForm: {
         save: 'Einstellungen speichern',
@@ -2889,7 +3071,8 @@ export const deOverrides = {
       previewFailed: 'Skill-Vorschau fehlgeschlagen',
       scanFailed: 'Sicherheitsscan fehlgeschlagen',
       searchFailed: 'Hub-Suche fehlgeschlagen'
-    }
+    },
+    tabLink: 'Link'
   },
   starmap: {
     title: 'Speichergraph',
@@ -2904,7 +3087,7 @@ export const deOverrides = {
     loadFailed: 'Speichergraph konnte nicht geladen werden',
     loading: 'Wird geladen…',
     emptyTitle: 'Noch nichts gelernt',
-    emptyDesc: 'Sobald Hermes Skills und Erinnerungen zu Ihrer Arbeit aufbaut, erscheinen sie hier.',
+    emptyDesc: 'Sobald Kouri Harness Skills und Erinnerungen zu Ihrer Arbeit aufbaut, erscheinen sie hier.',
     share: 'Map teilen',
     shareHint:
       'Kopieren Sie den Code, um diese Map zu teilen, oder fügen Sie einen ein, um sie zu laden. Er enthält nur das Layout, nicht Ihren Speicher oder Skill-Text.',
@@ -2993,7 +3176,7 @@ export const deOverrides = {
       placeholder: 'Pets suchen…',
       loading: 'Petdex-Galerie wird geladen…',
       error: 'Die Petdex-Galerie konnte nicht erreicht werden.',
-      staleBackend: 'Starten Sie Hermes neu, um Pets zu verwenden – das Backend ist älter als diese Funktion.',
+      staleBackend: 'Starten Sie Kouri Harness neu, um Pets zu verwenden – das Backend ist älter als diese Funktion.',
       empty: 'Keine passenden Pets.',
       turnOff: 'Ausschalten',
       turnOn: 'Einschalten',
@@ -3020,8 +3203,8 @@ export const deOverrides = {
       hatchComposing: 'Es wird zusammengesetzt…',
       hatchSaving: 'Fast geschafft…',
       namePlaceholder: 'Geben Sie Ihrem Pet einen Namen',
-      staleBackend: 'Aktualisieren Sie Hermes, um Pets zu generieren.',
-      backgroundHint: 'Sie können dieses Fenster schließen – Hermes benachrichtigt Sie, wenn es fertig ist.',
+      staleBackend: 'Aktualisieren Sie Kouri Harness, um Pets zu generieren.',
+      backgroundHint: 'Sie können dieses Fenster schließen – Kouri Harness benachrichtigt Sie, wenn es fertig ist.',
       slowProviderHint: 'Das kann mehrere Minuten dauern',
       remix: 'Remixen',
       remixConfirmTitle: 'Dieses Design remixen?',
@@ -3061,7 +3244,7 @@ export const deOverrides = {
       },
       settings: {
         title: 'Einstellungen',
-        detail: 'Hermes Desktop konfigurieren'
+        detail: 'Kouri Harness Desktop konfigurieren'
       },
       capabilities: {
         title: 'Fähigkeiten',
@@ -3102,7 +3285,7 @@ export const deOverrides = {
     noSessions: 'Noch keine Sessions.',
     gatewayRunning: 'Messaging-Gateway läuft',
     gatewayStopped: 'Messaging-Gateway gestoppt',
-    hermesActiveSessions: (version, count) => `Hermes ${version} · Aktive Sessions ${count}`,
+    hermesActiveSessions: (version, count) => `Kouri Harness ${version} · Aktive Sessions ${count}`,
     restartGateway: 'Gateway neu starten',
     openBrowser: 'Browser umschalten',
     toggleBrowser: 'Browser umschalten',
@@ -3111,7 +3294,7 @@ export const deOverrides = {
     sharedGatewayRestartDescription: bots => `Alle Bots auf diesem Gerät verbinden sich neu: ${bots}`,
     sharedGatewayRestartConfirm: 'Alle neu starten',
     sharedGatewayRestarted: count => `Gemeinsames Gateway neu gestartet (${count} ${count === 1 ? 'Bot' : 'Bots'})`,
-    updateHermes: 'Hermes aktualisieren',
+    updateHermes: 'Kouri Harness aktualisieren',
     reloadWindow: 'Fenster neu laden',
     actionRunning: 'läuft',
     actionDone: 'fertig',
@@ -3154,7 +3337,7 @@ export const deOverrides = {
         'Ein Debug-Paket mit vollständigen Logs privat an das Nous-Team senden (kein öffentliches Paste; wird nach 14 Tagen automatisch gelöscht)',
       debugShareConfirm: 'Debug-Bericht privat an das Nous-Team senden?',
       debugShareConfirmDesc:
-        'Lädt ein Debug-Paket in den internen Speicher von Nous hoch, nicht in ein öffentliches Paste. Es enthält Systeminformationen (Betriebssystem, Python- und Hermes-Version, Anbieter, welche API-Schlüssel konfiguriert sind, nie die Schlüssel selbst) sowie die vollständigen Logs des Agenten, des Hermes-Dienstes und der Desktop-App (je bis zu 512 KB, dazu Update-Logs, falls vorhanden), die wahrscheinlich Gesprächsinhalte, Tool-Ausgaben und Dateipfade enthalten. Geheimnisse werden vor dem Hochladen geschwärzt. Nur Nous-Mitarbeitende und freigeschaltete Discord-Moderatoren können es ansehen; es wird nach 14 Tagen automatisch gelöscht.',
+        'Lädt ein Debug-Paket in den internen Speicher von Nous hoch, nicht in ein öffentliches Paste. Es enthält Systeminformationen (Betriebssystem, Python- und Kouri Harness-Version, Anbieter, welche API-Schlüssel konfiguriert sind, nie die Schlüssel selbst) sowie die vollständigen Logs des Agenten, des Kouri Harness-Dienstes und der Desktop-App (je bis zu 512 KB, dazu Update-Logs, falls vorhanden), die wahrscheinlich Gesprächsinhalte, Tool-Ausgaben und Dateipfade enthalten. Geheimnisse werden vor dem Hochladen geschwärzt. Nur Nous-Mitarbeitende und freigeschaltete Discord-Moderatoren können es ansehen; es wird nach 14 Tagen automatisch gelöscht.',
       debugShareSend: 'An Nous senden',
       debugShareRunning: 'Wird an Nous gesendet...',
       debugShareSent: 'Privat an das Nous-Team gesendet',
@@ -3164,7 +3347,7 @@ export const deOverrides = {
       debugShareReference: 'Referenz-ID',
       debugShareFailed: 'Debug-Freigabe fehlgeschlagen',
       debugShareBackendTooOld:
-        'Nicht gesendet: Das verbundene Hermes ist zu alt für die private Debug-Freigabe. Aktualisieren Sie Hermes auf diesem Rechner und versuchen Sie es erneut.',
+        'Nicht gesendet: Das verbundene Kouri Harness ist zu alt für die private Debug-Freigabe. Aktualisieren Sie Kouri Harness auf diesem Rechner und versuchen Sie es erneut.',
       copyLink: 'Link kopieren',
       linkCopied: 'Link kopiert',
       copyId: 'ID kopieren',
@@ -3193,7 +3376,8 @@ export const deOverrides = {
       actionStarted: name => `${name} gestartet — Log wird verfolgt...`,
       actionFailed: name => `${name} konnte nicht gestartet werden`,
       running: 'Läuft...',
-      viewLog: 'Aktionslog'
+      viewLog: 'Aktionslog',
+      debugShareLinks: 'Freigabelinks'
     }
   },
   messaging: {
@@ -3213,14 +3397,14 @@ export const deOverrides = {
       sectionTitle: 'Zum Installieren verfügbar',
       badges: { official: 'Offiziell', verified: 'Geprüft' },
       notInstalled: 'Nicht installiert',
-      intro: (name: string) => `${name} ist ein Plugin aus dem Hermes-Katalog. Die Installation aktiviert es, danach kannst du hier die Zugangsdaten eingeben.`,
+      intro: (name: string) => `${name} ist ein Plugin aus dem Kouri Harness-Katalog. Die Installation aktiviert es, danach kannst du hier die Zugangsdaten eingeben.`,
       disclosure: 'Offenlegung:',
       install: 'Installieren',
       installing: 'Wird installiert…',
       installed: (name: string) => `${name} installiert`,
       installedDetail: 'Gib die Zugangsdaten ein, um es zu verbinden.',
       installFailed: (name: string) => `${name} konnte nicht installiert werden`,
-      lazyOff: 'Automatische Plugin-Installationen sind aus (security.allow_lazy_installs), daher installiert Hermes es nicht von hier.',
+      lazyOff: 'Automatische Plugin-Installationen sind aus (security.allow_lazy_installs), daher installiert Kouri Harness es nicht von hier.',
       runCommand: 'Im Terminal installieren:',
     },
     search: 'Messaging durchsuchen...',
@@ -3319,7 +3503,7 @@ export const deOverrides = {
       title: 'Team Gateway',
       badge: 'Kein Bot-Token nötig',
       intro: (platform: string) =>
-        `${platform} erreicht diesen Agenten über den gemeinsamen Hermes-Bot. Verknüpfe dein ${platform}-Konto damit und schreib dem Bot, um mit deinem Agenten zu sprechen.`,
+        `${platform} erreicht diesen Agenten über den gemeinsamen Kouri Harness-Bot. Verknüpfe dein ${platform}-Konto damit und schreib dem Bot, um mit deinem Agenten zu sprechen.`,
       link: (platform: string) => `${platform} verknüpfen`,
       linkAnother: (platform: string) => `Weiteres ${platform}-Konto verknüpfen`,
       linkedAccounts: 'Verknüpfte Konten',
@@ -3327,7 +3511,7 @@ export const deOverrides = {
       unlinkFailed: 'Konto konnte nicht getrennt werden',
       unlinkConfirmTitle: 'Dieses Konto trennen?',
       unlinkConfirmDesc: (account, platform) =>
-        `${account} kann Hermes auf ${platform} erst wieder schreiben, nachdem es erneut verknüpft wurde.`,
+        `${account} kann Kouri Harness auf ${platform} erst wieder schreiben, nachdem es erneut verknüpft wurde.`,
       stepOpen: (platform: string) => `1. Scanne den Code mit dem Handy oder öffne den Bot in ${platform}.`,
       stepSend: '2. Sende dem Bot diese Nachricht von dem Konto, das du verknüpfen willst:',
       open: (platform: string) => `${platform} öffnen`,
@@ -3350,11 +3534,11 @@ export const deOverrides = {
     telegramQr: {
       title: 'Wählen Sie, wie Sie Ihren Telegram-Bot verbinden',
       subtitle:
-        'Beide Optionen verbinden einen Bot, den Sie kontrollieren, und speichern seine Zugangsdaten nur in dieser Hermes-Installation.',
+        'Beide Optionen verbinden einen Bot, den Sie kontrollieren, und speichern seine Zugangsdaten nur in dieser Kouri Harness-Installation.',
       quickSetup: 'Schnelleinrichtung',
       recommended: 'Empfohlen',
       quickHelp:
-        'Scannen Sie einen QR-Code und bestätigen Sie in Telegram. Hermes legt den Bot an und erkennt Ihre Telegram-Benutzer-ID automatisch.',
+        'Scannen Sie einen QR-Code und bestätigen Sie in Telegram. Kouri Harness legt den Bot an und erkennt Ihre Telegram-Benutzer-ID automatisch.',
       createWithQr: 'Mit QR-Code anlegen',
       starting: 'Wird gestartet…',
       replaceWarning:
@@ -3594,7 +3778,7 @@ export const deOverrides = {
     failedImport: 'Profil konnte nicht importiert werden',
     failedExport: 'Profil konnte nicht exportiert werden',
     exportNeedsHost: name =>
-      `Der Browser kann kein Profilarchiv speichern. Führe auf dem Hermes-Host aus: hermes profile export ${name}`,
+      `Der Browser kann kein Profilarchiv speichern. Führe auf dem Kouri Harness-Host aus: hermes profile export ${name}`,
     allProfiles: 'Alle Profile',
     showAllProfiles: 'Alle Profile anzeigen',
     notServedHere: 'Hier nicht bereitgestellt',
@@ -3611,10 +3795,10 @@ export const deOverrides = {
       switchTo: (name, gateway) => `${name} auf ${gateway} öffnen`,
       deleteOn: gateway => ` auf ${gateway}`,
       localDevice:
-        'Dieses Gerät (lokales Backend — installiert Hermes, falls es fehlt, sonst öffnet es eine neue Sitzung)',
-      installDeviceTitle: 'Hermes auf diesem Gerät installieren?',
+        'Dieses Gerät (lokales Backend — installiert Kouri Harness, falls es fehlt, sonst öffnet es eine neue Sitzung)',
+      installDeviceTitle: 'Kouri Harness auf diesem Gerät installieren?',
       installDeviceDesc:
-        'Hermes wird lokal installiert und danach eine neue Sitzung auf diesem Computer geöffnet. Ohne Bestätigung startet keine Installation.',
+        'Kouri Harness wird lokal installiert und danach eine neue Sitzung auf diesem Computer geöffnet. Ohne Bestätigung startet keine Installation.',
       installDeviceConfirm: 'Lokal installieren',
       connectExistingInstead: 'Stattdessen vorhandenes verbinden'
     },
@@ -3631,7 +3815,7 @@ export const deOverrides = {
       sandboxed: 'In der Sandbox',
       title: (profile: string) => `${profile} mit einem Remote-Host verbinden`,
       description:
-        'Sessions in diesem Profil laufen auf dem von Ihnen festgelegten Remote-Hermes statt auf diesem Computer.',
+        'Sessions in diesem Profil laufen auf dem von Ihnen festgelegten Remote-Kouri Harness statt auf diesem Computer.',
       urlLabel: 'Remote-Adresse',
       urlPlaceholder: 'https://hermes.example.com',
       urlInvalid: 'Geben Sie eine vollständige Adresse ein, die mit http:// oder https:// beginnt',
@@ -3667,7 +3851,7 @@ export const deOverrides = {
     defaultProfile: 'Standardprofil',
     defaultSet: (name: string) => `${name} ist jetzt der Standard`,
     defaultDescription:
-      'Wird beim Öffnen von Hermes und für neue Chats verwendet. Bestehende Sessions bleiben in ihren Profilen.',
+      'Wird beim Öffnen von Kouri Harness und für neue Chats verwendet. Bestehende Sessions bleiben in ihren Profilen.',
     failedSetDefault: 'Das Standardprofil konnte nicht festgelegt werden',
     setColor: color => `Farbe ${color} setzen`,
     autoColor: 'Auto',
@@ -3704,7 +3888,7 @@ export const deOverrides = {
     deleteDescMid: ' und entfernt sein ',
     deleteDescSuffix: ' Verzeichnis. Das kann nicht rückgängig gemacht werden.',
     deleting: 'Wird gelöscht...',
-    createDesc: 'Profile sind unabhängige Hermes-Umgebungen: eigene Config, eigene Skills und eigene SOUL.md.',
+    createDesc: 'Profile sind unabhängige Kouri Harness-Umgebungen: eigene Config, eigene Skills und eigene SOUL.md.',
     nameLabel: 'Name',
     cloneFrom: 'Klonen von',
     cloneFromNone: 'Keine (leer)',
@@ -3739,7 +3923,7 @@ export const deOverrides = {
     failedRename: 'Profil konnte nicht umbenannt werden'
   },
   modelAssignment: {
-    saveFailed: 'Hermes hat diese Modelländerung nicht gespeichert.',
+    saveFailed: 'Kouri Harness hat diese Modelländerung nicht gespeichert.',
     confirmTitle: 'Warnung zur Modellauswahl',
     confirmDetail: 'Bestätigen Sie nur, wenn Sie diesen Kompromiss akzeptieren.',
     confirmAction: 'Bestätigen',
@@ -3807,7 +3991,7 @@ export const deOverrides = {
     topOfHour: 'Zu jeder vollen Stunde',
     everyHourAt: minute => `Jede Stunde um :${minute}`,
     newCron: 'Neuer Cron',
-    emptyDescNew: 'Planen Sie einen Prompt, der nach einem Cron-Ausdruck ausgeführt wird. Hermes führt ihn aus und liefert die Ergebnisse an das von Ihnen gewählte Ziel.',
+    emptyDescNew: 'Planen Sie einen Prompt, der nach einem Cron-Ausdruck ausgeführt wird. Kouri Harness führt ihn aus und liefert die Ergebnisse an das von Ihnen gewählte Ziel.',
     emptyDescSearch: 'Versuchen Sie eine breitere Suchanfrage.',
     emptyTitleNew: 'Noch keine geplanten Jobs',
     emptyTitleSearch: 'Keine Treffer',
@@ -4028,9 +4212,9 @@ export const deOverrides = {
     storageCorrupt: {
       title: 'Die Session-Datenbank ist beschädigt',
       body: (profiles: string) =>
-        `Hermes kann nicht den gesamten Session-Verlauf für ${profiles} lesen. Chats, die in dieser Liste fehlen, wurden nicht gelöscht; die Datei, in der sie gespeichert sind, ist beschädigt.`,
+        `Kouri Harness kann nicht den gesamten Session-Verlauf für ${profiles} lesen. Chats, die in dieser Liste fehlen, wurden nicht gelöscht; die Datei, in der sie gespeichert sind, ist beschädigt.`,
       action:
-        'Beenden Sie Hermes für dieses Profil und prüfen Sie die Datei dann, ohne sie zu ändern, oder stellen Sie einen Snapshot wieder her:',
+        'Beenden Sie Kouri Harness für dieses Profil und prüfen Sie die Datei dann, ohne sie zu ändern, oder stellen Sie einen Snapshot wieder her:',
       guide: 'Wiederherstellungsanleitung'
     },
     noFilterMatches: 'Keine Sessions passen zu diesen Filtern',
@@ -4128,14 +4312,14 @@ export const deOverrides = {
     switchingProfileSlow: 'Verbindung wird noch hergestellt. Nachrichten, die du jetzt sendest, warten und gehen an diesen Agenten.',
     switchProfileFailed: profile => `Wechsel zu ${profile} fehlgeschlagen`,
     willSendTo: profile => `Wird an ${profile} gesendet`,
-    placeholderStarting: 'Hermes wird gestartet…',
-    placeholderReconnecting: 'Verbindung zu Hermes wird wiederhergestellt…',
+    placeholderStarting: 'Kouri Harness wird gestartet…',
+    placeholderReconnecting: 'Verbindung zu Kouri Harness wird wiederhergestellt…',
     placeholderFollowUp: 'Folge senden',
     useSuggestion: 'Vorschlag übernehmen',
     browseAllSessions: 'Alle Sessions durchsuchen…',
     newSessionPlaceholders: [
       'Was bauen wir?',
-      'Geben Sie Hermes eine Aufgabe',
+      'Geben Sie Kouri Harness eine Aufgabe',
       'Was ist Ihnen wichtig?',
       'Beschreiben Sie, was Sie brauchen',
       'Was sollen wir angehen?',
@@ -4174,12 +4358,12 @@ export const deOverrides = {
     voiceControls: 'Sprache',
     sessionControls: 'Sitzungssteuerung',
     voiceEngine: 'Sprachchat-Engine',
-    voiceEngineChained: 'Sprache-zu-Text + Hermes-Stimme',
-    voiceEngineLive: 'GPT-Live (Vollduplex, delegiert an Hermes)',
+    voiceEngineChained: 'Sprache-zu-Text + Kouri Harness-Stimme',
+    voiceEngineLive: 'GPT-Live (Vollduplex, delegiert an Kouri Harness)',
     voiceEngineLiveNeedsKey: 'GPT-Live: bei Nous oder ChatGPT anmelden oder einen OpenAI-API-Schlüssel hinzufügen',
-    voiceEngineGeminiLive: 'Gemini Live (Vollduplex, delegiert an Hermes)',
+    voiceEngineGeminiLive: 'Gemini Live (Vollduplex, delegiert an Kouri Harness)',
     voiceEngineGeminiLiveNeedsKey: 'Gemini Live: einen Gemini-API-Schlüssel hinzufügen',
-    voiceEngineNotInNous: 'GPT-Live läuft über dein Nous-Konto (bezahlter Zugang), deine ChatGPT-Anmeldung oder einen OpenAI-Schlüssel; die anderen Live-Stimmen laufen über dein eigenes xAI-, Google- oder ElevenLabs-Konto. Spracherkennung + Hermes-Stimme funktioniert mit Nous.',
+    voiceEngineNotInNous: 'GPT-Live läuft über dein Nous-Konto (bezahlter Zugang), deine ChatGPT-Anmeldung oder einen OpenAI-Schlüssel; die anderen Live-Stimmen laufen über dein eigenes xAI-, Google- oder ElevenLabs-Konto. Spracherkennung + Kouri Harness-Stimme funktioniert mit Nous.',
     voiceAccessDescription: 'Live-Stimmen laufen über deine Abo-Anmeldung, deinen eigenen API-Schlüssel oder (GPT-Live) dein Nous-Konto. Unter Auto kommt zuerst deine eigene Anmeldung, dann dein API-Schlüssel, dann das Nous-Guthaben – jeweils, wenn das vorherige den Anruf nicht übernehmen kann.',
     voiceAccessUse: engine => `${engine} läuft über`,
     voiceAccessAuto: 'Erst Abo, dann API-Schlüssel',
@@ -4212,9 +4396,9 @@ export const deOverrides = {
     voiceEngineGeminiLiveShort: 'Gemini Live',
     voiceEngineAuto: 'Automatisch (beste Live-Stimme mit Schlüssel)',
     voiceEngineAutoPicked: name => `Automatisch — ${name}`,
-    voiceEngineGrokLive: 'Grok Voice (Vollduplex, delegiert an Hermes)',
+    voiceEngineGrokLive: 'Grok Voice (Vollduplex, delegiert an Kouri Harness)',
     voiceEngineGrokLiveNeedsKey: 'Grok Voice: anmelden oder einen xAI-API-Schlüssel hinzufügen',
-    voiceEngineElevenLabsLive: 'ElevenLabs Realtime (Vollduplex, delegiert an Hermes)',
+    voiceEngineElevenLabsLive: 'ElevenLabs Realtime (Vollduplex, delegiert an Kouri Harness)',
     voiceEngineElevenLabsLiveNeedsKey: 'ElevenLabs Realtime: einen ElevenLabs-API-Schlüssel hinzufügen',
     voiceEngineElevenLabsLiveShort: 'ElevenLabs',
     voiceEngineGrokLiveShort: 'Grok Voice',
@@ -4265,7 +4449,7 @@ export const deOverrides = {
       '/queue':
         'Einen Prompt für den nächsten Turn einreihen oder eingereihte Prompts auflisten/bearbeiten/entfernen/verschieben/leeren',
       '/steer': 'Nach dem nächsten Tool-Aufruf eine Nachricht einfügen, ohne zu unterbrechen',
-      '/goal': 'Ein dauerhaftes Ziel festlegen, an dem Hermes über mehrere Turns arbeitet, bis es erreicht ist',
+      '/goal': 'Ein dauerhaftes Ziel festlegen, an dem Kouri Harness über mehrere Turns arbeitet, bis es erreicht ist',
       '/refine': 'Diese Unterhaltung jetzt prüfen und Erkenntnisse in Gedächtnis/Skills speichern',
       '/review': 'Einen unabhängigen Subagent starten, der die gerade besprochene Arbeit prüft (PR, Code, Doku)',
       '/loop': 'Einen Prompt in dieser Session in regelmäßigen Abständen erneut ausführen',
@@ -4275,7 +4459,7 @@ export const deOverrides = {
       '/context':
         'Detaillierte Ansicht des Kontextfensters mit Nutzungsanzeige, Aufschlüsselung nach Kategorie, Komprimierungsstatistik und Durchsatz anzeigen',
       '/whoami': 'Ihren Zugriff auf Slash-Befehle anzeigen (Admin / Benutzer)',
-      '/profile': 'Aktives Hermes-Profil wechseln',
+      '/profile': 'Aktives Kouri Harness-Profil wechseln',
       '/personality': 'Eine vordefinierte Persönlichkeit festlegen',
       '/timestamps': '[HH:MM]-Zeitstempel bei Nachrichten und /history umschalten',
       '/diff': 'Git-Änderungen im Arbeitsverzeichnis anzeigen',
@@ -4298,9 +4482,17 @@ export const deOverrides = {
       '/palette': 'Die unscharfe Befehlspalette öffnen (auch Strg+P)',
       '/usage': 'Token-Nutzung und Ratenlimits anzeigen; `reset` löst ein angespartes Codex-Limit-Reset ein',
       '/platform': 'Eine fehlerhafte Gateway-Plattform pausieren, fortsetzen oder auflisten',
-      '/version': 'Hermes-Agent-Version anzeigen',
+      '/version': 'Kouri Harness-Agent-Version anzeigen',
       '/debug': 'Debug-Bericht (Versionen, Konfigurationsschlüssel, Fehlerzähler; kein Logtext): zeigt zuerst den Datenschutzhinweis; /debug upload teilt Links',
-      '/model': 'Modell für diese Session wechseln'
+      '/model': 'Modell für diese Session wechseln',
+      '/heartbeat': 'Einen wiederkehrenden Prompt festlegen, der bei Leerlauf in diese Session zurückkehrt',
+      '/subgoal': 'Zusätzliche Kriterien zum aktiven Ziel hinzufügen oder verwalten',
+      '/egress': 'Status des Docker-Egress-Proxys anzeigen',
+      '/codex-runtime': 'Codex-App-Server-Runtime für OpenAI/Codex-Modelle umschalten',
+      '/battery': 'Farbcodierte Akkuanzeige in der Statusleiste umschalten',
+      '/focus': 'Fokusansicht umschalten – nur Ihren Prompt und die finale Antwort anzeigen',
+      '/subscription': 'Ihren Nous-Tarif ansehen und im Browser ändern',
+      '/topup': 'Ihr Nous-Guthaben anzeigen und die Abrechnung im Portal verwalten'
     },
     hotkeyDescs: {
       'composer.mention': 'Dateien, Ordner, URLs, git referenzieren',
@@ -4313,7 +4505,7 @@ export const deOverrides = {
       'composer.history': 'Popover / Verlauf durchblättern'
     },
     attachUrlTitle: 'URL anhängen',
-    attachUrlDesc: 'Hermes ruft die Seite ab und fügt sie als Kontext für diesen Turn hinzu.',
+    attachUrlDesc: 'Kouri Harness ruft die Seite ab und fügt sie als Kontext für diesen Turn hinzu.',
     urlPlaceholder: 'https://example.com/post',
     urlHintPre: 'Geben Sie die vollständige URL an, z. B. ',
     attach: 'Anhängen',
@@ -4351,15 +4543,15 @@ export const deOverrides = {
     restoreImageDraft: 'Bildentwurf wiederherstellen',
     queueCancelFailed: 'Der wartende Zug konnte nicht entfernt werden',
     steerAnsweredTitle: 'Korrektur hat den Agenten erreicht',
-    steerAnsweredBody: 'Die Verbindung brach ab, aber laut Hermes hat der Agent deine Korrektur erhalten und danach geantwortet, bevor der Zug endete. Sie wurde nicht erneut gesendet – prüfe in der Antwort, ob sie gewirkt hat.',
+    steerAnsweredBody: 'Die Verbindung brach ab, aber laut Kouri Harness hat der Agent deine Korrektur erhalten und danach geantwortet, bevor der Zug endete. Sie wurde nicht erneut gesendet – prüfe in der Antwort, ob sie gewirkt hat.',
     steerUnansweredTitle: 'Korrektur gesendet, keine Antwort',
     steerUnansweredBody: 'Deine Korrektur wurde gesendet, aber der Zug endete, bevor der Agent darauf antwortete. Sie wurde nicht erneut gesendet – prüfe, ob sie gewirkt hat, bevor du sie wiederholst.',
     steerUnknownTitle: 'Korrektur nicht bestätigt',
-    steerUnknownBody: 'Die Verbindung brach ab, bevor Hermes deine Korrektur bestätigte; die Zustellung lässt sich nicht prüfen. Sie wurde nicht erneut gesendet – sieh im Chat nach, bevor du sie wiederholst.',
+    steerUnknownBody: 'Die Verbindung brach ab, bevor Kouri Harness deine Korrektur bestätigte; die Zustellung lässt sich nicht prüfen. Sie wurde nicht erneut gesendet – sieh im Chat nach, bevor du sie wiederholst.',
     steerRanSeparatelyTitle: 'Als eigene Nachricht gesendet',
-    steerRanSeparatelyBody: 'Die Verbindung brach ab, bevor Hermes deine Korrektur in den laufenden Zug lenken konnte, daher hat die Warteschlange sie als eigenen Zug ausgeführt. Sie wurde zugestellt und wird nicht erneut gesendet – die Antwort steht im Chat.',
+    steerRanSeparatelyBody: 'Die Verbindung brach ab, bevor Kouri Harness deine Korrektur in den laufenden Zug lenken konnte, daher hat die Warteschlange sie als eigenen Zug ausgeführt. Sie wurde zugestellt und wird nicht erneut gesendet – die Antwort steht im Chat.',
     steerRanSeparatelyFailedTitle: 'Als eigene Nachricht gesendet, fehlgeschlagen',
-    steerRanSeparatelyFailedBody: 'Die Verbindung brach ab, bevor Hermes deine Korrektur in den laufenden Zug lenken konnte, daher hat die Warteschlange sie als eigenen Zug ausgeführt, und dieser Zug endete mit einem Fehler. Sie wurde zugestellt und wird nicht erneut gesendet – sieh dir den Fehler im Chat an.',
+    steerRanSeparatelyFailedBody: 'Die Verbindung brach ab, bevor Kouri Harness deine Korrektur in den laufenden Zug lenken konnte, daher hat die Warteschlange sie als eigenen Zug ausgeführt, und dieser Zug endete mit einem Fehler. Sie wurde zugestellt und wird nicht erneut gesendet – sieh dir den Fehler im Chat an.',
     queueLostDiscard: 'Verwerfen',
     queueLostDiscardTip:
       'Das Gateway wurde mitten im Turn neu gestartet und kann ihn nicht abschließen. Verwirf ihn, damit die eingereihten Turns dahinter laufen.',
@@ -4410,7 +4602,19 @@ export const deOverrides = {
         description: 'Erklärt, wie der ausgewählte Code funktioniert, und verlinkt die wichtigsten Dateien.',
         text: 'Bitte erkläre, wie das funktioniert, und zeige mir die Schlüsseldateien.'
       }
-    }
+    },
+    sandboxProfile: 'Sandbox-Profil',
+    autoReview: 'Auto Review',
+    autoReviewDescription:
+      'Jeder Werkzeugaufruf wird vor der Ausführung von einem Hilfsmodell geprüft; eine abgelehnte Aktion fragt dich.',
+    autoReviewSaveFailed: 'Auto Review konnte nicht geändert werden.',
+    sandboxProfileHint: 'Jeder Befehl läuft im gewählten Profil; eine Auswahl gilt ab dem nächsten Befehl.',
+    sandboxProfileSaveFailed: 'Das Sandbox-Profil konnte nicht geändert werden.',
+    sandboxProfileFullAccessTitle: 'Vollzugriff aktivieren?',
+    sandboxProfileFullAccessDesc:
+      'Vollzugriff hebt die Befehlssandbox für dieses Profil auf: Befehle laufen mit deinem Benutzerkonto und Netzwerkzugriff, und die Dateiwerkzeuge dürfen überall auf dem Rechner schreiben. Aktiviere es nur, wenn du der Arbeit des Agenten vertraust.',
+    sandboxProfileFullAccessConfirm: 'Vollzugriff aktivieren',
+    sandboxProfileCancel: 'Sandbox behalten'
   },
   statusStack: {
     hideStack: 'Statusstapel ausblenden',
@@ -4571,7 +4775,7 @@ export const deOverrides = {
       createPr: 'PR erstellen',
       openPr: 'PR öffnen',
       ghMissing: 'Installieren Sie die GitHub CLI (gh) und melden Sie sich an, um PRs zu öffnen',
-      agentShip: 'Hermes bitten, einen PR zu öffnen',
+      agentShip: 'Kouri Harness bitten, einen PR zu öffnen',
       agentShipUnavailable: 'Der Chat, der diese Änderungen besitzt, ist nicht auf dem Bildschirm.',
       agentShipPrompt:
         'Überprüfe die aktuellen Änderungen, committe sie mit einer klaren Conventional-Commit-Message, pushe den Branch und öffne einen Pull Request.',
@@ -4587,23 +4791,23 @@ export const deOverrides = {
     }
   },
   updates: {
-    discontinuedTitle: 'Dieser Hermes-Build wird nicht mehr unterstützt',
+    discontinuedTitle: 'Dieser Kouri Harness-Build wird nicht mehr unterstützt',
     discontinuedBody:
-      'Dieser Hermes-Build wird nicht mehr unterstützt und funktioniert möglicherweise nicht mehr — deinstallieren Sie ihn. Ihre Daten bleiben auf dem Datenträger.',
+      'Dieser Kouri Harness-Build wird nicht mehr unterstützt und funktioniert möglicherweise nicht mehr — deinstallieren Sie ihn. Ihre Daten bleiben auf dem Datenträger.',
     channels: { stable: 'Stabil', canary: 'Canary' },
-    appName: 'Hermes',
+    appName: 'Kouri Harness',
     availableBodyRelease: tag => `Version ${tag} ist bereit zur Installation.`,
     releaseAvailable: tag => `Version ${tag} ist verfügbar.`,
     checkingShort: 'Wird geprüft…',
     availableBodyAppInstaller:
-      'Eine neue Hermes-Version ist bereit. Hermes wird geschlossen, Windows schließt das Update ab und Hermes startet automatisch neu.',
+      'Eine neue Kouri Harness-Version ist bereit. Kouri Harness wird geschlossen, Windows schließt das Update ab und Kouri Harness startet automatisch neu.',
     applyingBodyAppInstaller:
-      'Hermes wird geschlossen und Windows schließt das Update ab. Danach startet Hermes automatisch neu.',
+      'Kouri Harness wird geschlossen und Windows schließt das Update ab. Danach startet Kouri Harness automatisch neu.',
     applyingCloseAppInstaller:
-      'Dieses Fenster schließt sich, Windows schließt das Update ab und Hermes startet automatisch neu.',
+      'Dieses Fenster schließt sich, Windows schließt das Update ab und Kouri Harness startet automatisch neu.',
     checkUnknownTitleAppInstaller: 'Update-Check fehlgeschlagen',
     checkUnknownBodyAppInstaller:
-      'Windows konnte gerade nicht nach Updates suchen. Updates werden auch beim Neustart von Hermes automatisch installiert.',
+      'Windows konnte gerade nicht nach Updates suchen. Updates werden auch beim Neustart von Kouri Harness automatisch installiert.',
     versionDetailsTitle: 'Versionsdetails',
     versionDetailsBody:
       'Diese Installation wird außerhalb der App verwaltet. Aktualisieren Sie sie auf dieselbe Weise, wie Sie sie installiert haben.',
@@ -4630,12 +4834,12 @@ export const deOverrides = {
     versionUnavailable: 'Version nicht verfügbar',
     bundleOutOfSync: 'App-Build ist veraltet',
     bundleOutOfSyncDesc:
-      'Die Hermes-Laufzeit wurde aktualisiert, die Desktop-App selbst ist aber noch ein älterer Build – neue Oberflächenfunktionen (wie der Bot-Modus) fehlen, bis sie aktualisiert wird. Führen Sie das Update unten aus, um die App neu zu bauen. Falls das die Warnung nicht behebt, installieren Sie den neuesten Desktop-Installer neu.',
+      'Die Kouri Harness-Laufzeit wurde aktualisiert, die Desktop-App selbst ist aber noch ein älterer Build – neue Oberflächenfunktionen (wie der Bot-Modus) fehlen, bis sie aktualisiert wird. Führen Sie das Update unten aus, um die App neu zu bauen. Falls das die Warnung nicht behebt, installieren Sie den neuesten Desktop-Installer neu.',
     bundleOutOfSyncAction: 'Installer herunterladen',
     bundleSwapPending: 'Neustart zum Abschließen des Updates',
     bundleSwapPendingDesc:
-      'Die aktualisierte App ist bereits installiert — Hermes muss nur noch neu gestartet werden, um sie zu laden. Chats und Einstellungen bleiben unberührt.',
-    bundleSwapPendingAction: 'Hermes neu starten',
+      'Die aktualisierte App ist bereits installiert — Kouri Harness muss nur noch neu gestartet werden, um sie zu laden. Chats und Einstellungen bleiben unberührt.',
+    bundleSwapPendingAction: 'Kouri Harness neu starten',
     checkNow: 'Jetzt prüfen',
     seeWhatsNew: 'Neuigkeiten ansehen',
     releaseNotes: 'Versionshinweise',
@@ -4658,9 +4862,9 @@ export const deOverrides = {
       fetch: 'Wird heruntergeladen…',
       pull: 'Fast fertig…',
       pydeps: 'Wird abgeschlossen…',
-      update: 'Aktualisiert Hermes…',
+      update: 'Aktualisiert Kouri Harness…',
       rebuild: 'Baut die Desktop-App neu…',
-      restart: 'Startet Hermes neu…',
+      restart: 'Startet Kouri Harness neu…',
       done: 'Update abgeschlossen',
       manual: 'Über Ihr Terminal aktualisieren',
       guiSkew: 'Desktop-App aktualisieren',
@@ -4670,9 +4874,9 @@ export const deOverrides = {
     checkFailedTitle: 'Update-Check fehlgeschlagen',
     tryAgain: 'Erneut versuchen',
     notAvailableTitle: 'Kein Update verfügbar',
-    unsupportedMessage: 'Diese Hermes-Version kann sich nicht aus der App heraus aktualisieren.',
+    unsupportedMessage: 'Diese Kouri Harness-Version kann sich nicht aus der App heraus aktualisieren.',
     connectionRetry: 'Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
-    gitUnusable: 'Hermes konnte Git auf diesem Computer nicht ausführen und daher nicht nach Updates suchen.',
+    gitUnusable: 'Kouri Harness konnte Git auf diesem Computer nicht ausführen und daher nicht nach Updates suchen.',
     connectionSettings: 'Verbindungseinstellungen',
     openDownloadPage: 'Download-Seite öffnen',
     latestBody: 'Sie verwenden die neueste Version.',
@@ -4681,9 +4885,9 @@ export const deOverrides = {
     latestBodyBackendAhead: track => `Das Backend ist dem neuesten Release voraus (${track}).`,
     allSetTitle: 'Alles bereit',
     availableTitle: 'Neues Update verfügbar',
-    availableBody: 'Eine neue Hermes-Version ist bereit zur Installation.',
+    availableBody: 'Eine neue Kouri Harness-Version ist bereit zur Installation.',
     availableTitleBackend: 'Backend-Update verfügbar',
-    availableBodyBackend: 'Eine neuere Version des verbundenen Hermes-Backends ist bereit zur Installation.',
+    availableBodyBackend: 'Eine neuere Version des verbundenen Kouri Harness-Backends ist bereit zur Installation.',
     availableBodyNoChangelog:
       'Eine neuere Version ist bereit. Release-Notizen sind für diesen Installationstyp nicht verfügbar.',
     updateNow: 'Jetzt aktualisieren',
@@ -4696,32 +4900,32 @@ export const deOverrides = {
     manualTitle: 'Über Ihr Terminal aktualisieren',
     manualUnavailableTitle: 'Aktualisierung hier nicht möglich',
     manualBody:
-      'Sie haben Hermes über die Befehlszeile installiert, daher laufen Updates auch dort. Fügen Sie dies in Ihr Terminal ein:',
-    manualPickedUp: 'Hermes übernimmt die neue Version beim nächsten Start.',
+      'Sie haben Kouri Harness über die Befehlszeile installiert, daher laufen Updates auch dort. Fügen Sie dies in Ihr Terminal ein:',
+    manualPickedUp: 'Kouri Harness übernimmt die neue Version beim nächsten Start.',
     manualBodyBackend:
-      'Das Hermes-Backend wird außerhalb dieser App verwaltet. Führen Sie dies auf dem Server aus, der es hostet:',
+      'Das Kouri Harness-Backend wird außerhalb dieser App verwaltet. Führen Sie dies auf dem Server aus, der es hostet:',
     manualPickedUpBackend: 'Das Backend lädt die neue Version, sobald das Update abgeschlossen ist.',
     guiSkewTitle: 'Desktop-App aktualisieren',
     guiSkewBody:
-      'Das Backend wurde aktualisiert, aber dieses Desktop-App-Paket nicht. Aktualisieren oder installieren Sie die Hermes-Desktop-App neu (Ihr AppImage / .deb / .rpm), um beide abzugleichen.',
+      'Das Backend wurde aktualisiert, aber dieses Desktop-App-Paket nicht. Aktualisieren oder installieren Sie die Kouri Harness-Desktop-App neu (Ihr AppImage / .deb / .rpm), um beide abzugleichen.',
     copy: 'Kopieren',
     copied: 'Kopiert',
     done: 'Fertig',
     applyingBody:
-      'Der Hermes-Updater übernimmt in einem eigenen Fenster und öffnet Hermes automatisch wieder, wenn er fertig ist. Bitte öffnen Sie Hermes während des Updates nicht selbst erneut.',
+      'Der Kouri Harness-Updater übernimmt in einem eigenen Fenster und öffnet Kouri Harness automatisch wieder, wenn er fertig ist. Bitte öffnen Sie Kouri Harness während des Updates nicht selbst erneut.',
     applyingBodyBackend:
-      'Das Remote-Backend wendet das Update an und startet neu. Hermes verbindet sich automatisch wieder, wenn es zurück ist.',
-    applyingClose: 'Dieses Fenster schließt sich während des Updates, dann öffnet sich Hermes von selbst wieder.',
+      'Das Remote-Backend wendet das Update an und startet neu. Kouri Harness verbindet sich automatisch wieder, wenn es zurück ist.',
+    applyingClose: 'Dieses Fenster schließt sich während des Updates, dann öffnet sich Kouri Harness von selbst wieder.',
     errorTitle: 'Update nicht abgeschlossen',
     errorBody: 'Keine Sorge – es ging nichts verloren. Sie können es jetzt erneut versuchen.',
-    blockerTitle: 'Lokale Vorschauen schließen, um Hermes zu aktualisieren?',
+    blockerTitle: 'Lokale Vorschauen schließen, um Kouri Harness zu aktualisieren?',
     blockerBody:
-      'Hermes muss diese lokalen Vorschauen vor dem Update stoppen. Ihre Dateien werden dabei weder geändert noch gelöscht.',
-    foreignBlockerTitle: 'Andere Prozesse schließen, um Hermes zu aktualisieren',
+      'Kouri Harness muss diese lokalen Vorschauen vor dem Update stoppen. Ihre Dateien werden dabei weder geändert noch gelöscht.',
+    foreignBlockerTitle: 'Andere Prozesse schließen, um Kouri Harness zu aktualisieren',
     foreignBlockerBody:
-      'Hermes kann diese Prozesse nicht sicher automatisch beenden. Schließen Sie die App, das Terminal oder den Dienst, zu dem sie gehören, und versuchen Sie das Update erneut.',
+      'Kouri Harness kann diese Prozesse nicht sicher automatisch beenden. Schließen Sie die App, das Terminal oder den Dienst, zu dem sie gehören, und versuchen Sie das Update erneut.',
     mixedBlockerBody:
-      'Hermes kann die unten aufgeführten lokalen Vorschauen schließen. Andere Prozesse müssen manuell geschlossen werden, bevor das Update fortgesetzt werden kann.',
+      'Kouri Harness kann die unten aufgeführten lokalen Vorschauen schließen. Andere Prozesse müssen manuell geschlossen werden, bevor das Update fortgesetzt werden kann.',
     closePreviewsAndUpdate: 'Vorschauen schließen und aktualisieren',
     closePreviewsAndCheckAgain: 'Vorschauen schließen und erneut prüfen',
     localPreview: 'Lokale Vorschau',
@@ -4763,7 +4967,7 @@ export const deOverrides = {
       skipped: 'Übersprungen',
       failed: 'Fehlgeschlagen'
     },
-    oneTimeTitle: 'Hermes braucht eine einmalige Installation',
+    oneTimeTitle: 'Kouri Harness braucht eine einmalige Installation',
     unsupportedDesc: platform =>
       `Die automatische Installation beim ersten Start ist auf ${platform} noch nicht verfügbar. Öffnen Sie ein Terminal, führen Sie den Befehl unten aus und starten Sie die App dann neu. Bei späteren Starts wird dieser Schritt übersprungen.`,
     installCommand: 'Installationsbefehl',
@@ -4772,31 +4976,31 @@ export const deOverrides = {
     installTo: 'Wird installiert nach',
     retryAfterRun: "Ich hab's ausgeführt – erneut versuchen",
     chooseCloudAgents: 'Wähle die zu verbindenden Agenten aus. Der erste wird jetzt geöffnet.',
-    runLocally: 'Hermes lokal ausführen',
+    runLocally: 'Kouri Harness lokal ausführen',
     fullDesktopDownload: 'Downloadseite für die vollständige Desktop-App öffnen.',
     remoteAccessOff: 'Der Zugriff auf diesen Computer ist für entfernte Agenten anfangs deaktiviert.',
     changeCloudAccount: 'Anderes Konto oder Team verwenden',
-    setupChoiceTitle: 'Hermes Desktop einrichten',
+    setupChoiceTitle: 'Kouri Harness Desktop einrichten',
     setupChoiceDesc:
-      'Verbinden Sie diese App mit einem Hermes Gateway, das Sie bereits betreiben, oder installieren Sie Hermes lokal auf diesem Computer.',
-    connectExistingTitle: 'Mit bestehendem Hermes verbinden',
+      'Verbinden Sie diese App mit einem Kouri Harness Gateway, das Sie bereits betreiben, oder installieren Sie Kouri Harness lokal auf diesem Computer.',
+    connectExistingTitle: 'Mit bestehendem Kouri Harness verbinden',
     connectExistingShort: 'Bestehendes verbinden',
     connectExistingDesc:
       'Ein Remote-Backend mit Session-Token oder Browser-Anmeldung verwenden. Es wird keine lokale Installation gestartet.',
-    installLocalTitle: 'Hermes lokal installieren',
+    installLocalTitle: 'Kouri Harness lokal installieren',
     installLocalDesc:
-      'Hermes herunterladen, seine Python-Umgebung erstellen und das Backend auf diesem Computer ausführen.',
+      'Kouri Harness herunterladen, seine Python-Umgebung erstellen und das Backend auf diesem Computer ausführen.',
     localStartUnavailable:
-      'Die lokale Installation konnte nicht gestartet werden. Starten Sie Hermes Desktop neu und versuchen Sie es erneut.',
-    remoteSetupTitle: 'Mit bestehendem Hermes verbinden',
+      'Die lokale Installation konnte nicht gestartet werden. Starten Sie Kouri Harness Desktop neu und versuchen Sie es erneut.',
+    remoteSetupTitle: 'Mit bestehendem Kouri Harness verbinden',
     remoteSetupDesc:
-      'Geben Sie die URL Ihres Gateways ein. Hermes Desktop erkennt, ob ein Token oder eine Browser-Anmeldung nötig ist.',
+      'Geben Sie die URL Ihres Gateways ein. Kouri Harness Desktop erkennt, ob ein Token oder eine Browser-Anmeldung nötig ist.',
     remoteUrlTitle: 'Gateway-URL',
     remoteUrlDesc:
-      'Verwenden Sie die Basis-URL des Hermes Gateways, bei Remote-Gateways einschließlich https://.',
+      'Verwenden Sie die Basis-URL des Kouri Harness Gateways, bei Remote-Gateways einschließlich https://.',
     remoteUrlPlaceholder: 'https://gateway.example.com/hermes',
     probing: 'Gateway-Authentifizierung wird erkannt...',
-    probeError: 'Dieses Hermes Gateway konnte nicht erreicht werden.',
+    probeError: 'Dieses Kouri Harness Gateway konnte nicht erreicht werden.',
     probeErrorDetails: 'Details',
     identityProvider: 'Ihr Identity-Provider',
     authTitle: 'Authentifizierung',
@@ -4817,12 +5021,12 @@ export const deOverrides = {
     applyRemote: 'Übernehmen und neu verbinden',
     backToSetup: 'Zurück',
     failedTitle: 'Installation fehlgeschlagen',
-    settingUpTitle: 'Hermes Agent wird eingerichtet',
+    settingUpTitle: 'Kouri Harness wird eingerichtet',
     finishingTitle: 'Wird abgeschlossen',
     failedDesc:
-      'Einer der Installationsschritte ist fehlgeschlagen. Unter Windows kann das passieren, wenn eine andere Hermes-CLI- oder Desktop-Instanz läuft. Beenden Sie alle laufenden Hermes-Instanzen und versuchen Sie es dann erneut. Das vollständige Protokoll finden Sie in den Details unten oder im Desktop-Log.',
+      'Einer der Installationsschritte ist fehlgeschlagen. Unter Windows kann das passieren, wenn eine andere Kouri Harness-CLI- oder Desktop-Instanz läuft. Beenden Sie alle laufenden Kouri Harness-Instanzen und versuchen Sie es dann erneut. Das vollständige Protokoll finden Sie in den Details unten oder im Desktop-Log.',
     activeDesc:
-      'Das ist eine einmalige Einrichtung. Der Hermes-Installer lädt Abhängigkeiten herunter und konfiguriert Ihren Computer. Bei späteren Starts wird dieser Schritt übersprungen.',
+      'Das ist eine einmalige Einrichtung. Der Kouri Harness-Installer lädt Abhängigkeiten herunter und konfiguriert Ihren Computer. Bei späteren Starts wird dieser Schritt übersprungen.',
     progress: (completed, total) => `${completed} von ${total} Schritten fertig`,
     currentStage: stage => ` – gerade: ${stage}`,
     fetchingManifest: 'Installer-Manifest wird geholt...',
@@ -4849,12 +5053,12 @@ export const deOverrides = {
     mainModel: 'Das Modell, mit dem neue Chats starten, und wie gründlich es nachdenkt.',
     behavior: 'Wie deine Agenten mit dir sprechen und was sie in einem Chat anzeigen.',
     projectsDiscovery:
-      'Wo deine Agenten auf diesem Computer arbeiten und welche Ordner Hermes nach Projekten durchsucht.'
+      'Wo deine Agenten auf diesem Computer arbeiten und welche Ordner Kouri Harness nach Projekten durchsucht.'
   },
   freeTier: {
     providerRowTitle: 'Nous · Gratis-Tarif',
     providerRowPitch: 'Melden Sie sich mit einem Nous-Konto an, um mehr Modelle und Tools freizuschalten.',
-    readyTitle: 'Hermes ist bereit.',
+    readyTitle: 'Kouri Harness ist bereit.',
     readyCaption: 'Kostenlos · Verbindungen inklusive',
     begin: 'Loslegen',
     signInInstead: 'Stattdessen mit einem Nous-Konto anmelden',
@@ -4890,26 +5094,26 @@ export const deOverrides = {
     errorBody: 'Die Anmeldung wurde nicht abgeschlossen; starten Sie sie erneut.',
     busyHeading: 'Fast geschafft',
     busyBody: wait =>
-      `Hermes konnte Ihre Anmeldung nicht abschließen, weil der Nous-Dienst ausgelastet ist. Versuchen Sie es in ${wait} erneut. Ihre Session bleibt so lange erhalten.`,
+      `Kouri Harness konnte Ihre Anmeldung nicht abschließen, weil der Nous-Dienst ausgelastet ist. Versuchen Sie es in ${wait} erneut. Ihre Session bleibt so lange erhalten.`,
     unreachableBody:
-      'Hermes konnte den Nous-Dienst nicht erreichen, um Ihre Anmeldung abzuschließen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut. Ihre Session bleibt erhalten.',
+      'Kouri Harness konnte den Nous-Dienst nicht erreichen, um Ihre Anmeldung abzuschließen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut. Ihre Session bleibt erhalten.',
     alreadySignedInHeading: 'Bereits angemeldet.',
-    alreadySignedInBody: 'Dieses Hermes ist bereits mit einem Nous-Konto angemeldet.',
+    alreadySignedInBody: 'Dieses Kouri Harness ist bereits mit einem Nous-Konto angemeldet.',
     offer: {
-      heading: 'Mit Hermes weitermachen',
-      body: 'Sie nutzen das kostenlose Kontingent. Wenn Sie Hermes weiter verwenden, stoßen Sie bald an Grenzen. Melden Sie sich mit einem kostenlosen Nous-Konto an, um ein größeres Kontingent zu erhalten.',
+      heading: 'Mit Kouri Harness weitermachen',
+      body: 'Sie nutzen das kostenlose Kontingent. Wenn Sie Kouri Harness weiter verwenden, stoßen Sie bald an Grenzen. Melden Sie sich mit einem kostenlosen Nous-Konto an, um ein größeres Kontingent zu erhalten.',
       signIn: 'Anmelden',
       notNow: 'Nicht jetzt'
     },
     setupFailed: {
       gateClosed:
-        'Diese Hermes-Version kann ohne Nous-Konto nicht starten. Melden Sie sich an oder legen Sie eines an – kostenlos und in einer Minute erledigt.',
+        'Diese Kouri Harness-Version kann ohne Nous-Konto nicht starten. Melden Sie sich an oder legen Sie eines an – kostenlos und in einer Minute erledigt.',
       paused:
-        'Chatten ohne Anmeldung ist vorübergehend pausiert. Hermes prüft weiter. Die Anmeldung ist kostenlos, und Sie können sofort weitermachen.',
+        'Chatten ohne Anmeldung ist vorübergehend pausiert. Kouri Harness prüft weiter. Die Anmeldung ist kostenlos, und Sie können sofort weitermachen.',
       rateLimited: wait =>
-        `Gerade starten sehr viele Leute, deshalb versucht Hermes es in ${wait} erneut. Die Anmeldung ist kostenlos und überspringt das Warten.`,
+        `Gerade starten sehr viele Leute, deshalb versucht Kouri Harness es in ${wait} erneut. Die Anmeldung ist kostenlos und überspringt das Warten.`,
       unreachable:
-        'Hermes konnte den Nous-Dienst nicht erreichen. Prüfen Sie Ihre Internetverbindung und tippen Sie dann auf „Erneut versuchen“. Oder verbinden Sie vorerst einen anderen Anbieter.',
+        'Kouri Harness konnte den Nous-Dienst nicht erreichen. Prüfen Sie Ihre Internetverbindung und tippen Sie dann auf „Erneut versuchen“. Oder verbinden Sie vorerst einen anderen Anbieter.',
       serverError:
         'Beim Nous-Dienst ist ein Fehler aufgetreten. Tippen Sie gleich auf „Erneut versuchen“ oder verbinden Sie vorerst einen anderen Anbieter.',
       powRequired:
@@ -4917,7 +5121,7 @@ export const deOverrides = {
       locked:
         'Diese Session kann ohne Anmeldung nicht fortgesetzt werden. Melden Sie sich an oder legen Sie ein kostenloses Nous-Konto an, um weiterzumachen.',
       generic:
-        'Hermes konnte den kostenlosen Zugang ohne Anmeldung nicht einrichten. Die Anmeldung ist kostenlos — oder verbinden Sie einen anderen Anbieter.',
+        'Kouri Harness konnte den kostenlosen Zugang ohne Anmeldung nicht einrichten. Die Anmeldung ist kostenlos — oder verbinden Sie einen anderen Anbieter.',
       signInBelow: 'Die Anmeldung ist kostenlos. Wählen Sie unten Nous.',
       tryAgain: 'Erneut versuchen',
       retrying: 'Wird erneut versucht…'
@@ -4972,7 +5176,9 @@ export const deOverrides = {
       `Verbraucht pro Anfrage etwa ${multiplier}× so viel von deinem Plan wie ${model}.`,
     usageLessTip: (model: string) => `Verbraucht pro Anfrage weniger von deinem Plan als ${model}.`,
     sectionRecommended: 'Empfohlen',
-    sectionOther: 'Weitere Modelle'
+    sectionOther: 'Weitere Modelle',
+    usageLevels: { free: 'Kostenlos', top_tier: 'Groß' },
+    largeFootnote: 'Große Modelle zählen auch zu deinem Monatslimit für große Modelle.'
   },
   modelVisibility: {
     title: 'Modelle',
@@ -5035,7 +5241,7 @@ export const deOverrides = {
       machineStatus: (machine, status) => `Status von ${machine}: ${status}`,
 
       address: 'Adresse',
-      cloudMachine: 'Hermes-Cloud-Maschine',
+      cloudMachine: 'Kouri Harness-Cloud-Maschine',
       deviceActions: device => `Gerätedetails und Aktionen: ${device}`,
       expandAgentsFor: device => `Agenten von ${device} ausklappen`,
       collapseAgentsFor: device => `Agenten von ${device} einklappen`,
@@ -5063,7 +5269,9 @@ export const deOverrides = {
       off: 'Aus',
       offDescription: 'Ohne Genehmigungs-Abfragen ausführen',
       unread: 'Unbekannt',
-      unreadDescription: 'Dieser Agent ist gerade nicht verbunden, daher lässt sich sein Genehmigungsmodus noch nicht lesen.'
+      unreadDescription: 'Dieser Agent ist gerade nicht verbunden, daher lässt sich sein Genehmigungsmodus noch nicht lesen.',
+      auto: 'Automatisch',
+      autoDescription: 'Jeden Tool-Aufruf prüfen und bei Ablehnung nachfragen'
     },
     statusbar: {
       unknown: 'unbekannt',
@@ -5071,13 +5279,13 @@ export const deOverrides = {
       update: 'Update',
       updateInProgress: 'Update läuft',
       commitsBehind: (count, branch) => `${count} commit${count === 1 ? '' : 's'} hinter ${branch}`,
-      desktopVersion: version => `Hermes Desktop v${version}`,
+      desktopVersion: version => `Kouri Harness Desktop v${version}`,
       backendVersion: version => `Backend v${version}`,
       clientLabel: version => `Client v${version}`,
       connectionSsh: host => `SSH: ${host}`,
       connectionRemote: host => `Remote: ${host}`,
       connectionCloud: host => `Cloud: ${host}`,
-      connectionCloudTooltip: host => `Hermes Cloud · ${host}`,
+      connectionCloudTooltip: host => `Kouri Harness Cloud · ${host}`,
       connectionSshTooltip: host => `SSH · ${host}`,
       connectionRemoteTooltip: host => `Remote · ${host}`,
       backendLabel: version => `Backend v${version}`,
@@ -5242,7 +5450,7 @@ export const deOverrides = {
       'Der Gateway, auf dem dieses Terminal lief, wurde entfernt; es kann nicht wieder geöffnet werden. Schließe diesen Tab.',
     terminalGatewayNoShellBody:
       'Dieser Gateway bietet keinen Shell-Zugang; dieses Terminal kann nicht wieder geöffnet werden. Schließe diesen Tab.',
-    terminalGatewayTooOldBody: 'Das Hermes auf diesem Gateway ist zu alt für Remote-Terminals. Aktualisiere Hermes dort und öffne dann ein neues Terminal.',
+    terminalGatewayTooOldBody: 'Das Kouri Harness auf diesem Gateway ist zu alt für Remote-Terminals. Aktualisiere Kouri Harness dort und öffne dann ein neues Terminal.',
     terminalGatewayUnresolvedBody: 'Desktop konnte seine gespeicherten Gateways nicht laden, daher kann dieses Terminal noch nicht öffnen. Es öffnet sich, sobald sie geladen sind.',
     terminalDisconnectedBody:
       'Terminal getrennt. Drücke Enter, um eine neue Shell zu starten; der Verlauf bleibt erhalten.',
@@ -5312,12 +5520,12 @@ export const deOverrides = {
   },
   interfaceMode: {
     title: 'Oberflächenmodus',
-    hint: 'Ändert, was angezeigt wird, nicht was Hermes kann.',
+    hint: 'Ändert, was angezeigt wird, nicht was Kouri Harness kann.',
     sessionNote:
       'Vom einfachen Modus festgelegt. Eine Änderung hier gilt für diese Session; wechseln Sie zu „Erweitert“, um sie dauerhaft zu übernehmen.',
     simple: {
       label: 'Einfach',
-      description: 'Zum Chatten mit Hermes. Seitenleiste und Chat; keine Terminal-, Datei- oder Diff-Bereiche.'
+      description: 'Zum Chatten mit Kouri Harness. Seitenleiste und Chat; keine Terminal-, Datei- oder Diff-Bereiche.'
     },
     advanced: {
       label: 'Erweitert',
@@ -5411,7 +5619,7 @@ export const deOverrides = {
       loadingSession: 'Session wird geladen',
       showEarlier: 'Frühere Nachrichten anzeigen',
       showNewer: 'Neuere Nachrichten anzeigen',
-      loadingResponse: 'Hermes lädt eine Antwort',
+      loadingResponse: 'Kouri Harness lädt eine Antwort',
       loadingLocalModel: model => `${model} wird in den Speicher geladen`,
       processingPrompt: 'Verarbeite Prompt',
       waitingForModel: model => `Warte auf ${model}`,
@@ -5444,7 +5652,7 @@ export const deOverrides = {
       reply: 'Antworten',
       replyingTo: author => `Antwort an ${author}`,
       replyTargetUser: 'Du',
-      replyTargetAgent: 'Hermes',
+      replyTargetAgent: 'Kouri Harness',
       cancelReply: 'Antwort abbrechen',
       dismissError: 'Fehler schließen',
       responseContinuing: 'Wird fortgesetzt…',
@@ -5488,11 +5696,11 @@ export const deOverrides = {
         timeout: {
           title: provider => `${provider} nicht erreichbar`,
           body: provider =>
-            `Hermes konnte ${provider} nicht erreichen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.`
+            `Kouri Harness konnte ${provider} nicht erreichen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.`
         },
         no_reply: {
           title: 'Die Antwort ist nicht angekommen',
-          body: 'Hermes hat diesen Durchlauf beendet, aber keine Antwort hat dieses Fenster erreicht. Versuchen Sie es erneut, um sie noch einmal zu senden.'
+          body: 'Kouri Harness hat diesen Durchlauf beendet, aber keine Antwort hat dieses Fenster erreicht. Versuchen Sie es erneut, um sie noch einmal zu senden.'
         },
         stream_drop: {
           title: 'Die Antwort wurde abgebrochen',
@@ -5559,15 +5767,15 @@ export const deOverrides = {
         agent_init_failed: {
           title: 'Chat konnte nicht starten',
           body: provider =>
-            `Hermes konnte für diesen Chat keine Verbindung zu ${provider} herstellen. Versuchen Sie es erneut; wenn es weiter fehlschlägt, prüfen Sie den Anbieter in den Einstellungen.`
+            `Kouri Harness konnte für diesen Chat keine Verbindung zu ${provider} herstellen. Versuchen Sie es erneut; wenn es weiter fehlschlägt, prüfen Sie den Anbieter in den Einstellungen.`
         },
         SESSION_NOT_OWNED: {
           title: 'Chat ist woanders geöffnet',
-          body: 'Dieser Chat ist in einem anderen Hermes-Fenster oder Terminal geöffnet. Starten Sie hier einen neuen Chat oder schließen Sie ihn zuerst dort.'
+          body: 'Dieser Chat ist in einem anderen Kouri Harness-Fenster oder Terminal geöffnet. Starten Sie hier einen neuen Chat oder schließen Sie ihn zuerst dort.'
         },
         disk_full: {
           title: 'Ihre Festplatte ist voll',
-          body: 'Hermes konnte dieses Gespräch nicht speichern. Geben Sie Speicherplatz frei und versuchen Sie es erneut.'
+          body: 'Kouri Harness konnte dieses Gespräch nicht speichern. Geben Sie Speicherplatz frei und versuchen Sie es erneut.'
         },
         free_tier_disabled: {
           title: 'Anmelden, um weiterzuchatten',
@@ -5583,7 +5791,7 @@ export const deOverrides = {
         },
         free_tier_model_not_free: {
           title: 'Dieses Modell erfordert Anmeldung',
-          body: 'Hermes verwendet vorerst das kostenlose Modell. Melden Sie sich mit einem Nous-Konto an, um mehr Modelle zu nutzen – es ist kostenlos.'
+          body: 'Kouri Harness verwendet vorerst das kostenlose Modell. Melden Sie sich mit einem Nous-Konto an, um mehr Modelle zu nutzen – es ist kostenlos.'
         },
         free_tier_route: {
           title: 'Kostenloses Modell nicht erreichbar',
@@ -5631,7 +5839,7 @@ export const deOverrides = {
         `Ihr ${provider}-Nutzungslimit wurde zurückgesetzt. Versuchen Sie es erneut, um die Nachricht zu senden.`,
       errorResolvedNote: title => `${title} · Behoben, eine spätere Antwort kam durch.`,
       errorGenericProvider: 'Der KI-Dienst',
-      errorToastTitle: 'Hermes konnte die Antwort nicht fertigstellen',
+      errorToastTitle: 'Kouri Harness konnte die Antwort nicht fertigstellen',
       errorRetry: 'Erneut versuchen',
       errorSwitchToModel: (model, note) => (note ? `Zu ${model} wechseln (${note})` : `Zu ${model} wechseln`),
       errorSwitchModelFailed: 'Modell konnte nicht gewechselt werden',
@@ -5647,8 +5855,8 @@ export const deOverrides = {
       errorChooseModel: 'Modell wählen',
       errorCompressConversation: 'Gespräch komprimieren',
       errorCompressFailed: 'Das Gespräch konnte nicht komprimiert werden',
-      errorOpenHermesFolder: 'Hermes-Ordner öffnen',
-      errorOpenHermesFolderFailed: 'Der Hermes-Ordner konnte nicht geöffnet werden',
+      errorOpenHermesFolder: 'Kouri Harness-Ordner öffnen',
+      errorOpenHermesFolderFailed: 'Der Kouri Harness-Ordner konnte nicht geöffnet werden',
       errorUpdateApiKey: 'API-Key aktualisieren',
       errorSignInAgain: provider => `Erneut bei ${provider} anmelden`,
       errorSignInFreeTier: 'Bei Nous Portal anmelden oder registrieren',
@@ -5755,7 +5963,7 @@ export const deOverrides = {
       sendFailed: 'MCP-Einrichtungsantwort konnte nicht gesendet werden',
       reloadFailed:
         'Server gespeichert, aber das Neuladen der MCP-Tools schlug fehl — sie laden in der nächsten Session',
-      gatewayDisconnected: 'Hermes-Gateway ist nicht verbunden'
+      gatewayDisconnected: 'Kouri Harness-Gateway ist nicht verbunden'
     },
     tool: {
       copyCode: 'Code kopieren',
@@ -5973,21 +6181,21 @@ export const deOverrides = {
     }
   },
   prompts: {
-    gatewayDisconnected: 'Das Hermes-Gateway ist nicht verbunden',
+    gatewayDisconnected: 'Das Kouri Harness-Gateway ist nicht verbunden',
     reconnect: 'Neu verbinden',
     sudoSendFailed: 'Sudo-Passwort konnte nicht gesendet werden',
     sudoRequestClosed: 'Der Befehl wartet nicht mehr auf das Passwort. Führe ihn erneut aus.',
     secretSendFailed: 'Geheimnis konnte nicht gesendet werden',
     sudoTitle: 'Administrator-Passwort',
     sudoDesc:
-      'Prüfen Sie den Befehl, bevor Sie Ihr sudo-Passwort eingeben. Hermes behält es im Arbeitsspeicher und übergibt es an sudo, nicht an das Modell, für diesen Befehl und jeden weiteren sudo-Befehl in dieser Sitzung. Die Ausgabe des Befehls geht weiterhin an das Modell.',
+      'Prüfen Sie den Befehl, bevor Sie Ihr sudo-Passwort eingeben. Kouri Harness behält es im Arbeitsspeicher und übergibt es an sudo, nicht an das Modell, für diesen Befehl und jeden weiteren sudo-Befehl in dieser Sitzung. Die Ausgabe des Befehls geht weiterhin an das Modell.',
     sudoCommandUnavailable:
       'Dieser Agent hat den Befehl nicht mitgeliefert. Brechen Sie ab, wenn Sie ihn im Gespräch nicht überprüfen können.',
     sudoInstallDesc:
-      'Hermes benötigt Ihr sudo-Passwort, um die Bot-Screen-Pakete (TigerVNC + Xfce) auf dem Gateway-Host zu installieren. Es wird nur an diesen Host gesendet.',
+      'Kouri Harness benötigt Ihr sudo-Passwort, um die Bot-Screen-Pakete (TigerVNC + Xfce) auf dem Gateway-Host zu installieren. Es wird nur an diesen Host gesendet.',
     sudoPlaceholder: 'Sudo-Passwort',
     secretTitle: 'Geheimnis erforderlich',
-    secretDesc: 'Hermes benötigt eine Zugangsdaten, um fortzufahren.',
+    secretDesc: 'Kouri Harness benötigt eine Zugangsdaten, um fortzufahren.',
     secretPlaceholder: 'Geheimnis-Wert',
     vaultUnlockSendFailed: 'Master-Passwort konnte nicht gesendet werden',
     vaultUnlockTitle: name => `${name} entsperren`,
@@ -5999,7 +6207,7 @@ export const deOverrides = {
     vaultSaveSendFailed: 'Login konnte nicht gespeichert werden',
     vaultSaveTitle: site => `${site}-Login speichern?`,
     vaultSaveDesc: origin =>
-      `Hermes ist auf eine Anmeldeseite unter ${origin} gestoßen und hat dafür keinen Login. Geben Sie ihn einmal hier ein; er wird auf diesem Rechner verschlüsselt und in die Seite eingetragen, ohne dass das Modell das Passwort je sieht.`,
+      `Kouri Harness ist auf eine Anmeldeseite unter ${origin} gestoßen und hat dafür keinen Login. Geben Sie ihn einmal hier ein; er wird auf diesem Rechner verschlüsselt und in die Seite eingetragen, ohne dass das Modell das Passwort je sieht.`,
     vaultSaveIdentifierLabel: 'E-Mail oder Benutzername',
     vaultSaveIdentifierPlaceholder: 'name@example.com',
     vaultSavePasswordPlaceholder: 'Passwort',
@@ -6009,10 +6217,10 @@ export const deOverrides = {
     vaultCodeSendFailed: 'Code konnte nicht gesendet werden',
     vaultCodeTitle: site => `Bestätigungscode für ${site}`,
     vaultCodeDesc: site =>
-      `${site} verlangt einen Einmalcode (SMS, E-Mail oder Authenticator-App). Geben Sie ihn hier ein, Hermes trägt ihn in die Seite ein; das Modell sieht ihn nie.`,
+      `${site} verlangt einen Einmalcode (SMS, E-Mail oder Authenticator-App). Geben Sie ihn hier ein, Kouri Harness trägt ihn in die Seite ein; das Modell sieht ihn nie.`,
     vaultCodeLabel: 'Code',
     vaultCodeFootnote:
-      'Tipp: Speichern Sie den Authentifizierungsschlüssel zusammen mit diesem Login unter Einstellungen → Passwörter & Logins, dann gibt Hermes die Codes für Sie ein.',
+      'Tipp: Speichern Sie den Authentifizierungsschlüssel zusammen mit diesem Login unter Einstellungen → Passwörter & Logins, dann gibt Kouri Harness die Codes für Sie ein.',
     vaultCodeSkip: 'Überspringen',
     vaultCodeConfirm: 'Code eingeben'
   },
@@ -6048,7 +6256,7 @@ export const deOverrides = {
     sttCheckFailed: 'Konnte nicht prüfen, ob Sprach-zu-Text für diesen Agenten aktiviert ist. Versuche es erneut.',
     stopFailed: 'Stopp fehlgeschlagen',
     stopRetry: 'Erneut versuchen',
-    stopHoldNotStored: 'Gestoppt, aber die Pause der Warteschlange konnte nicht gespeichert werden: Ein Neustart von Hermes würde die wartenden Nachrichten ausführen.',
+    stopHoldNotStored: 'Gestoppt, aber die Pause der Warteschlange konnte nicht gespeichert werden: Ein Neustart von Kouri Harness würde die wartenden Nachrichten ausführen.',
     regenerateFailed: 'Regenerieren fehlgeschlagen',
     editFailed: 'Bearbeiten fehlgeschlagen',
     editTurnUnavailable: 'Dieser Turn ist nicht mehr in der Server-Historie (er wurde möglicherweise komprimiert).',
@@ -6099,8 +6307,8 @@ export const deOverrides = {
     sessionExportFailed: 'Session konnte nicht exportiert werden',
     imageSaved: 'Bild gespeichert',
     downloadStarted: 'Download gestartet',
-    restartToUseSaveImage: 'Starten Sie Hermes Desktop neu, um „Bild speichern“ zu verwenden.',
-    restartToSaveImages: 'Starten Sie Hermes Desktop neu, um Bilder zu speichern',
+    restartToUseSaveImage: 'Starten Sie Kouri Harness Desktop neu, um „Bild speichern“ zu verwenden.',
+    restartToSaveImages: 'Starten Sie Kouri Harness Desktop neu, um Bilder zu speichern',
     imageDownloadFailed: 'Bild-Download fehlgeschlagen',
     openImage: 'Bild öffnen',
     downloadImage: 'Bild herunterladen',
@@ -6138,14 +6346,14 @@ export const deOverrides = {
       },
       skills: {
         title: 'Einmal beibringen',
-        text: 'Skills sind Ordner mit Anweisungen, die Hermes lädt, wenn die Arbeit danach verlangt.'
+        text: 'Skills sind Ordner mit Anweisungen, die Kouri Harness lädt, wenn die Arbeit danach verlangt.'
       },
       messaging: {
-        title: 'Hermes abseits Ihres Schreibtischs',
+        title: 'Kouri Harness abseits Ihres Schreibtischs',
         text: 'Verbinden Sie Telegram, Discord, Slack und mehr – derselbe Agent, dasselbe Gedächtnis.'
       },
       artifacts: {
-        title: 'Alles, was Hermes gemacht hat',
+        title: 'Alles, was Kouri Harness gemacht hat',
         text: 'Bilder, Dateien und Links aus jeder Session, an einem Ort indexiert.'
       },
       cron: {
@@ -6158,7 +6366,7 @@ export const deOverrides = {
       },
       profiles: {
         title: 'Profile sind getrennt',
-        text: 'Jedes ist sein eigenes Hermes — eigene Schlüssel, eigenes Gedächtnis, eigene Sessions.'
+        text: 'Jedes ist sein eigenes Kouri Harness — eigene Schlüssel, eigenes Gedächtnis, eigene Sessions.'
       },
       'composer-mentions': {
         title: 'Anhängen und befehlen',

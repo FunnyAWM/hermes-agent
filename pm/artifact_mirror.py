@@ -1,6 +1,7 @@
 """Public, content-addressed copies of reviewed binary inputs."""
 from __future__ import annotations
 
+from collections.abc import Mapping
 import json
 import os
 from pathlib import Path
@@ -8,6 +9,7 @@ import re
 
 from pm.downloader import Source
 from pm.index_config import npm_registry, npm_registry_url
+from pm.package import InstallError
 
 _LAYOUT = json.loads(Path(__file__).with_name("artifact-mirror.json").read_text(encoding="utf-8-sig"))
 KEY_PREFIX = _LAYOUT["prefix"]
@@ -23,6 +25,10 @@ def _require_sha256(sha256: str) -> str:
     if not isinstance(sha256, str) or not _SHA256_RE.fullmatch(sha256):
         raise ValueError("A pinned input requires a full lowercase SHA256")
     return sha256
+
+# pm bootstraps before any dependency exists, so like the uv/npm index knobs
+# this mirror is env-only (see pm.index_config).
+DOWNLOAD_MIRROR_ENV = "HERMES_PM_DOWNLOAD_MIRROR"
 
 
 def object_key(sha256: str) -> str:
@@ -58,8 +64,32 @@ def load_signed_artifacts(path: Path | None = None) -> dict[str, str]:
     return {_require_sha256(upstream): _require_sha256(signed) for upstream, signed in data["win32"].items()}
 
 
+def download_mirror_prefix(env: Mapping[str, str]) -> str:
+    """The user's download-mirror prefix (ghproxy-style: ``<prefix><original-url>``), or "".
+
+    The bytes stay sha256-pinned end to end, so any mirror serving the pinned
+    content is integrity-equivalent. Sources only rotate on transport failure:
+    bytes that hash wrong abort the install right there (HashError is never
+    retried at another source), keeping the pin check fail-closed.
+    """
+    value = (env.get(DOWNLOAD_MIRROR_ENV) or "").strip().rstrip("/")
+    if not value:
+        return ""
+    if not value.startswith(("https://", "http://")):
+        raise InstallError(DOWNLOAD_MIRROR_ENV, "must be an absolute http(s) URL",
+                           "unset it or fix it, e.g. https://mirror.example.com")
+    return value + "/"
+
+
 def pinned_source(url: str, dest: Path, sha256: str) -> Source:
     archive = mirror_url(sha256)
+    prefix = download_mirror_prefix(os.environ)
+    if prefix:
+        # The user's mirror wins: they set it because the upstream hosts are
+        # unreachable from their network. A plain-http prefix is user-configured
+        # and hash-pinned, the same trust model as the LAN npm registry (#150032).
+        return Source(prefix + url, dest, sha256, fallbacks=(url, archive),
+                      http_mirror=prefix if prefix.startswith("http://") else "")
     # The lock records registry.npmjs.org; a user's npm mirror serves the same pinned bytes (#123132).
     mirrored = npm_registry_url(url, os.environ)
     # A LAN registry is often plain http (#150032). Only its rewritten URL may use it.

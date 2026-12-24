@@ -39,6 +39,7 @@ with a name allows that one name only.
 | `hermes_cli.auth` | `resolve_external_process_provider_credentials` | developer-guide / plugins docs |
 | `hermes_cli.auth_zai_kimi` | `detect_cached_zai_base_url` | developer-guide / plugins docs |
 | `hermes_cli.model_setup` | whole module | developer-guide / plugins docs |
+| `agent.i18n` | `t` | developer-guide / plugins docs |
 | `agent.image_gen_provider` | whole module | developer-guide / plugins docs |
 | `agent.memory_manager` | whole module | developer-guide / plugins docs |
 | `agent.memory_provider` | whole module | developer-guide / plugins docs |
@@ -155,6 +156,7 @@ with a name allows that one name only.
 | `hermes_cli.dashboard_auth` | whole module | PluginContext (hermes_cli/plugins_context.py) |
 | `hermes_cli.platform_actions` | whole module | PluginContext (hermes_cli/plugins_context.py) |
 | `hermes_cli.plugins` | `PluginContext` | PluginContext (hermes_cli/plugins_context.py) |
+| `hermes_cli.plugin_command_dispatch` | `PluginNotice` | PluginContext (hermes_cli/plugins_context.py) |
 | `hermes_cli.plugins_ledger` | `PluginRegistration` | PluginContext (hermes_cli/plugins_context.py) |
 | `hermes_cli.plugins_state` | `PluginState` | PluginContext (hermes_cli/plugins_context.py) |
 | `agent.runtime_cwd` | `resolve_agent_cwd` | prose in memory-provider / model-provider / terminal-environment plugin pages (tools.environments:BaseEnvironment is the package's `__all__` re-export) |
@@ -219,12 +221,12 @@ with a name allows that one name only.
 | `hermes_cli.plugin_session` | `session_source` | user-guide/features/plugins.md § Plugin code inside the gateway: how the session was created, delegated children and forks |
 | `hermes_cli.plugin_session` | `in_delegated_child` | user-guide/features/plugins.md § Plugin code inside the gateway: how the session was created, delegated children and forks |
 | `hermes_cli.plugin_session` | `fork_origin` | user-guide/features/plugins.md § Plugin code inside the gateway: how the session was created, delegated children and forks |
-| `agent.file_safety` | `get_read_block_error` | plugins/index.md § Check file paths and read YAML with Hermes's own helpers |
-| `agent.file_safety` | `raise_if_read_blocked` | plugins/index.md § Check file paths and read YAML with Hermes's own helpers |
-| `agent.file_safety` | `is_write_denied` | plugins/index.md § Check file paths and read YAML with Hermes's own helpers |
-| `agent.file_safety` | `get_write_denied_error` | plugins/index.md § Check file paths and read YAML with Hermes's own helpers |
-| `hermes_yaml` | `safe_load` | plugins/index.md § Check file paths and read YAML with Hermes's own helpers |
-| `hermes_yaml` | `safe_dump` | plugins/index.md § Check file paths and read YAML with Hermes's own helpers |
+| `agent.file_safety` | `get_read_block_error` | plugins/index.md § Check file paths and read YAML with Kouri Harness's own helpers |
+| `agent.file_safety` | `raise_if_read_blocked` | plugins/index.md § Check file paths and read YAML with Kouri Harness's own helpers |
+| `agent.file_safety` | `is_write_denied` | plugins/index.md § Check file paths and read YAML with Kouri Harness's own helpers |
+| `agent.file_safety` | `get_write_denied_error` | plugins/index.md § Check file paths and read YAML with Kouri Harness's own helpers |
+| `hermes_yaml` | `safe_load` | plugins/index.md § Check file paths and read YAML with Kouri Harness's own helpers |
+| `hermes_yaml` | `safe_dump` | plugins/index.md § Check file paths and read YAML with Kouri Harness's own helpers |
 | `hermes_cli.urllib_security` | `open_credentialed_url` | plugins/index.md § Send a credentialed HTTP request without leaking it on redirect |
 | `agent.retry_utils` | `parse_retry_after_seconds` | plugins/index.md § Read a Retry-After header the way Hermes does |
 | `agent.aux_accounting` | `main_endpoint_pricing_key` | plugins/index.md § Price a main-endpoint call with the key Hermes uses |
@@ -240,24 +242,8 @@ with a name allows that one name only.
 | `hermes_cli.profiles_run_elsewhere` | `mark_profile_run_elsewhere` | user-guide/multi-profile-gateways.md § Profiles a plugin runs elsewhere |
 | `hermes_cli.profiles_run_elsewhere` | `clear_profile_run_elsewhere` | user-guide/multi-profile-gateways.md § Profiles a plugin runs elsewhere |
 | `hermes_cli.profiles_run_elsewhere` | `run_elsewhere` | user-guide/multi-profile-gateways.md § Profiles a plugin runs elsewhere |
-| `cron.plugin_api` | whole module | plugins/index.md § Schedule a job once and read where cron delivers it |
-| `hermes_cli.gateway_platform_live` | `reconcile_running_gateway_platforms` | plugins/index.md § Reconcile a profile's platforms in a running gateway |
-| `agent.bounded_response` | `read_streaming_error_body` | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `agent.gemini_model_family` | whole module | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `agent.gemini_urls` | whole module | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `agent.output_budget_timeout` | whole module | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `agent.process_bootstrap` | `build_keepalive_http_client` | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `agent.reasoning_effort` | `bare_gemini_model_id` | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `agent.reasoning_effort` | `clamp_effort` | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `agent.reasoning_effort` | `gemini_thinking_config` | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `agent.reasoning_effort` | `gemini_top_thinking_level` | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `agent.ssl_verify` | `resolve_httpx_verify` | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `hermes_cli.auth` | `default_httpx_verify` | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `hermes_cli.auth` | `get_provider_auth_state` | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `hermes_cli.auth` | `nous_portal_base_url` | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `hermes_cli.auth` | `resolve_nous_access_token` | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `hermes_cli.config_providers` | `get_custom_provider_tls_settings` | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `tools.schema_sanitizer` | `normalize_type_array` | model-provider-plugin.md § Public helpers for native Gemini reasoning |
-| `hermes_cli.config_effective` | `load_root_config` | plugins/index.md § Read the root Hermes home's config |
-| `hermes_cli.config_effective` | `RootConfigUnavailable` | plugins/index.md § Read the root Hermes home's config |
 | `agent.estop` | `check_paused` | plugins/index.md § Hold new work while Hermes is paused |
+| `agent.runtime_session_store` | `is_worker_process` | plugins/super_agent/README.md — Super Agent managed Worker lifecycle and sandbox preflight |
+| `hermes_cli.gateway_client` | `connect_gateway` | plugins/super_agent/README.md — Super Agent managed Worker lifecycle and sandbox preflight |
+| `terminal_backends.local_command_sandbox` | `resolve_binary` | plugins/super_agent/README.md — Super Agent managed Worker lifecycle and sandbox preflight |
+| `terminal_backends.local_command_sandbox` | `settings` | plugins/super_agent/README.md — Super Agent managed Worker lifecycle and sandbox preflight |

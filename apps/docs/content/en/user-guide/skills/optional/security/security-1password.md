@@ -17,7 +17,7 @@ Set up op CLI, sign in, and read or inject secrets.
 | Source | Optional — install with `hermes skills install official/security/1password` |
 | Path | `optional-skills/security/1password` |
 | Version | `1.2.0` |
-| Author | arceus77-7, enhanced by Hermes Agent |
+| Author | arceus77-7, enhanced by Kouri Harness |
 | License | MIT |
 | Platforms | linux, macos, windows |
 | Tags | `security`, `secrets`, `1password`, `op`, `cli` |
@@ -25,7 +25,7 @@ Set up op CLI, sign in, and read or inject secrets.
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Kouri Harness loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
 # 1Password CLI
@@ -36,14 +36,14 @@ Use this skill when the user wants secrets managed through 1Password instead of 
 
 - 1Password account
 - 1Password CLI (`op`) installed
-- For `op` in the Hermes terminal: desktop app integration (you approve access in the app)
-- `tmux` available for stable authenticated sessions during Hermes terminal calls
+- For `op` in the Kouri Harness terminal: desktop app integration (you approve access in the app)
+- `tmux` available for stable authenticated sessions during Kouri Harness terminal calls
 
 Commands the model runs (terminal, `execute_code`, MCP servers) do not inherit 1Password credentials:
 not `OP_SERVICE_ACCOUNT_TOKEN`, not the Connect settings (`OP_CONNECT_HOST`, `OP_CONNECT_TOKEN`) and not
 the `op signin` session variables (`OP_SESSION`, `OP_SESSION_<account>`), even when they are in `.env`,
-the environment Hermes was started from, or `terminal.env_passthrough`. A token or session reads
-whatever its account is granted. Hermes' own 1Password lookups (`op://` references for its provider
+the environment Kouri Harness was started from, or `terminal.env_passthrough`. A token or session reads
+whatever its account is granted. Kouri Harness' own 1Password lookups (`op://` references for its provider
 keys, `hermes secrets onepassword setup`) keep them; to run `op` with them yourself, use your own shell.
 
 ## When to Use
@@ -56,18 +56,18 @@ keys, `hermes secrets onepassword setup`) keep them; to run `op` with them yours
 
 ## Authentication Methods
 
-### Desktop App Integration (the Hermes terminal)
+### Desktop App Integration (the Kouri Harness terminal)
 
 1. Enable in 1Password desktop app: Settings → Developer → Integrate with 1Password CLI
 2. Ensure app is unlocked
 3. Run `op signin` and approve the prompt in the app; it asks again once that approval expires
 
-### Service Account (Hermes's own secret resolution, or your own shell)
+### Service Account (Kouri Harness's own secret resolution, or your own shell)
 
-A service-account token in `${HERMES_HOME:-~/.hermes}/.env` lets Hermes resolve `op://` references for
+A service-account token in `${HERMES_HOME:-~/.hermes}/.env` lets Kouri Harness resolve `op://` references for
 its own provider keys at startup (`hermes secrets onepassword setup`). It is stripped from the processes the
-agent spawns, so `op` run through the Hermes terminal does not see it. To use the token with `op`
-directly, run those commands in your own shell, outside Hermes:
+agent spawns, so `op` run through the Kouri Harness terminal does not see it. To use the token with `op`
+directly, run those commands in your own shell, outside Kouri Harness:
 
 ```bash
 export OP_SERVICE_ACCOUNT_TOKEN="your-token-here"
@@ -76,8 +76,8 @@ op whoami  # verify — should show Type: SERVICE_ACCOUNT
 
 ### Connect Server (self-hosted; your own shell)
 
-Like the service-account token, the Connect settings are not passed to the Hermes terminal. Set them
-in your own shell, outside Hermes:
+Like the service-account token, the Connect settings are not passed to the Kouri Harness terminal. Set them
+in your own shell, outside Kouri Harness:
 
 ```bash
 export OP_CONNECT_HOST="http://localhost:8080"
@@ -107,12 +107,12 @@ op --version
 
 3. Choose an auth method above and configure it.
 
-## Hermes Execution Pattern (desktop app flow)
+## Kouri Harness Execution Pattern (desktop app flow)
 
-Hermes terminal commands are non-interactive by default and can lose auth context between calls.
+Kouri Harness terminal commands are non-interactive by default and can lose auth context between calls.
 For reliable `op` use with desktop app integration, run sign-in and secret operations inside a dedicated tmux session.
 
-Note: session variables from an `op signin` run before Hermes started, a service-account token and
+Note: session variables from an `op signin` run before Kouri Harness started, a service-account token and
 the Connect settings are never available here (see Requirements). Sign in inside the tmux session.
 
 ```bash
@@ -171,12 +171,12 @@ op run -- sh -c '[ -n "$DB_PASSWORD" ] && echo "DB_PASSWORD is set" || echo "DB_
 - Never print raw secrets back to user unless they explicitly request the value.
 - Prefer `op run` / `op inject` instead of writing secrets into files.
 - If command fails with "account is not signed in", run `op signin` again in the same tmux session.
-- If desktop app integration is unavailable (headless/CI), `op` cannot run from the Hermes terminal: run it in the user's own shell (service account or Connect), or let Hermes resolve `op://` references itself.
+- If desktop app integration is unavailable (headless/CI), `op` cannot run from the Kouri Harness terminal: run it in the user's own shell (service account or Connect), or let Kouri Harness resolve `op://` references itself.
 
 ## CI / Headless note
 
-For non-interactive use outside Hermes, authenticate with `OP_SERVICE_ACCOUNT_TOKEN` or a Connect server and
-avoid interactive `op signin`. Service accounts require CLI v2.18.0+. Neither reaches the Hermes terminal.
+For non-interactive use outside Kouri Harness, authenticate with `OP_SERVICE_ACCOUNT_TOKEN` or a Connect server and
+avoid interactive `op signin`. Service accounts require CLI v2.18.0+. Neither reaches the Kouri Harness terminal.
 
 ## References
 

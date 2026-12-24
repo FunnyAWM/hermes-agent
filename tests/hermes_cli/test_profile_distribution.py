@@ -152,7 +152,7 @@ class TestVersionRequires:
         if ok:
             check_hermes_requires(spec, cur)
         else:
-            with pytest.raises(DistributionError, match="requires Hermes"):
+            with pytest.raises(DistributionError, match="requires Kouri Harness"):
                 check_hermes_requires(spec, cur)
 
     def test_parse_semver_handles_prerelease(self):
@@ -384,7 +384,7 @@ class TestInstall:
 
 
     def test_install_enforces_hermes_requires(self, profile_env, monkeypatch):
-        # Pin current Hermes version to something well below the requirement
+        # Pin current Kouri Harness version to something well below the requirement
         monkeypatch.setattr(
             "hermes_cli.version_info.get_version_info",
             lambda: SimpleNamespace(base_version="0.1.0"),
@@ -396,7 +396,7 @@ class TestInstall:
             hermes_requires=">=99.0.0",
         )
         staged = _make_staging_dir(profile_env, "future", manifest=mf)
-        with pytest.raises(DistributionError, match="requires Hermes"):
+        with pytest.raises(DistributionError, match="requires Kouri Harness"):
             install_distribution(str(staged), name="future")
 
 

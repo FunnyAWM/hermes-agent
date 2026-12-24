@@ -214,6 +214,14 @@ _PERMISSION_DENIED_RE = re.compile(
 
 _SHELL_EXEC_FAILURE_CODES = frozenset({126, 127})
 
+# A confined Windows session runs commands under PowerShell, where the POSIX fallbacks
+# (find/grep/ls/head) do not exist: without rg there is no engine to fall back to, and
+# degrading silently would report "no matches" for a tree that was never walked.
+_SANDBOXED_WINDOWS_SEARCH_ERROR = (
+    "sandboxed Windows file search needs ripgrep (rg): the command sandbox runs PowerShell, "
+    "so there is no 'find'/'grep' to fall back to. Install ripgrep: "
+    "https://github.com/BurntSushi/ripgrep#installation")
+
 _FIND_QUOTES_RE = re.compile(r"^['\u2018]|['\u2019]$")
 
 # The native rg runner keeps at most this much stderr (a huge tree of unreadable dirs
@@ -656,7 +664,7 @@ class Searcher:
         self._rg_modified_capability[executable] = error
         return error
 
-    # --- native rg transport (local POSIX) --------------------------------------
+    # --- native rg transport (host filesystem) ----------------------------------
 
     def _rg_spawn_cwd(self, args: list[str]) -> tuple[str, Optional[str]]:
         """Where a native rg starts, and the refusal when there is no right place: the session
@@ -1121,6 +1129,15 @@ class Searcher:
         """Sort paths newest-first using metadata from the active backend."""
         if len(paths) < 2:
             return paths
+        if sys.platform == "win32" and self._native_read_enabled():
+            # A confined Windows shell is PowerShell, which has no ``stat`` loop to pipe
+            # paths through; the files are on this host, so read the timestamps directly.
+            def _mtime(item: str) -> float:
+                try:
+                    return os.stat(self._native_path(item)).st_mtime
+                except OSError:
+                    return 0.0
+            return sorted(paths, key=_mtime, reverse=True)
 
         script = (
             'while IFS= read -r item || [ -n "$item" ]; do '
@@ -1236,6 +1253,8 @@ class Searcher:
             finally:
                 _release_filename_search_roots(keys)
 
+        if sys.platform == "win32" and self._native_read_enabled():
+            return SearchResult(error=_SANDBOXED_WINDOWS_SEARCH_ERROR)
         # A local find rooted at/above $HOME or a filesystem root can take minutes and
         # prompt on protected paths: refuse before invoking find.
         if any(self._is_broad_local_search_root(root) for root in roots):
@@ -1424,6 +1443,8 @@ class Searcher:
                                           rg_executable=self.shell.resolve_command("rg") or "rg")
         elif self.shell.has_command('grep'):
             result = self._search_with_grep(pattern, path, file_glob, limit, offset, output_mode, context)
+        elif sys.platform == "win32" and self._native_read_enabled():
+            return SearchResult(error=_SANDBOXED_WINDOWS_SEARCH_ERROR)
         else:
             return SearchResult(
                 error="Content search requires ripgrep (rg) or grep. "

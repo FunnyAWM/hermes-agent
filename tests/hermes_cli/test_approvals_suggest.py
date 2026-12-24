@@ -1,6 +1,6 @@
 """Tests for ``hermes approvals suggest`` (hermes_cli/approvals_suggest.py).
 
-Approval history in Hermes is implied, not ledgered: the session DB
+Approval history in Kouri Harness is implied, not ledgered: the session DB
 (state.db) stores every assistant ``terminal`` tool call plus its paired
 ``role='tool'`` result. A dangerous-classified command whose result carries the
 "approved by the user" note is one a person approved at the prompt. These tests build

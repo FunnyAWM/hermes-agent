@@ -6,7 +6,7 @@ import { $inboxAvailable } from '@/store/inbox'
 import { type InterfaceMode, shownInMode } from '@/store/interface-mode'
 import { applySidebarNavPrefs } from '@/store/sidebar-nav'
 
-import { ARTIFACTS_ROUTE, CAPABILITIES_ROUTE, CRON_ROUTE, MESSAGING_ROUTE } from '../../routes'
+import { ARTIFACTS_ROUTE, CAPABILITIES_ROUTE, CRON_ROUTE, MEMORY_ROUTE, MESSAGING_ROUTE } from '../../routes'
 import type { AppView } from '../../routes'
 import type { SidebarNavItem } from '../../types'
 
@@ -23,6 +23,13 @@ export const SIDEBAR_NAV: SidebarNavItem[] = [
     keybindActionId: 'session.new'
   },
   {
+    id: 'memory',
+    label: '',
+    icon: props => <Codicon name="book" {...props} />,
+    route: MEMORY_ROUTE,
+    keybindActionId: 'nav.memory'
+  },
+  {
     id: 'capabilities',
     label: '',
     icon: props => <Codicon name="symbol-misc" {...props} />,
@@ -37,7 +44,7 @@ export const SIDEBAR_NAV: SidebarNavItem[] = [
     keybindActionId: 'nav.messaging'
   },
   INBOX_NAV_ITEM,
-  // Artifacts and Scheduled jobs are outputs of running Hermes the developer
+  // Artifacts and Scheduled jobs are outputs of running Kouri Harness the developer
   // way; Capabilities and Messaging are how anyone sets it up.
   {
     id: 'artifacts',
@@ -63,6 +70,7 @@ const NAV_VIEWS: Partial<Record<string, AppView>> = {
   capabilities: 'capabilities',
   cron: 'cron',
   inbox: 'inbox',
+  memory: 'memory',
   messaging: 'messaging'
 }
 

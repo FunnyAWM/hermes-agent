@@ -84,6 +84,7 @@ import { PortalSafetySettings } from './portal-safety-fields'
 import { EmptyState, ListRow, SettingsContent, SettingsSkeleton, ToggleRow } from './primitives'
 import { SettingsProfileScope, useSettingsOwner, useSettingsRequestScope } from './profile-scope'
 import { QuickEntrySettings } from './quick-entry-settings'
+import { SandboxProfilesPanel } from './sandbox-profiles-panel'
 import { SettingsCard, SettingsOverview } from './settings-card'
 import { NATIVE_CONTROL_OFFERED, SETTING_IDS, settingElementId } from './settings-manifest'
 import { useSettingsEditsActiveAgent } from './settings-owner-request'
@@ -1060,6 +1061,12 @@ function ConfigSettingsInner({
         sectionId={activeSectionId}
         subpage={agentModel ? undefined : subpage}
         writeScope={writeScope}
+      />
+      <SandboxProfilesPanel
+        activeSectionId={activeSectionId}
+        config={config}
+        onChange={updateConfig}
+        subpage={subpage}
       />
       {activeSectionId === 'voice' && !compactAgent ? <VoiceDesktopRows subpage={subpage} /> : null}
       {showEmptyState ? <EmptyState description={c.emptyDesc} title={c.emptyTitle} /> : renderFields(trailingFields)}

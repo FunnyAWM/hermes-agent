@@ -631,7 +631,7 @@ def test_sanitize_keeps_results_when_server_reuses_one_tool_call_id():
 
 
 def test_sanitize_preserves_deterministic_local_ids_across_turns():
-    """Hermes' own deterministic call ids (fn-name+args hashes / local
+    """Kouri Harness' own deterministic call ids (fn-name+args hashes / local
     counters) legitimately repeat across turns — both must survive.
 
     Scenario surfaced in #76632: two image_generate rounds emit the same

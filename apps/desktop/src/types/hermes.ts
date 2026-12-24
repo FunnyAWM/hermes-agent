@@ -125,7 +125,7 @@ export interface OAuthProvider {
   disconnect_confirm?: string
   disconnect_label?: string
   /** Shell command that clears an external provider's credentials, run in the
-   *  embedded terminal. Null when Hermes doesn't know how to remove it. */
+   *  embedded terminal. Null when Kouri Harness doesn't know how to remove it. */
   disconnect_command?: null | string
   disconnect_hint?: null | string
   disconnectable?: boolean
@@ -1008,7 +1008,7 @@ export interface SessionRuntimeInfo {
   /** Canonical snapshot only: the session replay epoch and event sequence its pending set reflects. */
   replay_epoch?: string
   last_sequence?: number
-  approval_mode?: 'manual' | 'off' | 'smart'
+  approval_mode?: 'manual' | 'off' | 'smart' | 'auto'
   branch?: string
   config_warning?: string
   credential_warning?: string
@@ -1227,7 +1227,7 @@ export interface ProfileSetupCommand {
 
 // The desktop appearance/interface overlay bundled into a profile export as
 // `desktop.json`. Everything optional — an archive exported by an older (or
-// non-desktop) Hermes simply carries none of it. See store/profile-share.ts.
+// non-desktop) Kouri Harness simply carries none of it. See store/profile-share.ts.
 export interface ProfileDesktopOverlay {
   /** Overlay schema version (1). */
   version?: number
@@ -1302,7 +1302,7 @@ export interface SkillInfo extends Partial<CatalogManagedInstallation> {
   name: string
   /** Total observed activity (use + view + patch). Absent on older backends. */
   usage?: number
-  /** 'agent' = learned/local (editable), 'bundled' = ships with Hermes, 'hub' = installed,
+  /** 'agent' = learned/local (editable), 'bundled' = ships with Kouri Harness, 'hub' = installed,
    * 'external' = mounted from skills.external_dirs (externally authored, still editable). */
   provenance?: 'agent' | 'bundled' | 'external' | 'hub' | 'provider'
   /** User lock: the AGENT may not change this skill (the user still can). Absent on older backends. */
@@ -1310,7 +1310,7 @@ export interface SkillInfo extends Partial<CatalogManagedInstallation> {
 }
 
 /** One entry of the built-in optional-skills catalog (optional-skills/ in the
- *  repo) — official skills that ship with Hermes but install on demand. */
+ *  repo) — official skills that ship with Kouri Harness but install on demand. */
 export interface OfficialSkillInfo {
   category: string
   description: string
@@ -1455,7 +1455,7 @@ export interface ToolsetModelsResponse {
  *  cua-driver runs on macOS, Windows, and Linux. `ready` is the single OS-aware
  *  readiness signal: on macOS both TCC grants (Accessibility + Screen
  *  Recording, which attach to cua-driver's own `com.trycua.driver` identity,
- *  not Hermes); elsewhere, driver health from `cua-driver doctor`. `null`
+ *  not Kouri Harness); elsewhere, driver health from `cua-driver doctor`. `null`
  *  means unknown (binary missing / probe failed). */
 export interface ComputerUsePermissionSource {
   attribution?: string
@@ -1776,6 +1776,7 @@ export interface BackendUpdateCheckResponse {
   install_method: string
   current_version: string
   behind: number | null
+  reason?: null | string
   update_available: boolean
   /** A stable release this build already contains: applying it moves back. */
   rollback_to?: null | string

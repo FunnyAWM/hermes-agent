@@ -24,6 +24,7 @@ import {
 import { $portalShell, usePortalShell } from '@/store/shell-variant'
 
 import { connectionsCopy } from '../capabilities/connectors/redesign/connections-copy'
+import { MemoryView } from '../memory'
 import { RouteTileContext } from '../overlays/overlay-view'
 import {
   ArtifactsView,
@@ -43,6 +44,7 @@ import {
   contributedRoutes,
   CRON_ROUTE,
   INBOX_ROUTE,
+  MEMORY_ROUTE,
   MESSAGING_ROUTE,
   PROFILES_ROUTE,
   ROUTES_AREA,
@@ -76,6 +78,7 @@ const BUILTIN_PAGES: Record<string, BuiltinPage> = {
     label: () => 'Hermes Market'
   },
   [INBOX_ROUTE]: { render: () => <InboxView />, title: 'Inbox', label: t => t.sidebar.nav.inbox },
+  [MEMORY_ROUTE]: { render: () => <MemoryView />, title: 'Memory', label: t => t.sidebar.nav.memory },
   [CRON_ROUTE]: {
     render: () => <CronView onClose={() => closeRouteTile(CRON_ROUTE)} />,
     title: 'Routines',

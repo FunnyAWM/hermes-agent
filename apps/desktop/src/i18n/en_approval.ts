@@ -2,14 +2,15 @@ import type { ApprovalCopy } from './types_approval'
 
 export const enApproval: ApprovalCopy = {
   gatewayDisconnected:
-    'Hermes is offline right now. The command is still waiting for your answer (until the approval timeout). Reconnect, then send it again.',
+    'Kouri Harness is offline right now. The command is still waiting for your answer (until the approval timeout). Reconnect, then send it again.',
   sendFailed: 'Could not send your answer',
   reconnect: 'Reconnect',
   timedOutSystemLine:
-    'Approval timed out — the command was not run. Ask Hermes to try again, or raise the limit in Settings → Safety → Approval timeout.',
+    'Approval timed out — the command was not run. Ask Kouri Harness to try again, or raise the limit in Settings → Safety → Approval timeout.',
   openSafetySettings: 'Open Safety settings',
   run: 'Run',
   command: 'Command',
+  justification: 'Justification',
   commandDetails: 'Command details',
   moreOptions: 'More approval options',
   allowSession: 'Allow this session',
@@ -18,27 +19,27 @@ export const enApproval: ApprovalCopy = {
   reject: 'Reject',
   alwaysTitle: 'Always allow this command?',
   alwaysDescription: pattern =>
-    `This adds the “${pattern}” pattern to your permanent allowlist (~/.hermes/config.yaml). Hermes won’t ask again for commands like this — in this session or any future one.`,
+    `This adds the “${pattern}” pattern to your permanent allowlist (~/.hermes/config.yaml). Kouri Harness won’t ask again for commands like this — in this session or any future one.`,
   alwaysAllow: 'Always allow',
   deny: 'Deny',
   allow: 'Allow',
   allowHint: 'Until the sandbox is switched off',
   denyReason: 'Reason for denying',
-  denyReasonPlaceholder: 'Tell Hermes why (optional)',
+  denyReasonPlaceholder: 'Tell Kouri Harness why (optional)',
   access: {
     title: 'Folder access',
     readOnly: 'Read only',
     readWrite: 'Read and write',
     timedOut: folder =>
-      `The request timed out — access to the folder ${folder} was not granted. Ask Hermes to try again.`,
+      `The request timed out — access to the folder ${folder} was not granted. Ask Kouri Harness to try again.`,
     alwaysTitle: 'Always allow this folder?',
-    alwaysDescription: 'The folder is added to this profile’s sandbox. Hermes won’t ask again for it in any chat.'
+    alwaysDescription: 'The folder is added to this profile’s sandbox. Kouri Harness won’t ask again for it in any chat.'
   },
   network: {
     title: 'Website access',
-    timedOut: site => `The request timed out — access to ${site} was not granted. Ask Hermes to try again.`,
+    timedOut: site => `The request timed out — access to ${site} was not granted. Ask Kouri Harness to try again.`,
     alwaysTitle: 'Always allow this site?',
-    alwaysDescription: 'The site is added to this profile’s allowed sites. Hermes won’t ask again for it in any chat.'
+    alwaysDescription: 'The site is added to this profile’s allowed sites. Kouri Harness won’t ask again for it in any chat.'
   },
   effect: {
     sendsTo: 'Sends to',
@@ -49,9 +50,9 @@ export const enApproval: ApprovalCopy = {
     accountUnknown: 'the signed-in account (not known until a call on this app runs)',
     undoable: 'Can be undone.',
     notUndoable: 'Can’t be undone.',
-    recipientsUnread: 'recipients not read by Hermes',
-    undoUnknown: 'Hermes can’t tell whether this can be undone.',
-    unread: 'Not read by Hermes'
+    recipientsUnread: 'recipients not read by Kouri Harness',
+    undoUnknown: 'Kouri Harness can’t tell whether this can be undone.',
+    unread: 'Not read by Kouri Harness'
   },
   device: {
     badge: 'Your computer',
@@ -69,12 +70,12 @@ export const enApproval: ApprovalCopy = {
     alwaysAllowMenu: 'Always allow new jobs…',
     alwaysTitle: 'Always allow new jobs?',
     alwaysDescription:
-      'Jobs Hermes suggests that only message you will save without asking first. Jobs that post anywhere else, and every change to a job, still ask. To be asked again, remove cron_create from command_allowlist in config.yaml.',
+      'Jobs Kouri Harness suggests that only message you will save without asking first. Jobs that post anywhere else, and every change to a job, still ask. To be asked again, remove cron_create from command_allowlist in config.yaml.',
     timedOutSystemLine:
-      'Approval timed out — the job was not created. Ask Hermes to try again, or raise the limit in Settings → Safety → Approval timeout.',
+      'Approval timed out — the job was not created. Ask Kouri Harness to try again, or raise the limit in Settings → Safety → Approval timeout.',
     editTitle: 'Change this job?',
     editTimedOutSystemLine:
-      'Approval timed out — the job was not changed. Ask Hermes to try again, or raise the limit in Settings → Safety → Approval timeout.',
+      'Approval timed out — the job was not changed. Ask Kouri Harness to try again, or raise the limit in Settings → Safety → Approval timeout.',
     batchTitle: 'Schedule these jobs?',
     batchSelected: (kept: number, total: number) => `${kept} of ${total} selected`,
     batchNone: 'Select at least one job to allow',
@@ -98,7 +99,7 @@ export const enApproval: ApprovalCopy = {
     device: 'Your computer',
     availabilityLabel: 'Available',
     availability: { verified: 'Verified now', configured: 'Configured, not checked yet', unavailable: 'Unavailable', unknown: 'Unknown' },
-    unavailableNotice: 'Unavailable right now. This command will not run, and Hermes will not run it anywhere else instead.',
+    unavailableNotice: 'Unavailable right now. This command will not run, and Kouri Harness will not run it anywhere else instead.',
     filesLabel: 'Files',
     files: { host: 'That entire host', device: 'Your whole computer', unknown: 'Not reported' },
     filesNone: 'No folders mounted',

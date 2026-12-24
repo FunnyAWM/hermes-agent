@@ -262,7 +262,7 @@ def test_month_row_only_when_the_server_lists_it():
 
 def test_picker_draws_whatever_allowances_the_server_lists():
     """A new allowance (a 5-hour window) shows with the server's label and stops every model when full,
-    with no Hermes release; the order is the server's."""
+    with no Kouri Harness release; the order is the server's."""
     usage = picker_usage_from_account(SimpleNamespace(
         logged_in=True, subscription=SimpleNamespace(plan="Window Plan"),
         usage_window=SimpleNamespace(gauges=[

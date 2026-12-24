@@ -4,6 +4,7 @@ import { getApiRequestProfile } from '@/api/client'
 import { clearLatestSessionMessagesPrefetch } from '@/api/sessions'
 import type { ClientSessionState } from '@/app/types'
 import { purgeInFlightTurnJournals } from '@/lib/inflight-turn-journal'
+import { invalidateSessionListQueries } from '@/lib/query-client'
 import { stampRowsWithOwningConnection } from '@/lib/session-owner-stamp'
 import { clearQueuedPrompts } from '@/store/composer-queue'
 import { resetSessionBackground } from '@/store/composer-status'
@@ -31,6 +32,7 @@ import {
 import { clearSessionControl } from '@/store/session-control'
 import { type CapturedPinSync, capturePinEdits, forgetPinSyncState } from '@/store/session-pin-sync'
 import { beginSessionMutation, tombstoneSessions, untombstoneSessions } from '@/store/session-removal'
+import { broadcastSessionsChanged } from '@/store/session-sync'
 import {
   profileScopeForSessionOwner,
   sessionOwnerRouteFromRow,
@@ -384,6 +386,8 @@ function ownerScopedDeletion(
     }
 
     clearLatestSessionMessagesPrefetch()
+    invalidateSessionListQueries()
+    broadcastSessionsChanged({ removed: removedIds })
   }
 
   return { canClearId, cleanup, ownsRuntime, removeRows }

@@ -106,9 +106,9 @@ def test_importable_sdk_does_not_bypass_pm_constraints(monkeypatch, capsys, key,
     if refused:
         assert "outside frozen feature set" in output
         assert "Retry with: hermes tools" in output
-        assert "Restart Hermes" not in output
+        assert "Restart Kouri Harness" not in output
     else:
-        assert "Restart Hermes" in output
+        assert "Restart Kouri Harness" in output
 
 
 def test_failed_post_setup_hook_exits_nonzero(capsys):

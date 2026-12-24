@@ -13,27 +13,27 @@ export const userMessagesEn = {
 
     backend: {
       restarting: 'Hermes stopped unexpectedly — restarting and reopening your chat (the reply in progress was lost).',
-      restartingActivity: 'Hermes stopped unexpectedly · restarting…',
-      connectionLost: 'Connection to Hermes lost — reconnecting and reopening your chat…',
+      restartingActivity: 'Kouri Harness stopped unexpectedly · restarting…',
+      connectionLost: 'Connection to Kouri Harness lost — reconnecting and reopening your chat…',
       connectionLostActivity: 'connection lost · reconnecting…',
-      gaveUpTitle: 'Hermes stopped and could not be restarted. Your chat is saved.',
+      gaveUpTitle: 'Kouri Harness stopped and could not be restarted. Your chat is saved.',
       /** `{0}` = process exit code. */
       gaveUpTitleWithCode: (code: string) =>
-        `Hermes stopped (exit code ${code}) and could not be restarted. Your chat is saved.`,
+        `Kouri Harness stopped (exit code ${code}) and could not be restarted. Your chat is saved.`,
       gaveUpReconnect:
-        'Hermes keeps trying to reconnect in the background and reopens this chat when it succeeds; if it does not, type /resume.',
+        'Kouri Harness keeps trying to reconnect in the background and reopens this chat when it succeeds; if it does not, type /resume.',
       gaveUpLogs: 'Type /logs for the full log, or /quit and run `hermes doctor` to check the install.',
-      gaveUpActivity: 'Hermes stopped · /logs for details',
+      gaveUpActivity: 'Kouri Harness stopped · /logs for details',
       /** `{0}` = seconds until the next attempt. */
       reconnecting: (secs: string) => `retrying in ${secs}s`,
       /** `{0}` = seconds until the next attempt, `{1}` = attempt number. */
       reconnectingAttempt: (secs: string, attempt: string) => `retrying in ${secs}s (attempt ${attempt})`,
       slowStart:
-        'Hermes is taking longer than usual to start. Still waiting… If it never connects: /logs shows the last backend output; /quit and run `hermes doctor`.',
+        'Kouri Harness is taking longer than usual to start. Still waiting… If it never connects: /logs shows the last backend output; /quit and run `hermes doctor`.',
       slowStartStatus: 'still starting…',
-      stderrProblem: 'Something went wrong inside Hermes · /logs for details',
+      stderrProblem: 'Something went wrong inside Kouri Harness · /logs for details',
       /** `{0}` = the Python exception class name (e.g. `ValueError`). */
-      stderrProblemNamed: (what: string) => `Something went wrong inside Hermes (${what}) · /logs for details`
+      stderrProblemNamed: (what: string) => `Something went wrong inside Kouri Harness (${what}) · /logs for details`
     },
 
     rpc: {
@@ -46,18 +46,18 @@ export const userMessagesEn = {
       /** `{0}` = the JSON-RPC method name the backend does not serve. Not a version claim. */
       methodUnavailable: (method: string) => `This Hermes backend does not provide ${method}, so that was not done.`,
       versionSkew:
-        'The terminal UI and the Hermes backend are out of sync (different versions). Run /update, or exit and run `hermes update`, then start the TUI again.',
+        'The terminal UI and the Kouri Harness backend are out of sync (different versions). Run /update, or exit and run `hermes update`, then start the TUI again.',
       sessionNotFound:
         'This chat is no longer attached to the backend (it was idle or the backend restarted). Your history is saved: type /resume to reopen it.',
       /** The owner refused a control on a chat whose launch API key changed or was removed. */
       launchCredentialsChanged:
         "This chat can't use the API key it was started with any more (it changed or was removed), so that was not done. A chat never switches to a different key on its own. Type /new to start a new chat on your current key.",
       sessionReadOnly:
-        'This chat is stored history Hermes can show but not continue, so your message was not run. Use /new to start a new chat.',
+        'This chat is stored history Kouri Harness can show but not continue, so your message was not run. Use /new to start a new chat.',
       sessionHasChildren:
         'This chat has child sessions (such as subagent runs) that deleting it would remove too, so it was not deleted.',
       notConnected:
-        'Hermes is not connected right now, so that was not sent. It reconnects automatically; wait a moment and try again, or type /logs if this persists.',
+        'Kouri Harness is not connected right now, so that was not sent. It reconnects automatically; wait a moment and try again, or type /logs if this persists.',
       noReply:
         'Hermes is taking too long to answer; it may be busy. Wait a moment and try again; if it keeps happening, type /logs and report the last lines.',
       disconnected: 'Lost the connection to Hermes. It reconnects automatically; wait a moment and try again.',
@@ -154,7 +154,7 @@ export const userMessagesEn = {
           hint: 'Check the endpoint is running, then /retry.'
         },
         gateway: {
-          title: 'Hermes hit an internal error while running this turn',
+          title: 'Kouri Harness hit an internal error while running this turn',
           hint: 'Send /retry; type /logs for the trace.',
           hintNoRetry: 'Pick another model with /model; type /logs for the trace.'
         },

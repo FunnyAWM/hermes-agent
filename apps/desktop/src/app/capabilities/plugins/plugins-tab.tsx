@@ -882,7 +882,7 @@ export const PluginsTab = memo(function PluginsTab({
   drilldownActive?: boolean
   onDrilldownChange?: (active: boolean) => void
 }) {
-  const { t } = useI18n()
+  const { locale, t } = useI18n()
   const owner = useSettingsOwner()
   const redesigned = useStore($capabilitiesManagedPerAgent)
   const p = t.skills.plugins
@@ -952,8 +952,8 @@ export const PluginsTab = memo(function PluginsTab({
   // the classic page lists — a unified package's desktop half joins its agent
   // package, and a standalone desktop plugin keeps its own row.
   const packages = useMemo(
-    () => mergePluginPackages(Object.values(desktopRecords), agentRows.filter(isDesktopRelevantPlugin)),
-    [agentRows, desktopRecords]
+    () => mergePluginPackages(Object.values(desktopRecords), agentRows.filter(isDesktopRelevantPlugin), locale),
+    [agentRows, desktopRecords, locale]
   )
 
   const [selectedEntryId, setSelectedEntryId] = useState<string | null>(null)

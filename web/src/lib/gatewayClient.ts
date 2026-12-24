@@ -53,7 +53,7 @@ export class GatewayClient extends JsonRpcGatewayClient {
     const authParam = token ? (["token", token] as const) : await buildWsAuthParam();
     if (!authParam[1]) {
       throw new Error(
-        `${SESSION_TOKEN_UNAVAILABLE} — page must be served by the Hermes dashboard server`,
+        `${SESSION_TOKEN_UNAVAILABLE} — page must be served by the Kouri Harness dashboard server`,
       );
     }
 

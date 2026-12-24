@@ -60,6 +60,7 @@ class CliHandlers:
     cmd_skin: Callable
     cmd_slack: Callable
     cmd_status: Callable
+    cmd_sync: Callable
     cmd_tools: Callable
     cmd_uninstall: Callable
     cmd_update: Callable
@@ -335,6 +336,12 @@ def _reg_pairing(sp, _p, h: CliHandlers) -> None:
     build_pairing_parser(sp, cmd_pairing=h.cmd_pairing)
 
 
+def _reg_sync(sp, _p, h: CliHandlers) -> None:
+    from hermes_cli.subcommands.sync import build_sync_parser
+
+    build_sync_parser(sp, cmd_sync=h.cmd_sync)
+
+
 def _reg_skills(sp, _p, h: CliHandlers) -> None:
     from hermes_cli.subcommands.skills import build_skills_parser
 
@@ -547,6 +554,7 @@ SUBCOMMAND_ENTRIES: tuple[SubcommandEntry, ...] = (
     SubcommandEntry(("skin",), _reg_skin),
     SubcommandEntry(("console",), _reg_console),
     SubcommandEntry(("pairing",), _reg_pairing),
+    SubcommandEntry(("sync",), _reg_sync),
     SubcommandEntry(("skills",), _reg_skills),
     SubcommandEntry(("bundles",), _reg_bundles),
     SubcommandEntry(("machines",), _reg_machines),

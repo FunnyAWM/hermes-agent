@@ -141,7 +141,7 @@ def _nous_stt_ready() -> bool:
 
 
 def _is_local_stt_provider(provider: str) -> bool:
-    """Whether *provider* is exempt from Hermes's remote upload cap."""
+    """Whether *provider* is exempt from Kouri Harness's remote upload cap."""
     return (provider or "").lower().strip() in {"local", "local_command"}
 
 

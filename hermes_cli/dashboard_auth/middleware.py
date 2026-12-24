@@ -206,7 +206,7 @@ def verify_bearer(request: Request, token: str):
     return scan_session_providers(None, _native_app_session, phase="native-app bearer verify", log=_log)
 
 
-#: The header Hermes Desktop's "Session token" connection presents its token in, and the provider
+#: The header Kouri Harness Desktop's "Session token" connection presents its token in, and the provider
 #: that alone may verify it there: the deployment session token (``HERMES_DASHBOARD_SESSION_TOKEN``).
 _SESSION_TOKEN_HEADER = "x-hermes-session-token"
 _SESSION_TOKEN_PROVIDER = "session-token"
@@ -363,7 +363,7 @@ async def gated_auth_middleware(
     if cookie_logout:
         return await call_next(request)
     if not at and not _rt:
-        # Hermes Desktop's "Session token" connection sends the deployment session token in its
+        # Kouri Harness Desktop's "Session token" connection sends the deployment session token in its
         # own header, not as a bearer. It is tried only with no session cookie at all, so a cookie
         # session is served exactly as before; anything else gets main's no-cookie handling.
         header_session = _session_token_header_session(request)

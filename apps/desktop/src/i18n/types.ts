@@ -693,7 +693,6 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     }
     nav: {
       providers: string
-      providerAccounts: string
       providerApiKeys: string
       providerCustomEndpoints: string
       providerLocalModels: string
@@ -1027,6 +1026,74 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     }
     fieldLabels: Record<string, string>
     fieldDescriptions: Record<string, string>
+    sandboxProfiles: {
+      title: string
+      activeTitle: string
+      activeDesc: string
+      profileName: string
+      addProfile: string
+      deleteProfile: string
+      readDirectories: string
+      readDirectoriesDesc: string
+      writeDirectories: string
+      writeDirectoriesDesc: string
+      pathsPlaceholder: string
+      presets: Record<
+        'readOnly' | 'workspaceWrite' | 'workspaceExec' | 'fullAccess' | 'custom',
+        { title: string; description: string }
+      >
+      fullAccess: { title: string; description: string; confirmLabel: string; cancelLabel: string }
+      widen: { title: string; description: string; confirmLabel: string; cancelLabel: string }
+      policy: {
+        title: string
+        subtitle: string
+        isolation: string
+        inheritGlobal: string
+        l1: string
+        l2: string
+        l3: string
+        syscall: string
+        inherit: string
+        none: string
+        platformDefault: string
+        restricted: string
+        strict: string
+        networkMode: string
+        networkModeDefault: string
+        networkModeAllowlist: string
+        networkModeDenylist: string
+        networkDefault: string
+        networkDefaultDefault: string
+        deny: string
+        allow: string
+        allowedHosts: string
+        allowedHostsDesc: string
+        allowedHostsPlaceholder: string
+        allowedCidrs: string
+        allowedCidrsDesc: string
+        allowedCidrsPlaceholder: string
+        blockedTargets: string
+        blockedTargetsDesc: string
+        blockedTargetsPlaceholder: string
+        fsMode: string
+        fsModeDefault: string
+        allowlist: string
+        denylist: string
+        cpu: string
+        memory: string
+        pids: string
+        wallTime: string
+        noNewPrivs: string
+        noNewPrivsDesc: string
+        injectSecrets: string
+        injectSecretsDesc: string
+        proxySecrets: string
+        proxySecretsDesc: string
+        allowedSecrets: string
+        allowedSecretsDesc: string
+        allowedSecretsPlaceholder: string
+      }
+    }
     uninstallSection: UninstallSectionTranslations
     backup: BackupTransferTranslations
     memoryLayers: MemoryLayersTranslations
@@ -1083,6 +1150,8 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       prestageTitle: string
       prestageDesc: string
       prestageFailed: string
+      /** Upstream credit shown at the bottom of the About page. */
+      attribution: { builtOn: string; copyright: string }
     }
     config: {
       minimizeToTrayTitle: string
@@ -1850,7 +1919,6 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
         title: string
         description: string
       }
-      loading: string
     }
     sessions: {
       loading: string
@@ -1981,7 +2049,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
         disabledTitle: string
         disabledMessage: string
         failedSave: string
-        /** Shown, with the switch off, when the machine running Hermes has no default Chromium. */
+        /** Shown, with the switch off, when the machine running Kouri Harness has no default Chromium. */
         unavailable: string
         /** Shown instead when that machine's default Chromium has never been launched (no profile yet). */
         unavailableNoProfile: string
@@ -2005,6 +2073,81 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
   }
 
   skillDeepLink: SkillDeepLinkCopy
+  linkSync: {
+    loading: string
+    notPairedTitle: string
+    notPairedDesc: string
+    pairWithMaster: string
+    createChain: string
+    pairedTitle: string
+    roleMaster: string
+    roleSecondary: string
+    servingOn: string
+    syncNow: string
+    syncedNow: (records: number, applied: number) => string
+    masterEndpoint: string
+    listenPort: string
+    fingerprint: string
+    tracked: string
+    appliedArchived: string
+    lastSync: string
+    never: string
+    serveStart: string
+    serveStop: string
+    serveStarted: string
+    serveStopped: string
+    disconnect: string
+    leftChain: string
+    resetChain: string
+    chainReset: string
+    pairOk: string
+    chainCreated: string
+    wordsWarning: string
+    wordsCopied: string
+    copyWords: string
+    done: string
+    pairDiscoverHint: string
+    wordsLabel: string
+    wordsPlaceholder: string
+    wordCount: (count: number) => string
+    cancel: string
+    pair: string
+    settingsTitle: string
+    autoSyncLabel: string
+    autoSyncOff: string
+    autoSyncEvery: (minutes: number) => string
+    listenPortLabel: string
+    portHint: string
+    portInvalid: string
+    saveSettings: string
+    settingsSaved: string
+  }
+  memoryPanel: {
+    title: string
+    subtitle: string
+    refresh: string
+    loading: string
+    loadFailed: string
+    retry: string
+    documents: string
+    notes: string
+    emptyNote: string
+    missing: string
+    missingHint: string
+    tooLarge: string
+    noNotes: string
+    noteMissing: string
+    save: string
+    saving: string
+    saved: string
+    revert: string
+    unsaved: string
+    saveFailed: string
+    readOnly: string
+    bytes: (count: number) => string
+    updated: (ms: number) => string
+    selectPrompt: string
+  }
   skills: {
     inventoryScopeHint: string
     agentScopeHint: string
@@ -2015,6 +2158,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     showAllToolsets: (count: number) => string
     tabSkills: string
     tabToolsets: string
+    tabLink: string
     configuringProfile: string
     all: string
     searchSkills: string
@@ -3193,6 +3337,16 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     speaking: string
     transcribing: string
     thinking: string
+    sandboxProfile: string
+    autoReview: string
+    autoReviewDescription: string
+    autoReviewSaveFailed: string
+    sandboxProfileHint: string
+    sandboxProfileSaveFailed: string
+    sandboxProfileFullAccessTitle: string
+    sandboxProfileFullAccessDesc: string
+    sandboxProfileFullAccessConfirm: string
+    sandboxProfileCancel: string
     muted: string
     listening: string
     muteMic: string
@@ -3816,7 +3970,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     }
     // First-launch set-up failure notice: the free tier could not be created at boot.
     // One sentence per backend code (`hermes_cli/anon_auth.py::ANON_*`); the copy never says
-    // the free MODEL is off — what is unavailable is using Hermes without signing in.
+    // the free MODEL is off — what is unavailable is using Kouri Harness without signing in.
     setupFailed: {
       gateClosed: string
       paused: string
@@ -3948,7 +4102,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       messagingPlatforms: string
       machineStatus: (machine: string, status: string) => string
       address: string
-      /** The machine name's tooltip on a Hermes Cloud machine. */
+      /** The machine name's tooltip on a Kouri Harness Cloud machine. */
       cloudMachine: string
       deviceActions: (device: string) => string
       expandAgentsFor: (device: string) => string
@@ -3973,6 +4127,8 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       manualDescription: string
       smart: string
       smartDescription: string
+      auto: string
+      autoDescription: string
       off: string
       offDescription: string
       unread: string

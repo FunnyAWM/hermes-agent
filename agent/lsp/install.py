@@ -1,6 +1,6 @@
 """Installation of LSP server binaries.
 
-Installs go to a Hermes-owned staging dir, ``<HERMES_HOME>/lsp/bin/``, so the
+Installs go to a Kouri Harness-owned staging dir, ``<HERMES_HOME>/lsp/bin/``, so the
 user's global toolchain stays untouched.  Strategies: ``manual`` / ``off`` (the
 default: probe the staging dir and PATH only; a missing binary skips the server
 and ``hermes lsp status`` reports it), ``auto`` (install with the best available
@@ -94,7 +94,7 @@ def _is_windows() -> bool:
 
 
 def hermes_lsp_bin_dir() -> Path:
-    """Return the Hermes-owned bin staging dir for LSP servers."""
+    """Return the Kouri Harness-owned bin staging dir for LSP servers."""
     from hermes_constants import get_hermes_home
 
     p = get_hermes_home() / "lsp" / "bin"
@@ -286,7 +286,7 @@ def _install_npm(pkg: str, bin_name: str, extra_pkgs: Optional[list] = None) -> 
     install_targets = [pkg] + list(extra_pkgs or [])
     cmd = [pm_bin, *_NODE_PM_ARGV[pm](str(staging)), *install_targets]
     logger.info("[install] %s %s", pm, " ".join(cmd[1:]))
-    # Package install scripts are third-party code: scrubbed env, never Hermes' credentials.
+    # Package install scripts are third-party code: scrubbed env, never Kouri Harness' credentials.
     if not _run_installer(pm, pkg, cmd, timeout=300, env=env):
         return None
     found = _first_existing(staging / "node_modules" / ".bin" / bin_name)

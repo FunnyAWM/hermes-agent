@@ -1,4 +1,4 @@
-"""Gateway restart/drain, Hermes update and background-action status dashboard routes.
+"""Gateway restart/drain, Kouri Harness update and background-action status dashboard routes.
 
 Extracted from ``hermes_cli.web_server``; helpers/state that tests monkeypatch on
 ``web_server`` stay there and are late-bound (cycle-safe).
@@ -72,7 +72,7 @@ _ACTION_LOG_TAIL_MAX_CHUNK_BYTES = 64 * 1024
 _UPDATE_ACTION_COMPLETED_RE = re.compile(r"^=== hermes-update completed ([0-9a-f]{32}) ===$")
 _UPDATE_ACTION_STARTED_RE = re.compile(r"^=== hermes-update started .* ([0-9a-f]{32}) ===$")
 
-_MANAGED_EXTERNALLY_MESSAGE = "Hermes updates are managed outside this dashboard in containerized environments."
+_MANAGED_EXTERNALLY_MESSAGE = "Kouri Harness updates are managed outside this dashboard in containerized environments."
 
 # Per-kind dashboard error codes the UI keys on, by admission-refusal code.
 _UPDATE_REFUSAL_ERROR_CODES = {
@@ -455,7 +455,7 @@ async def cancel_hermes_update(request: Request):
 
 _NON_APPLYABLE_MESSAGES = {
     "docker": format_docker_update_message,
-    "apt": lambda: "Hermes is managed by Termux APT; run `pkg upgrade hermes-agent`.",
+    "apt": lambda: "Kouri Harness is managed by Termux APT; run `pkg upgrade hermes-agent`.",
 }
 
 
@@ -553,14 +553,16 @@ async def _build_update_check_payload(*, force: bool, profile: Optional[str]) ->
         from hermes_cli.source_check import check_for_updates
 
         with _config_profile_scope(profile):
-            status = await asyncio.to_thread(check_for_updates, force=force)
+            status = await asyncio.to_thread(check_for_updates, force=force, passive=not force)
         behind = status.get("behind")
     except (Exception, ConfigBackendUnavailable):  # health: allow BLE001 -- a failed check answers behind: null (the outage is a SystemExit)
         _log.exception("Update check failed")
         behind = None
 
     payload["behind"] = behind
-    if behind is None:
+    if status.get("reason") == "disabled":
+        payload.update(reason="disabled", message=status["message"])
+    elif behind is None:
         if status.get("channel") is not None or status.get("branch") is not None:
             payload["channel"] = status.get("channel")
             payload["branch"] = status.get("branch")

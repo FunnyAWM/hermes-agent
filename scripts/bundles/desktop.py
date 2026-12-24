@@ -115,7 +115,9 @@ def _verify_reusable_assets(prepared, variant: str, products: Path) -> None:
         raise ValueError("shared built assets do not match this preparation; build without --reuse-built-assets")
     required_dirs = [products / "icons"]
     if variant != "light":
-        required_dirs.extend(products / name for name in ("tui", "web", "webapp"))
+        from scripts.bundles.native import bundle_tools_of
+        names = ("tui", "web") if prepared.payload is not None and bundle_tools_of(prepared.payload) is not None else ("tui", "web", "webapp")
+        required_dirs.extend(products / name for name in names)
     missing = [str(directory) for directory in required_dirs if not directory.is_dir()]
     if missing:
         raise ValueError(f"shared built assets are incomplete ({', '.join(missing)})")
@@ -131,7 +133,7 @@ def _build_prepared(prepared, builder_args: list[str], variant: str | None,
                     *, reuse_built_assets: bool = False) -> None:
     prepared.validate()
     from scripts.bundles.desktop_inputs import build_environment, packaging_environment, select_variant, validate_builder_identity
-    from scripts.bundles.native import finish_native
+    from scripts.bundles.native import bundle_tools_of, finish_native
 
     request = prepared.request
     validate_builder_identity(request, builder_args)
@@ -162,11 +164,14 @@ def _build_prepared(prepared, builder_args: list[str], variant: str | None,
             run([node, "scripts/build/tui.mjs", "--source", str(repo), "--out", str(products / "tui")], cwd=repo, env=env)
             run([node, "scripts/build/web.mjs", "--source", str(repo), "--icons", str(products / "icons"),
                  "--out", str(products / "web")], cwd=repo, env=env)
-            run([node, "scripts/build/webapp.mjs", "--source", str(repo), "--out", str(products / "webapp")],
-                cwd=repo, env=env)
             if prepared.payload is None:
                 raise ValueError("payload dependencies were not prepared")
-            frontends = {name: products / name for name in ("tui", "web", "webapp")}
+            names = ("tui", "web")
+            if bundle_tools_of(prepared.payload) is None:
+                names = ("tui", "web", "webapp")
+                run([node, "scripts/build/webapp.mjs", "--source", str(repo), "--out", str(products / "webapp")],
+                    cwd=repo, env=env)
+            frontends = {name: products / name for name in names}
             if finish_native(prepared.payload, frontends):
                 raise RuntimeError("prepared payload assembly failed")
         _record_shared_assets(prepared, variant)

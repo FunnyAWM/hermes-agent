@@ -239,7 +239,7 @@ test('chat renderer navigation stays passive (no focus steal on SPA navigation)'
   const prefs = chatWindowWebPreferences('/tmp/preload.cjs')
 
   // In-page/SPA navigation can happen while a transcript keeps streaming. It
-  // must not use Electron's default navigation focus path to activate Hermes.
+  // must not use Electron's default navigation focus path to activate Kouri Harness.
   assert.equal(prefs.focusOnNavigation, false)
 })
 

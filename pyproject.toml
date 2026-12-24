@@ -724,6 +724,8 @@ exclude-newer-package = { certifi = false }
 
 [tool.setuptools.packages.find]
 include = [
+  "hermes_notes",
+  "sync",
   "agent",
   "agent.*",
   "tools",
@@ -772,6 +774,8 @@ include = [
 ]
 
 [tool.setuptools.package-data]
+sync = ["bip39_english_words.txt"]
+"plugins.super_agent" = ["locales/*.yaml"]
 hermes_sdk = ["py.typed"]
 hermes_cli = [
   "observability/schemas/*.json",

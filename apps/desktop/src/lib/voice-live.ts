@@ -15,15 +15,15 @@ import { decodeServerEvent, encodeClientEvent, type LiveWireProtocol, parseWireP
 import { openTalkOverTap, TalkOverHold, type TalkOverTap } from '@/lib/voice-talk-over'
 
 /**
- * GPT-Live voice chat: the full-duplex voice frontend that DELEGATES to Hermes.
+ * GPT-Live voice chat: the full-duplex voice frontend that DELEGATES to Kouri Harness.
  *
  * `voice.voice_chat_mode: gpt-live` swaps the chained mic → STT → turn → TTS
  * loop for one OpenAI voice model (GPT-Live) that listens and speaks at
  * the same time over WebRTC and has no tools of its own. Whenever the user
  * asks for real work it emits `session.delegation.created`; the desktop turns
- * that into an ordinary Hermes turn on the open session and streams the reply
+ * that into an ordinary Kouri Harness turn on the open session and streams the reply
  * back with `session.commentary.append`, which the voice says aloud.
- * Hermes keeps every capability — model choice, tools, memory, approvals.
+ * Kouri Harness keeps every capability — model choice, tools, memory, approvals.
  *
  * This module owns the transport only: session creation via the gateway
  * (the OpenAI key never reaches the renderer), the RTCPeerConnection, the
@@ -620,7 +620,7 @@ export class VoiceLiveSession implements VoiceLiveTransport {
   /** Where the session was created (connection + profile, resolved once), so the release reaches
    *  that backend profile even if the app switched gateways or profiles before the call tore down. */
   private releaseOwner: null | ResolvedOwner = null
-  /** The delegation currently being answered by Hermes; late results for an
+  /** The delegation currently being answered by Kouri Harness; late results for an
    *  older id are dropped by the conversation hook. */
   activeDelegationId: null | string = null
 

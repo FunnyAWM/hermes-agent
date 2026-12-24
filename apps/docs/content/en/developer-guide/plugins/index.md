@@ -856,6 +856,7 @@ this Hermes understands still loads with a warning.
 | `python_dependencies` | list of str | Declared Python requirements (e.g. `"requests>=2.0,<3"`). Installation requests consent; enabling admits the candidate through PM with the existing core, extras, and enabled-plugin union. Successful preparation publishes the environment and configuration transactionally; failure preserves the previous selection and enabled set. Declining leaves the installed plugin disabled. Pin upper bounds. |
 | `python_runtime` | str | `external` — the plugin manages its own interpreter/venv (sidecar pattern); Hermes installs nothing and leaves any `pyproject.toml` alone. |
 | `config_schema` | mapping | JSON-schema-ish description of keys under `plugins.entries.<id>.settings`: `api_url: {type: str, default: "", description: "...", required: false}`. Validated at load; mismatches log actionable warnings naming the key and expected type — never load failures. Types: `str`, `int`, `float`, `bool`, `list`, `dict` (plus JSON-schema aliases) and `secret`. Also drives the settings form in the Desktop Plugins tab — see [Settings form in the Desktop](#settings-form-in-the-desktop). |
+| `settings_page` | mapping | Optional presentation for a native plugin's automatic Desktop settings page. `location: root` promotes it to a first-level Settings item; optional `title`, Codicon `icon`, and integer `order` control its rail entry. Without it, the page stays under **Settings → Plugins**. |
 | `config_keys` | list | Dotted paths in Hermes' own config sections that your code reads (e.g. `memory.mem0`). Each path covers itself and everything below it, so `hermes config get/set` recognizes those keys instead of warning "not a recognized config key", but only while the plugin is active (enabled, or the selected `memory.provider`). A path must be at least two segments deep, and paths Hermes already defines are ignored, so a declaration never hides a typo elsewhere in the section. Settings for your plugin alone belong in `config_schema`; use this only for a core section your plugin reads. Portable `plugin.json` packages put it under `extensions."com.nousresearch.hermes".config_keys`. |
 | `legacy_config_key` | str | A top-level `config.yaml` section your plugin's settings used to live in. It must equal the plugin's `name` and cannot be a section Hermes or a bundled plugin owns; anything else makes the manifest invalid. `get_config` falls back to it after `plugins.entries.<id>` and `plugins.<id>`; `set_config` never writes there. |
 | `license` | str | SPDX-style license id (e.g. `MIT`). |
@@ -1174,6 +1175,14 @@ def register(ctx):
 - Called exactly once at startup
 - `ctx.register_tool()` puts your tool in the registry — the model sees it immediately. A plugin toolset is on for every platform until the user saves a choice in `hermes tools`; pass `default_platforms=("feishu",)` for a tool that only works on some platforms, so its toolset defaults on there and off elsewhere (a user who enables it elsewhere keeps it). The default is per toolset: it is scoped only when every tool in it sets `default_platforms` (to their union); one tool without it keeps the toolset on everywhere
 - `ctx.register_hook()` subscribes to lifecycle events
+- An in-process chat tool can call `await ctx.in_gateway_chat(callback)` to run an async callback on the owning gateway loop. The callback receives the admitted human text, message ID, session key, source and actor ID. The call requires a live human text turn.
+- An admission consumer can return `{"action": "handled", "reply": "...", "record_exchange": true}` to record the admitted input and receipt in the source conversation. A Bot Chat handler can set `record_exchange` to false for a transient reply. A Gateway slash handler may await the supplied `record_exchange(reply)` callback.
+- Return a `PluginNotice` for a keyed system confirmation. With `record_exchange: true` only the admitted user input enters history. With `false` both the input and the notice stay outside history.
+- Use `ctx.gateway_injection_allowed()` to check the owning profile's current background delivery grant when giving setup guidance. The gateway rechecks the grant at delivery time.
+- `ctx.home_channel_platforms()` lists the profile's available Home Channel platform IDs. With `allow_gateway_injection: true`, `await ctx.apost_home_channel(text, platform=...)` delivers to a configured Home Channel or the profile's canonical Bot Chat (`local`). A missing destination returns a failed receipt.
+- Pass `require_gateway=True` to `home_channel_platforms` when an offline gateway should defer destination discovery. For a local Bot Chat report, pass the same `delivery_id` when retrying `apost_home_channel`. To return a report to its original local user session, call `await ctx.apost_local_session(text, session_id=..., actor_id=..., delivery_id=...)` with the admitted session and actor. Both local routes require the injection grant and use the session admission ledger to deduplicate retries.
+- An in-process plugin can send a background report to the admitted messaging source with `await ctx.apost_message(text, source=source, editable=False)`. Directed sends require the same grant and the current channel allowlist. Reports can span multiple messages. The default editable mode fits one platform message. Home and local delivery calls also require an in-process plugin.
+- Pass a stable `delivery_id` to a full messaging report or Home Channel post to record its complete text in the destination's existing Hermes conversation. If the receipt reports `history_pending`, persist `handle.result["delivery_checkpoint"]` and supply it as `checkpoint` when retrying. A matching checkpoint resumes the history write after the platform has accepted the message.
 - `ctx.register_cli_command()` registers a CLI subcommand (e.g. `hermes my-plugin <subcommand>`)
 - `ctx.register_command()` registers an in-session slash command (e.g. `/myplugin <args>` inside CLI / gateway chat) — see [Register slash commands](#register-slash-commands) below
 - `ctx.dispatch_tool(tool_name, args)` — call any other tool (built-in or from another plugin) with the parent agent's context (approvals, credentials, task_id) wired up automatically. Useful from slash-command handlers that need to invoke `terminal`, `read_file`, or any other tool as if the model had called it directly.
@@ -1335,6 +1344,20 @@ reads back. The form is table-driven by `type`:
 Every entry also accepts `label` (or `title`; without one the key is shown in
 sentence case, `maps_api_key` → "Maps API key"), `description` (help text under
 the label), `default` and `required` (marks the row **Required**).
+
+Native plugins that own a primary product surface can promote the same generated
+form into the first-level Settings rail without adding Desktop code:
+
+```yaml
+settings_page:
+  location: root
+  title: My Plugin
+  icon: extensions
+  order: 80
+```
+
+The route and persistence remain the ordinary plugin settings path; this metadata
+only changes where Desktop lists the page.
 
 ```yaml
 config_schema:
@@ -2081,6 +2104,7 @@ Every name in `hermes_cli.plugins.VALID_HOOKS` has at least one core fire site. 
 | `subagent_stop` | `agent/subagents/results.py` `_fire_subagent_stop_hooks` |
 | `pre_gateway_dispatch` | `gateway/run_inbound_hooks.py` `GatewayInboundHooksMixin._hm_pre_gateway_dispatch_hook`; webhook and relay ingress: `gateway/platforms/webhook_ingress.py` `_admit_once` |
 | `post_gateway_admission` | `gateway/run_inbound_consumer.py` `run_post_admission_hook`; `gateway/platforms/webhook_ingress.py` `_admit_once` |
+| `pre_bot_chat` | `gateway/run_inbound_consumer.py` `route_bot_chat` (claimed viewer text in the canonical local Bot Chat) |
 | `agent_loop_stopped` | `gateway/run_agent_cache.py` `GatewayAgentCacheMixin._interrupt_and_clear_session`; `tui_gateway/session_lifecycle.py` `_interrupt_session_turn` |
 | `pre_approval_request` / `post_approval_response` | `approval/context.py` `_fire_approval_hook`, called from `approval/gate.py`, `approval/prompt.py`, `approval/gateway_wait.py`, `approval/smart.py` and `tools/builtin/files/guards.py` |
 | `on_human_input_request` / `on_human_input_resolved` | `approval/human_input_hooks.py` `human_input_request` |

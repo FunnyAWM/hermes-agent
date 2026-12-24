@@ -45,7 +45,7 @@ def test_remove_dashboard_launchd_jobs_boots_out_and_deletes_matching_plists(
 
     assert sorted(removed) == sorted([dashboard, serve, daemon])
     assert not dashboard.exists() and not serve.exists() and not daemon.exists()
-    assert unrelated.exists()  # non-Hermes job is never touched
+    assert unrelated.exists()  # non-Kouri Harness job is never touched
     assert booted
     assert all(cmd[:2] == ["launchctl", "bootout"] for cmd in booted)
 
@@ -77,7 +77,7 @@ def test_full_uninstall_sweeps_macos_caches_and_dashboard_launchd(monkeypatch, t
 
     removed_caches, removed_jobs = [], []
     cache_dirs = [tmp_path / "caches" / name for name in
-                  ("Hermes", "com.nousresearch.hermes", "hermes-setup",
+                  ("Kouri Harness", "com.nousresearch.hermes", "hermes-setup",
                    "com.nousresearch.hermes.setup")]
     for d in cache_dirs:
         d.mkdir(parents=True)

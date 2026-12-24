@@ -355,7 +355,7 @@ export function FloatingPet() {
     const pointerY = e.clientY / scale
 
     // Shift-click pops the pet out into a free-floating desktop overlay (it can
-    // leave the window and stays visible while Hermes is minimized) instead of
+    // leave the window and stays visible while Kouri Harness is minimized) instead of
     // starting an in-window drag. Primary window only — the overlay is anchored
     // to it.
     if (e.shiftKey && !isSecondaryWindow()) {

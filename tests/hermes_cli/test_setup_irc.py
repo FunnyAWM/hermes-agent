@@ -1,7 +1,7 @@
 """Tests for IRC gateway configuration via `hermes setup gateway` UI.
 
 Covers the full plugin-platform discovery → status → configure flow so that
-a fresh Hermes install (no state, no env vars) can set up IRC through the
+a fresh Kouri Harness install (no state, no env vars) can set up IRC through the
 interactive setup menus.
 """
 

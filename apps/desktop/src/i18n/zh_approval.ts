@@ -1,10 +1,11 @@
 import type { ApprovalCopy } from './types_approval'
 
 export const zhApproval: Partial<ApprovalCopy> = {
-  gatewayDisconnected: 'Hermes 网关未连接',
+  gatewayDisconnected: 'Kouri Harness 网关未连接',
   sendFailed: '无法发送审批响应',
   run: '运行',
   command: '命令',
+  justification: '理由',
   moreOptions: '更多审批选项',
   allowSession: '允许本会话',
   alwaysAllowMenu: '始终允许…',
@@ -12,26 +13,26 @@ export const zhApproval: Partial<ApprovalCopy> = {
   reject: '拒绝',
   alwaysTitle: '始终允许此命令？',
   alwaysDescription: pattern =>
-    `这会将“${pattern}”模式加入永久允许列表 (~/.hermes/config.yaml)。Hermes 对类似命令将不再询问，包括当前会话和未来会话。`,
+    `这会将“${pattern}”模式加入永久允许列表 (~/.hermes/config.yaml)。Kouri Harness 对类似命令将不再询问，包括当前会话和未来会话。`,
   alwaysAllow: '始终允许',
   deny: '拒绝',
   allow: '允许',
   allowHint: '直到关闭沙盒',
   denyReason: '拒绝原因',
-  denyReasonPlaceholder: '告诉 Hermes 原因（可选）',
+  denyReasonPlaceholder: '告诉 Kouri Harness 原因（可选）',
   access: {
     title: '文件夹访问',
     readOnly: '只读',
     readWrite: '读写',
-    timedOut: folder => `请求已超时 — 未授予对文件夹 ${folder} 的访问权限。请让 Hermes 重试。`,
+    timedOut: folder => `请求已超时 — 未授予对文件夹 ${folder} 的访问权限。请让 Kouri Harness 重试。`,
     alwaysTitle: '始终允许此文件夹？',
-    alwaysDescription: '该文件夹将加入此档案的沙盒。Hermes 在任何对话中都不会再询问。'
+    alwaysDescription: '该文件夹将加入此档案的沙盒。Kouri Harness 在任何对话中都不会再询问。'
   },
   network: {
     title: '网站访问',
-    timedOut: site => `请求已超时 — 未授予对 ${site} 的访问权限。请让 Hermes 重试。`,
+    timedOut: site => `请求已超时 — 未授予对 ${site} 的访问权限。请让 Kouri Harness 重试。`,
     alwaysTitle: '始终允许此网站？',
-    alwaysDescription: '该网站将加入此档案的允许网站。Hermes 在任何对话中都不会再询问。'
+    alwaysDescription: '该网站将加入此档案的允许网站。Kouri Harness 在任何对话中都不会再询问。'
   },
   device: {
     badge: '你的电脑',
@@ -49,12 +50,12 @@ export const zhApproval: Partial<ApprovalCopy> = {
     alwaysAllowMenu: '始终允许新任务…',
     alwaysTitle: '始终允许新的计划任务？',
     alwaysDescription:
-      'Hermes 将不经询问直接创建计划任务。从 config.yaml 的 command_allowlist 中移除 cron_create 即可重新开启询问。',
+      'Kouri Harness 将不经询问直接创建计划任务。从 config.yaml 的 command_allowlist 中移除 cron_create 即可重新开启询问。',
     timedOutSystemLine:
-      '审批已超时 — 任务未创建。请让 Hermes 重试，或在 设置 → 安全 → 审批超时 中提高上限。',
+      '审批已超时 — 任务未创建。请让 Kouri Harness 重试，或在 设置 → 安全 → 审批超时 中提高上限。',
     editTitle: '修改此任务？',
     editTimedOutSystemLine:
-      '审批已超时 — 任务未修改。请让 Hermes 重试，或在 设置 → 安全 → 审批超时 中提高上限。',
+      '审批已超时 — 任务未修改。请让 Kouri Harness 重试，或在 设置 → 安全 → 审批超时 中提高上限。',
     batchTitle: '安排这些任务？',
     batchSelected: (kept: number, total: number) => `已选 ${kept}/${total}`,
     batchNone: '至少选择一个任务才能允许',
@@ -78,7 +79,7 @@ export const zhApproval: Partial<ApprovalCopy> = {
     device: '你的电脑',
     availabilityLabel: '可用性',
     availability: { verified: '刚刚已验证', configured: '已配置，尚未检查', unavailable: '不可用', unknown: '未知' },
-    unavailableNotice: '当前不可用。此命令不会运行，Hermes 也不会改在其他地方运行它。',
+    unavailableNotice: '当前不可用。此命令不会运行，Kouri Harness 也不会改在其他地方运行它。',
     filesLabel: '文件',
     files: { host: '那台机器的全部', device: '你的整台电脑', unknown: '未报告' },
     filesNone: '未挂载文件夹',

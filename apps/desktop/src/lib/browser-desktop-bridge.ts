@@ -46,7 +46,7 @@ import { isAllProfilesSessionListRequest, tagRegistrySessionResponse } from '../
 
 /**
  * Install a capability-limited Desktop bridge when the real renderer is served
- * directly by Hermes' authenticated web server.
+ * directly by Kouri Harness' authenticated web server.
  *
  * Electron remains authoritative everywhere it exists: no injected dashboard
  * token means this is a normal Vite/Electron renderer, and an existing preload

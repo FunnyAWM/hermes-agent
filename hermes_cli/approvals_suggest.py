@@ -1,6 +1,6 @@
 """``hermes approvals suggest`` — mine approval history into allowlist proposals.
 
-Hermes has no dedicated approval-decision ledger: ``always`` answers land in ``command_allowlist``
+Kouri Harness has no dedicated approval-decision ledger: ``always`` answers land in ``command_allowlist``
 (config.yaml) via :func:`approval.gate.save_permanent_allowlist`, while ``once``/``session``
 approvals are in-memory only. So this module mines the approvals a person gave: a command that matches a
 dangerous-command class (the same :func:`approval.gate.detect_dangerous_command` classifier that

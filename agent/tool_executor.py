@@ -503,7 +503,8 @@ class _ConcurrentToolAuthorizationGate:
 
     def __init__(self, *, lock_timeout: float | None = None, session_key: str | None = None) -> None:
         self._serialization_lock = threading.Lock()
-        self._lock_timeout = _authorization_gate_lock_timeout() if lock_timeout is None else lock_timeout
+        from agent.tool_executor_deadline import authorization_gate_lock_timeout
+        self._lock_timeout = authorization_gate_lock_timeout() if lock_timeout is None else lock_timeout
         self._session_key = session_key
         if self._session_key is None:
             # Snapshot on the SUBMITTING thread: excluded_seconds() is polled from the
@@ -641,6 +642,7 @@ def _run_with_activity_heartbeat(agent, function_name: str, fn):
         thread.join(timeout=2.0)
 
 
+
 def _pre_tool_block(agent, ref: _ToolCallRef):
     """Run ``pre_tool_call`` plugin hooks; returns ``(block_message, final_args)`` with any
     hook-modified args applied. Hook failures never block."""
@@ -663,8 +665,10 @@ def _dispatch_authorized_once(
     execute, scope_block: str | None, display_index: int | None, begin_execution,
     authorization_gate: _ConcurrentToolAuthorizationGate | None, emit_tool_start: bool = True,
     sdk_wrappers: list[Callable] | None = None, original_args: dict[str, Any] | None = None,
+    messages: list | None = None,
 ) -> Any:
-    """Hermes policy (scope → plugin pre-hooks → pruned-arg check → guardrails) then the one real dispatch.
+    """Kouri Harness policy (scope → plugin pre-hooks → pruned-arg check → auto review → guardrails) then
+    the one real dispatch.
 
     Plugin ``modify`` hooks may rewrite ``ref.args`` (mirrored into ``state.args``).
     ``begin_execution`` (concurrent start-order gate) is advanced exactly once on every
@@ -712,6 +716,15 @@ def _dispatch_authorized_once(
     # effect-capable argument must never reach the tool.
     if block_body is None and (block_body := _pruned_arguments_block(ref.name, ref.args)) is not None:
         block_error_type = block_body["error"]
+
+    if block_body is None:
+        from agent.tool_executor_auto_review import auto_review_block
+
+        block_body, error_type = auto_review_block(
+            ref, messages=messages, authorization_gate=authorization_gate,
+        )
+        if block_body is not None:
+            block_error_type = error_type
 
     guardrail_decision = None
     if block_body is None:
@@ -778,8 +791,9 @@ def _run_agent_tool_execution_middleware(
     begin_execution=None,
     authorization_gate: _ConcurrentToolAuthorizationGate | None = None,
     emit_tool_start: bool = True,
+    messages: list | None = None,
 ) -> _ManagedToolResult:
-    """Run Relay rewrites before Hermes policy and dispatch exactly once."""
+    """Run Relay rewrites before Kouri Harness policy and dispatch exactly once."""
     from agent import relay_tools
     from hermes_cli import middleware
 
@@ -793,7 +807,7 @@ def _run_agent_tool_execution_middleware(
         nonlocal claimed
         with dispatch_lock:
             if claimed:
-                raise RuntimeError("Hermes tool execution callback invoked more than once")
+                raise RuntimeError("Kouri Harness tool execution callback invoked more than once")
             claimed = True
             state.args = final_args
         return _dispatch_authorized_once(
@@ -801,6 +815,7 @@ def _run_agent_tool_execution_middleware(
             execute=execute, scope_block=scope_block, display_index=display_index,
             begin_execution=begin_execution, authorization_gate=authorization_gate,
             emit_tool_start=emit_tool_start, sdk_wrappers=sdk, original_args=orig_args,
+            messages=messages,
         )
 
     if hosted_tool_refusal(function_name) is not None:
@@ -918,6 +933,7 @@ def _run_sequential_tool_execution_middleware(
     display_index: int | None = None,
     middleware_trace: list[dict[str, Any]] | None = None,
     emit_tool_start: bool = True,
+    messages: list | None = None,
 ) -> _ManagedToolResult:
     """Run one sequential call on a worker thread under the concurrent executor's deadline.
     Interactive tools (``clarify``) own their wait via ``agent.clarify_timeout``; the
@@ -933,7 +949,7 @@ def _run_sequential_tool_execution_middleware(
     ref = _ToolCallRef(function_name, function_args, effective_task_id, tool_call_id, middleware_trace)
     kwargs = dict(
         ref.middleware_kwargs(), execute=execute, scope_block=scope_block,
-        display_index=display_index, emit_tool_start=emit_tool_start,
+        display_index=display_index, emit_tool_start=emit_tool_start, messages=messages,
     )
     from agent.terminal_approval_batch import take_prepared_call
     prepared = take_prepared_call(tool_call_id)
@@ -1423,6 +1439,7 @@ class _ConcurrentBatch:
                 begin_execution=self._begin_before_deadline(index, start_gate),
                 authorization_gate=self.authorization_gate,
                 emit_tool_start=resolve_invoke_tool_executor(agent, ref.name) is not None,
+                messages=self.messages,
             )
             result, ref.args, ref.trace = managed.result, managed.args, managed.middleware_trace
             blocked, dispatched, facts = managed.blocked, managed.dispatched, managed.facts
@@ -1817,6 +1834,7 @@ def _run_sequential_call(
             scope_block=scope_block,
             display_index=display_index,
             emit_tool_start=dispatch.emit_tool_start,
+            messages=messages,
         )
         ref.args = managed.args
         _spinner_result = managed.result

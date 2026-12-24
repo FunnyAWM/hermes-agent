@@ -49,7 +49,7 @@ import {
 // /api/profiles runs list_profiles(), which does a recursive skill-tree walk
 // per profile — so the 15s default (DEFAULT_FETCH_TIMEOUT_MS in hardening.ts)
 // times out a backend that is alive-but-busy, surfacing as a spurious
-// "Timed out connecting to Hermes backend" that hangs the UI (#48504).
+// "Timed out connecting to Kouri Harness backend" that hangs the UI (#48504).
 //
 // Give the boot burst a generous per-call timeout instead of raising the
 // global default: interactive/runtime calls and the liveness poll (/api/status)
@@ -150,7 +150,7 @@ export type GatewaySocketRole = 'primary' | 'secondary'
 /** The resolved connection a dial is for: where its backend runs. */
 export type GatewayDialTarget = Pick<HermesConnection, 'connectionId' | 'launcher' | 'mode' | 'profile' | 'sharedRemote'>
 
-/** Only a remote connection (URL, SSH, Hermes Cloud) reaches another machine; a plugin-launched
+/** Only a remote connection (URL, SSH, Kouri Harness Cloud) reaches another machine; a plugin-launched
  *  profile backend runs on this one. */
 export const reachesOtherMachine = (target: GatewayDialTarget) => target.mode === 'remote' && !target.launcher
 
@@ -667,7 +667,7 @@ export class HermesGateway extends JsonRpcGatewayClient {
 
       if (generation === this.connectionGeneration) {
         const detail = error instanceof Error ? `: ${errorKind(error)}` : ''
-        this.invalidate('Hermes gateway protocol negotiation failed', `protocol negotiation failed${detail}`)
+        this.invalidate('Kouri Harness gateway protocol negotiation failed', `protocol negotiation failed${detail}`)
       }
 
       throw error
@@ -1147,7 +1147,7 @@ export class HermesGateway extends JsonRpcGatewayClient {
 
   private requireConnectionGeneration(generation: number): void {
     if (generation !== this.connectionGeneration) {
-      throw new GatewayTransportError('connection_changed', 'Hermes gateway connection changed; reopen the session')
+      throw new GatewayTransportError('connection_changed', 'Kouri Harness gateway connection changed; reopen the session')
     }
   }
 
@@ -1293,8 +1293,8 @@ export class HermesGateway extends JsonRpcGatewayClient {
     super({
       ...options,
       replySurface: 'desktop',
-      closedErrorMessage: 'Hermes gateway connection closed',
-      connectErrorMessage: 'Could not connect to Hermes gateway',
+      closedErrorMessage: 'Kouri Harness gateway connection closed',
+      connectErrorMessage: 'Could not connect to Kouri Harness gateway',
       createRequestId: nextId => nextId,
       notConnectedErrorMessage: GATEWAY_NOT_CONNECTED_MESSAGE,
       // The channel already answered -32603; surface the crash in devtools like the dial-failure sink.
@@ -1313,7 +1313,7 @@ export class HermesGateway extends JsonRpcGatewayClient {
         console.error(`[gateway] error frame with no request id (code ${error.code ?? 'none'}): ${error.message}`),
       // The channel already answered -32601; note the missing registry in devtools.
       onUnhandledRequest: request =>
-        console.warn(`[gateway] Hermes Desktop has no server-request registry for ${request.method} (${request.id})`),
+        console.warn(`[gateway] Kouri Harness Desktop has no server-request registry for ${request.method} (${request.id})`),
       requestTimeoutMs: DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS,
       socketFactory: openGatewaySocket
     })
@@ -1441,7 +1441,7 @@ export function resolveOwnerNow(owner?: OwnerScope): ResolvedOwner {
  *  priority `profileScoped` gives explicit profiles (voice is user-driven). */
 const inFlightGetsByTransport = new WeakMap<object, Map<string, Promise<unknown>>>()
 
-/** Hermes Cloud machines whose socket is open now, as the gateway store reports them: one that is
+/** Kouri Harness Cloud machines whose socket is open now, as the gateway store reports them: one that is
  *  answering is not woken by a request. */
 const answeringCloudMachines = new Set<string>()
 
@@ -1459,7 +1459,7 @@ export function setConnectionAnswering(connectionId: null | string, answering: b
 }
 
 /**
- * The one place a renderer REST call is decided to be the user's or automatic, for a Hermes Cloud
+ * The one place a renderer REST call is decided to be the user's or automatic, for a Kouri Harness Cloud
  * machine (INTENT: user requests wake, background never does). It is the user's under the browser's
  * own user activation (a click or key press just now) or while that machine's socket is open (it
  * is answering, so nothing wakes); anything else — a hydrate after a gateway restart or reconnect,
@@ -1624,7 +1624,7 @@ export function hermesApiFresh<T>(request: HermesApiRequest): Promise<T> {
 //     primary as global-remote, so the explicit pin is the ONLY way back to
 //     this machine (see apiRequestRegistryConnectionId in Electron main).
 //   `authHost` pins `local`/`default` to THIS machine's own default profile even under a remote
-//   override for `default`: the Nous auth host that mints Hermes Cloud passes, so the Cloud sign-in
+//   override for `default`: the Nous auth host that mints Kouri Harness Cloud passes, so the Cloud sign-in
 //   lands on the same login the mint reads (Electron main's nousAuthHostRequest).
 export type ProfileScope =
   | undefined

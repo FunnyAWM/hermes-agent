@@ -362,6 +362,24 @@ function ApprovalEffectLines({ effect }: { effect?: ApprovalEffect }) {
         {effect.action === 'draft' ? `${copy.draftNotSent} ${undo}` : undo}
       </dd>
     </dl>
+
+  )
+}
+
+/** The reviewer's / rule's reason, in the user's language, beside what would run: the card must
+ *  let the user judge the effect itself, not just a risk label. Absent for plain command gates. */
+function ApprovalJustification({ label, text }: { label: string; text?: string }) {
+  const reason = text?.trim()
+
+  if (!reason) {
+    return null
+  }
+
+  return (
+    <div className="min-w-0 px-2.5 pb-1.5" data-slot="tool-approval-justification">
+      <div className="text-[0.6875rem] font-medium text-(--ui-text-secondary)">{label}</div>
+      <p className="m-0 whitespace-pre-wrap break-words text-xs leading-relaxed text-(--ui-text-primary)">{reason}</p>
+    </div>
   )
 }
 
@@ -854,6 +872,8 @@ const TurnApprovalCard: FC<ApprovalCardProps> = ({ request, total, position, sta
       {jobs && <ScheduleJobChecklist busy={busy} jobs={jobs} kept={kept} onToggle={toggleJob} />}
       <ApprovalWhyLine label={copy.openSafetySettings} request={request} />
       <ApprovalEffectLines effect={request.effect} />
+
+      <ApprovalJustification label={copy.justification} text={request.justification} />
       <div className="flex items-center justify-end gap-1.5 px-2 pb-2 pt-1" data-slot="tool-approval-actions">
         <Button data-approval-deny="" disabled={busy} onClick={() => void respond('deny')} size="sm" variant="text">
           {submitting === 'deny' ? <Loader2 className="size-3 animate-spin" /> : view.deny}

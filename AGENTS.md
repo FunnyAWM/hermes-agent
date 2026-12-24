@@ -167,5 +167,11 @@ per variant and a name → variant table (`terminal_backends/`, its table still 
 | `hermes_platform/` | `hermes_platform/AGENTS.md` | host facts, resolvers |
 | `acp_adapter/` | `apps/docs/content/en/developer-guide/acp-internals.md` | ACP server for editors |
 | `providers/` | `providers/README.md` | `ProviderProfile` registry and ABC |
+| `sync/` | `sync/AGENTS.md` | KouriChat Link device-chain sync |
 
 PR workflow: `CONTRIBUTING.md` (maintainers: the `hermes-agent-dev` skill, not shipped here).
+
+## Working constraints
+
+Fork policy: @AGENTS_PROJECT.md outranks the upstream rubric here. Baselines:
+@AGENTS_PYTHON.md (Python), @AGENTS_FRONTEND.md (`apps/`, `ui-tui/`, `web/`).

@@ -46,7 +46,7 @@ export const zhHantAssistant = {
       loadingSession: '正在載入工作階段',
       showEarlier: '顯示較早的訊息',
       showNewer: '顯示較新的訊息',
-      loadingResponse: 'Hermes 正在載入回覆',
+      loadingResponse: 'Kouri Harness 正在載入回覆',
       waitingForModel: model => `正在等待 ${model}`,
       waitingForResponse: '正在等待回覆',
       waitingFirstToken: model => `正在等待 ${model} · 第一個權杖`,
@@ -75,7 +75,7 @@ export const zhHantAssistant = {
       reply: '回覆',
       replyingTo: author => `正在回覆 ${author}`,
       replyTargetUser: '你',
-      replyTargetAgent: 'Hermes',
+      replyTargetAgent: 'Kouri Harness',
       cancelReply: '取消回覆',
       dismissError: '關閉錯誤',
       errorGenericProvider: 'AI 服務',
@@ -106,9 +106,9 @@ export const zhHantAssistant = {
         `你的 ${provider} 使用上限已重設。重試即可再次傳送。`,
       errorResolvedNote: title => `${title} · 已解決，後續回覆已成功送達。`,
       errorLayerBodies: {
-        generic: 'Hermes 回覆時發生問題。請重試；若問題持續，請複製錯誤詳細資訊。',
+        generic: 'Kouri Harness 回覆時發生問題。請重試；若問題持續，請複製錯誤詳細資訊。',
         provider: 'AI 服務無法完成此請求。請稍後重試或切換服務商。',
-        endpoint: 'Hermes 無法連線至你的自訂模型伺服器。請確認它正在執行，然後重新傳送訊息。',
+        endpoint: 'Kouri Harness 無法連線至你的自訂模型伺服器。請確認它正在執行，然後重新傳送訊息。',
         streaming: '回覆完成前連線已中斷。請重試以重新傳送。'
       },
       errorCodes: {
@@ -143,7 +143,7 @@ export const zhHantAssistant = {
         },
         timeout: {
           title: provider => `無法連線到 ${provider}`,
-          body: provider => `Hermes 無法連線到 ${provider}。請檢查網路連線後重試。`
+          body: provider => `Kouri Harness 無法連線到 ${provider}。請檢查網路連線後重試。`
         },
         stream_drop: {
           title: '回覆被中斷',
@@ -151,7 +151,7 @@ export const zhHantAssistant = {
         },
         no_reply: {
           title: '未收到回覆',
-          body: 'Hermes 已完成本輪，但回覆沒有送達此視窗。請重試以重新傳送。'
+          body: 'Kouri Harness 已完成本輪，但回覆沒有送達此視窗。請重試以重新傳送。'
         },
         upstream_blocked: {
           title: provider => `${provider} 封鎖了此請求`,
@@ -177,7 +177,7 @@ export const zhHantAssistant = {
         data_policy_denied: {
           title: '此聊天需要不使用你的資料訓練的模型',
           body: (provider, model) =>
-            `此聊天包含來自已連接應用程式的結果。${provider} 上的${model ? ` ${model}` : '此模型'}可能會用你的資料進行訓練，因此 Hermes 沒有傳送。請選擇不訓練的模型，或開始新的聊天。`
+            `此聊天包含來自已連接應用程式的結果。${provider} 上的${model ? ` ${model}` : '此模型'}可能會用你的資料進行訓練，因此 Kouri Harness 沒有傳送。請選擇不訓練的模型，或開始新的聊天。`
         },
         provider_policy_blocked: {
           title: (provider, model) => `${provider} 設定封鎖了${model ? ` ${model}` : '此模型'}`,
@@ -206,20 +206,20 @@ export const zhHantAssistant = {
           body: provider => `${provider} 沒有為此訊息傳回內容。請稍後重試。`
         },
         loop_error: {
-          title: 'Hermes 無法完成此步驟',
+          title: 'Kouri Harness 無法完成此步驟',
           body: '處理回覆時發生問題。請重試；若再次發生，請從詳細資訊中傳送診斷資訊。'
         },
         agent_init_failed: {
           title: '無法開始此聊天',
-          body: provider => `Hermes 無法為此聊天連線到 ${provider}。請重試；若持續失敗，請在設定中檢查服務商。`
+          body: provider => `Kouri Harness 無法為此聊天連線到 ${provider}。請重試；若持續失敗，請在設定中檢查服務商。`
         },
         SESSION_NOT_OWNED: {
           title: '聊天已在別處開啟',
-          body: '此聊天已在另一個 Hermes 視窗或終端機中開啟。請在這裡開始新的聊天，或先在那裡關閉它。'
+          body: '此聊天已在另一個 Kouri Harness 視窗或終端機中開啟。請在這裡開始新的聊天，或先在那裡關閉它。'
         },
         disk_full: {
           title: '你的磁碟已滿',
-          body: 'Hermes 無法儲存此對話。請釋放空間後重試。'
+          body: 'Kouri Harness 無法儲存此對話。請釋放空間後重試。'
         },
         free_tier_disabled: {
           title: '登入以繼續聊天',
@@ -235,7 +235,7 @@ export const zhHantAssistant = {
         },
         free_tier_model_not_free: {
           title: '此模型需要登入',
-          body: 'Hermes 目前改用免費模型。使用 Nous 帳戶登入即可使用更多模型，完全免費。'
+          body: 'Kouri Harness 目前改用免費模型。使用 Nous 帳戶登入即可使用更多模型，完全免費。'
         },
         free_tier_route: {
           title: '無法連線到免費模型',
@@ -255,7 +255,7 @@ export const zhHantAssistant = {
         },
         session_read_only: {
           title: '此聊天為唯讀',
-          body: '它是 Hermes 只能顯示、無法繼續的已儲存歷史記錄，因此你的訊息未被執行。請開始新的聊天後再傳送。'
+          body: '它是 Kouri Harness 只能顯示、無法繼續的已儲存歷史記錄，因此你的訊息未被執行。請開始新的聊天後再傳送。'
         },
         usage_window: {
           title: '包含用量已用完',
@@ -273,7 +273,7 @@ export const zhHantAssistant = {
           title: '無法連線到本機模型伺服器',
           body: '本機模型伺服器尚未執行：它可能仍在啟動中。請稍後重試，或切換到其他模型。',
           bodyNoRetry:
-            '在 Hermes 桌面應用程式中選擇「安裝執行環境」，若已安裝，請選擇「開啟」。也可以在終端機中執行 `hermes model` 或切換模型。'
+            '在 Kouri Harness 桌面應用程式中選擇「安裝執行環境」，若已安裝，請選擇「開啟」。也可以在終端機中執行 `hermes model` 或切換模型。'
         }
       },
       errorLayers: {
@@ -343,7 +343,7 @@ export const zhHantAssistant = {
       attachingFile: '正在附加…'
     },
     approval: {
-      gatewayDisconnected: 'Hermes 閘道未連線',
+      gatewayDisconnected: 'Kouri Harness 閘道未連線',
       sendFailed: '無法傳送核准回應',
       run: '執行',
       command: '指令',
@@ -354,26 +354,26 @@ export const zhHantAssistant = {
       reject: '拒絕',
       alwaysTitle: '一律允許此指令？',
       alwaysDescription: pattern =>
-        `這會將「${pattern}」模式加入永久允許清單（~/.hermes/config.yaml）。Hermes 對類似指令將不再詢問，包括目前工作階段和未來工作階段。`,
+        `這會將「${pattern}」模式加入永久允許清單（~/.hermes/config.yaml）。Kouri Harness 對類似指令將不再詢問，包括目前工作階段和未來工作階段。`,
       alwaysAllow: '一律允許',
       deny: '拒絕',
       allow: '允許',
       allowHint: '直到關閉沙箱',
       denyReason: '拒絕原因',
-      denyReasonPlaceholder: '告訴 Hermes 原因（選填）',
+      denyReasonPlaceholder: '告訴 Kouri Harness 原因（選填）',
       access: {
         title: '資料夾存取',
         readOnly: '唯讀',
         readWrite: '讀寫',
-        timedOut: folder => `要求已逾時 — 未授予資料夾 ${folder} 的存取權。請讓 Hermes 重試。`,
+        timedOut: folder => `要求已逾時 — 未授予資料夾 ${folder} 的存取權。請讓 Kouri Harness 重試。`,
         alwaysTitle: '一律允許此資料夾？',
-        alwaysDescription: '此資料夾將加入此設定檔的沙箱。Hermes 在任何對話中都不會再詢問。'
+        alwaysDescription: '此資料夾將加入此設定檔的沙箱。Kouri Harness 在任何對話中都不會再詢問。'
       },
       network: {
         title: '網站存取',
-        timedOut: site => `要求已逾時 — 未授予 ${site} 的存取權。請讓 Hermes 重試。`,
+        timedOut: site => `要求已逾時 — 未授予 ${site} 的存取權。請讓 Kouri Harness 重試。`,
         alwaysTitle: '一律允許此網站？',
-        alwaysDescription: '此網站將加入此設定檔的允許網站。Hermes 在任何對話中都不會再詢問。'
+        alwaysDescription: '此網站將加入此設定檔的允許網站。Kouri Harness 在任何對話中都不會再詢問。'
       },
       device: {
         badge: '你的電腦',
@@ -391,12 +391,12 @@ export const zhHantAssistant = {
         alwaysAllowMenu: '一律允許新工作…',
         alwaysTitle: '一律允許新的排程工作？',
         alwaysDescription:
-          'Hermes 將不經詢問直接建立排程工作。從 config.yaml 的 command_allowlist 移除 cron_create 即可重新開啟詢問。',
+          'Kouri Harness 將不經詢問直接建立排程工作。從 config.yaml 的 command_allowlist 移除 cron_create 即可重新開啟詢問。',
         timedOutSystemLine:
-          '審核已逾時 — 工作未建立。請讓 Hermes 再試一次，或在 設定 → 安全 → 審核逾時 中提高上限。',
+          '審核已逾時 — 工作未建立。請讓 Kouri Harness 再試一次，或在 設定 → 安全 → 審核逾時 中提高上限。',
         editTitle: '修改此工作？',
         editTimedOutSystemLine:
-          '審核已逾時 — 工作未修改。請讓 Hermes 再試一次，或在 設定 → 安全 → 審核逾時 中提高上限。',
+          '審核已逾時 — 工作未修改。請讓 Kouri Harness 再試一次，或在 設定 → 安全 → 審核逾時 中提高上限。',
         batchTitle: '排定這些工作？',
         batchSelected: (kept: number, total: number) => `已選 ${kept}/${total}`,
         batchNone: '至少選擇一個工作才能允許',
@@ -420,7 +420,7 @@ export const zhHantAssistant = {
         device: '你的電腦',
         availabilityLabel: '可用性',
         availability: { verified: '剛剛已驗證', configured: '已設定，尚未檢查', unavailable: '無法使用', unknown: '未知' },
-        unavailableNotice: '目前無法使用。此命令不會執行，Hermes 也不會改在其他地方執行它。',
+        unavailableNotice: '目前無法使用。此命令不會執行，Kouri Harness 也不會改在其他地方執行它。',
         filesLabel: '檔案',
         files: { host: '那台機器的全部', device: '你的整台電腦', unknown: '未回報' },
         filesNone: '未掛載資料夾',
@@ -429,11 +429,12 @@ export const zhHantAssistant = {
         networkLabel: '網路',
         network: { unrestricted: '無沙盒限制', on: '開啟', off: '關閉', unknown: '未回報' },
         source: { verified: '已驗證', configured: '已設定', unknown: '未知' }
-      }
+      },
+      justification: '理由'
     },
     clarify: {
       notReady: '澄清請求尚未就緒',
-      gatewayDisconnected: 'Hermes 閘道未連線',
+      gatewayDisconnected: 'Kouri Harness 閘道未連線',
       sendFailed: '無法傳送澄清回應',
       loadingQuestion: '正在載入問題…',
       other: '其他（輸入您的答案）',

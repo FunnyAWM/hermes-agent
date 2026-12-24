@@ -89,11 +89,11 @@ interface VoiceLiveConversationOptions {
   /** The agent the call was pinned to when it started: every session of the call (the first and
    *  each engine restart) opens for it, never for the composer's owner of the moment. */
   callOwner?: () => null | OwnerScope
-  /** Interrupt the in-flight Hermes turn (Stop-button seam). Fired when a new
+  /** Interrupt the in-flight Kouri Harness turn (Stop-button seam). Fired when a new
    *  delegation supersedes one still running. */
   onInterrupt?: () => Promise<void> | void
   onStopWord?: () => void
-  /** Submit a Hermes turn: `text` is the user's last words (the bubble and the
+  /** Submit a Kouri Harness turn: `text` is the user's last words (the bubble and the
    *  persisted row), `voiceContext` the recent spoken exchange for the model. */
   onSubmit: (text: string, voiceContext: string) => LiveAdmission | Promise<LiveAdmission | void> | void
   /** The voice starts a line in its own words: where to show it once it is over (bound now, to
@@ -185,7 +185,7 @@ const isBareStop = (prompt: string) => !prompt || isVoiceStopCommand(prompt)
  *
  * Status mapping: `listening` = session up, voice idle; `speaking` = the
  * remote track is producing audio; `thinking` = a delegation is in flight in
- * Hermes. There is no `transcribing` phase: the voice model owns speech.
+ * Kouri Harness. There is no `transcribing` phase: the voice model owns speech.
  */
 export function useVoiceLiveConversation({
   busy,
@@ -1141,7 +1141,7 @@ export function useVoiceLiveConversation({
 
                 if (stillOwns(session, entry)) {
                   leave()
-                  session.speak(delegationId, 'Sorry, I could not reach Hermes for that request.')
+                  session.speak(delegationId, 'Sorry, I could not reach Kouri Harness for that request.')
                 }
               }
             )
@@ -1194,7 +1194,7 @@ export function useVoiceLiveConversation({
             notifyError(error, voiceCopy.liveDelegationFailed)
 
             if (stillOwns(session, own)) {
-              session.speak(delegationId, 'Sorry, I could not reach Hermes for that request.')
+              session.speak(delegationId, 'Sorry, I could not reach Kouri Harness for that request.')
               setDelegation(null)
               refreshStatus()
             }
@@ -1332,7 +1332,7 @@ export function useVoiceLiveConversation({
     voiceCopy
   ])
 
-  // Drive the reply back into the voice: stream commentary as Hermes writes
+  // Drive the reply back into the voice: stream commentary as Kouri Harness writes
   // it (sentence-chunked), quiet tool progress as thinking appends, and clear
   // the delegation when the turn settles.
   // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- turn-coordination refs (delegation id / spoken cursor), not atom mirrors

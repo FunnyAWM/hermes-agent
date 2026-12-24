@@ -105,7 +105,7 @@ export const esOverrides = {
       kindManaged: 'Administrado',
       kindCustom: 'MCP · Personalizado',
       kindPlugin: (plugin: string) => `MCP · Plugin ${plugin}`,
-      inCatalog: 'En el catálogo de Hermes',
+      inCatalog: 'En el catálogo de Kouri Harness',
       open: (name: string) => `Abrir ${name}`,
       turnServerOn: (name: string) => `Activar ${name}`,
       turnServerOff: (name: string) => `Desactivar ${name}`,
@@ -139,20 +139,24 @@ export const esOverrides = {
         reconnect: 'Volver a conectar',
         stopWaiting: 'Dejar de esperar',
         tryAgain: 'Reintentar',
-        turnBackOn: 'Volver a activar'
+        turnBackOn: 'Volver a activar',
+        install: 'Instalar'
       },
       reason: {
         finishSignIn: 'Termina de iniciar sesión en tu navegador.',
         reconnect: 'Vuelve a conectar para que esta app siga funcionando.',
         serverError: 'El servidor rechazó la conexión.',
         serverNeedsAuth: 'Inicia sesión para que este servidor pueda responder.'
-      }
+      },
+      kindCatalog: 'MCP · Catálogo',
+      hostedTwin: 'Versión administrada disponible',
+      alsoLocal: 'También se ejecuta en este dispositivo'
     },
     page: {
       loading: 'Leyendo el catálogo y los servidores de este equipo',
       emptyTitle: 'Todavía no hay apps. Añade un servidor en este equipo para empezar.',
       noMatchTitle: 'No hay apps que coincidan',
-      noMatchBody: 'No hay coincidencias. Indica a Hermes tu propio servidor MCP para añadirlo.',
+      noMatchBody: 'No hay coincidencias. Indica a Kouri Harness tu propio servidor MCP para añadirlo.',
       clearSearch: 'Borrar la búsqueda',
       hostedFailedTitle: 'No se pudo acceder a las apps alojadas.',
       hostedFailedBody: 'Los servidores de este equipo no se ven afectados y siguen funcionando. No se desactivó nada.',
@@ -167,7 +171,7 @@ export const esOverrides = {
       writeFailed: 'No se guardó ese cambio.',
       refreshFailed: 'No se actualizó la lista de herramientas.',
       disconnectNoAccount:
-        'Hermes no tiene ninguna cuenta que desconectar aquí. Actualiza la página e inténtalo de nuevo.',
+        'Kouri Harness no tiene ninguna cuenta que desconectar aquí. Actualiza la página e inténtalo de nuevo.',
       disconnectRefused:
         'Nous no pudo quitar este inicio de sesión ahora. Desactiva la app con el interruptor o inténtalo más tarde.'
     },
@@ -207,18 +211,18 @@ export const esOverrides = {
     dialog: {
       disconnect: 'Desconectar',
       disconnectTitle: (name: string) => `¿Desconectar ${name}?`,
-      disconnectBody: 'Hermes deja de actuar con esta cuenta. Puedes volver a conectarla cuando quieras.',
+      disconnectBody: 'Kouri Harness deja de actuar con esta cuenta. Puedes volver a conectarla cuando quieras.',
       menuRefreshTools: 'Actualizar herramientas',
       moreActions: 'Más acciones',
       removeServerTitle: (name: string) => `¿Quitar ${name}?`,
       removeServerBody: 'La entrada se quita de mcp.json en este equipo. No se elimina nada más.',
-      appSwitch: (name: string) => `Hermes puede usar ${name}`,
+      appSwitch: (name: string) => `Kouri Harness puede usar ${name}`,
       providedByPlugin: (plugin: string) => `Proporcionado por el plugin ${plugin}`,
       openPlugins: 'Abrir la pestaña Plugins',
       nousLine: 'Las apps de Nous siguen a tu cuenta, no al perfil.',
       rulesReadOnly: 'Las reglas no se pueden cambiar ahora.',
       rulesAppOff: (name: string) => `Activa ${name} para cambiar sus herramientas.`,
-      rulesSignIn: 'Inicia sesión para cambiar lo que Hermes puede hacer aquí.',
+      rulesSignIn: 'Inicia sesión para cambiar lo que Kouri Harness puede hacer aquí.',
       orgNote: (count: number) => `Tu organización desactivó ${count} herramienta${count === 1 ? '' : 's'}.`,
       orgLink: 'Abrir la administración de conectores',
       connectEnded: 'El inicio de sesión no terminó.',
@@ -226,15 +230,21 @@ export const esOverrides = {
       tokensPerCall: 'tokens por llamada',
       usesPerMonth: 'usos en 30 días',
       advanced: 'Avanzado',
-      advancedHint: 'la entrada de mcp.json y los registros'
+      advancedHint: 'la entrada de mcp.json y los registros',
+      waysTitle: (name: string) => `Dónde se ejecuta ${name}`,
+      wayNotConnected: (name: string) => `Aún no está conectado. Inicia sesión en ${name} desde tu navegador.`,
+      wayHosted: 'Administrado',
+      bothOn: (name: string) =>
+        `Ambos están activados, así que Kouri Harness ve cada herramienta de ${name} dos veces.`,
+      turnOffLocal: 'Desactivar el servidor local'
     },
 
     accounts: esConnectorAccounts,
 
     tools: {
       title: 'Herramientas',
-      summaryTitle: (name: string) => `Lo que Hermes puede hacer con ${name}`,
-      summaryPreviewTitle: (name: string) => `Lo que Hermes podría hacer con ${name} cuando lo conectes`,
+      summaryTitle: (name: string) => `Lo que Kouri Harness puede hacer con ${name}`,
+      summaryPreviewTitle: (name: string) => `Lo que Kouri Harness podría hacer con ${name} cuando lo conectes`,
       summaryCount: (count: number) => `${count} herramienta${count === 1 ? '' : 's'}`,
       summaryAllTools: 'Todas las herramientas',
       summaryOther: 'Otras',
@@ -268,7 +278,7 @@ export const esOverrides = {
       needsAuthBody: 'El inicio de sesión se queda en este equipo. Nada sale de él.',
       retry: 'Reintentar',
       goneTitle: (name: string) => `${name} salió del catálogo.`,
-      goneBody: 'Hermes ya no puede llamarlo. La fila se queda hasta que la quites, así que nada desaparece.',
+      goneBody: 'Kouri Harness ya no puede llamarlo. La fila se queda hasta que la quites, así que nada desaparece.',
       remove: 'Quitar',
       offTitle: (name: string) => `${name} está desactivado.`,
       offBody: 'Actívalo con el interruptor de arriba para leer las herramientas que incluye.',
@@ -294,7 +304,8 @@ export const esOverrides = {
         `${off} herramienta${off === 1 ? '' : 's'} desactivada${off === 1 ? '' : 's'}, ${backOn === 0 ? 'ninguna' : backOn} reactivada${backOn === 1 ? '' : 's'}`,
       discard: 'Descartar',
       save: 'Guardar cambios',
-      saving: 'Guardando...'
+      saving: 'Guardando...',
+      notInstalledBody: 'Instálalo en este dispositivo para ver las herramientas que incluye.'
     },
     vocabulary: {
       facetRead: {
@@ -345,7 +356,7 @@ export const esOverrides = {
   },
   sessionImport: {
     title: 'Continuar desde otra app',
-    subtitle: 'Trae una conversación a Hermes y retómala donde la dejaste.',
+    subtitle: 'Trae una conversación a Kouri Harness y retómala donde la dejaste.',
     action: 'Importar sesión',
     readingFrom: 'Leyendo desde',
     connectedComputer: 'el equipo conectado',
@@ -364,18 +375,18 @@ export const esOverrides = {
     more: 'Cargar más sesiones',
     messages: 'mensajes',
     choose: 'Una conversación que vale la pena continuar',
-    chooseHelp: 'Elige una sesión para leer su historial antes de traerla a Hermes.',
+    chooseHelp: 'Elige una sesión para leer su historial antes de traerla a Kouri Harness.',
     previewLoading: 'Abriendo la vista previa',
     previewError: 'Vista previa no disponible',
     previewHelp: 'Es posible que el origen se haya movido o cambiado. Actualiza la lista e inténtalo de nuevo.',
     previewLimit: 'Vista previa acortada para facilitar la lectura. Se importa la conversación completa.',
     you: 'Tú',
-    snapshot: 'Esta conversación ya está en Hermes. Abre tu copia existente para continuar.',
+    snapshot: 'Esta conversación ya está en Kouri Harness. Abre tu copia existente para continuar.',
     copyNotice:
       'Copia el texto de la conversación. Los archivos de origen no cambian. La salida de herramientas y el razonamiento no se trasladan.',
     importing: 'Importando…',
-    open: 'Abrir en Hermes',
-    continue: 'Continuar en Hermes',
+    open: 'Abrir en Kouri Harness',
+    continue: 'Continuar en Kouri Harness',
     importError: 'No se pudo importar esta conversación.'
   },
   common: {
@@ -459,13 +470,13 @@ export const esOverrides = {
     copyDetailFailed: 'No se pudo copiar el detalle de la notificación',
     backendOutOfDateTitle: 'Backend desactualizado',
     backendOutOfDateMessage:
-      'Tu backend de Hermes es más antiguo que esta compilación de escritorio y puede no funcionar correctamente. Actualízalo para alinearlos.',
-    desktopOutOfDateTitle: 'Aplicación de Hermes desactualizada',
+      'Tu backend de Kouri Harness es más antiguo que esta compilación de escritorio y puede no funcionar correctamente. Actualízalo para alinearlos.',
+    desktopOutOfDateTitle: 'Aplicación de Kouri Harness desactualizada',
     desktopOutOfDateMessage:
-      'Esta aplicación de Hermes es más antigua que el backend al que está conectada y puede no funcionar correctamente. Actualiza la aplicación para alinearlos.',
+      'Esta aplicación de Kouri Harness es más antigua que el backend al que está conectada y puede no funcionar correctamente. Actualiza la aplicación para alinearlos.',
     updateDesktopApp: 'Actualizar aplicación',
     installMethodUnsupportedTitle: 'Método de instalación no compatible',
-    updateHermes: 'Actualizar Hermes',
+    updateHermes: 'Actualizar Kouri Harness',
     updateReadyTitle: 'Actualización lista',
     updateReadyMessage: count => `${count} ${count === 1 ? 'cambio nuevo disponible' : 'cambios nuevos disponibles'}.`,
     updateReadyMessageUnknown: 'Hay una nueva actualización disponible.',
@@ -483,7 +494,7 @@ export const esOverrides = {
     },
     configIssues: {
       title: 'Problemas en config.yaml',
-      message: (count: number) => `Hermes encontró ${count} ${count === 1 ? 'problema' : 'problemas'} en config.yaml. Esos ajustes pueden ignorarse hasta que se corrijan.`
+      message: (count: number) => `Kouri Harness encontró ${count} ${count === 1 ? 'problema' : 'problemas'} en config.yaml. Esos ajustes pueden ignorarse hasta que se corrijan.`
     },
     errors: {
       elevenLabsNeedsKey: 'La entrada de voz necesita una clave de ElevenLabs. Añade una en Configuración → Claves.',
@@ -491,11 +502,11 @@ export const esOverrides = {
       elevenLabsRejectedKey:
         'ElevenLabs no aceptó tu clave API. Actualízala en Configuración → Claves e inténtalo de nuevo.',
       diskFull: 'Disco lleno — libera espacio y vuelve a intentarlo.',
-      storageFailure: 'Hermes no pudo guardar en su carpeta de datos. Abre Mantenimiento para comprobarla y repararla.',
+      storageFailure: 'Kouri Harness no pudo guardar en su carpeta de datos. Abre Mantenimiento para comprobarla y repararla.',
       gatewayAuthFailed:
-        'Este Hermes ya no acepta tu inicio de sesión guardado. Abre Gateways y vuelve a iniciar sesión (o pega un nuevo token de acceso) e inténtalo otra vez.',
+        'Este Kouri Harness ya no acepta tu inicio de sesión guardado. Abre Gateways y vuelve a iniciar sesión (o pega un nuevo token de acceso) e inténtalo otra vez.',
       methodNotAllowed:
-        'El servicio en segundo plano de Hermes no está sincronizado con la app, probablemente tras una actualización. Reinícialo para solucionarlo.',
+        'El servicio en segundo plano de Kouri Harness no está sincronizado con la app, probablemente tras una actualización. Reinícialo para solucionarlo.',
       microphonePermission: 'Se denegó el permiso del micrófono.',
       tooLarge: 'El mensaje de error era demasiado grande para mostrarlo.',
       errorPage: (status: null | number) =>
@@ -506,18 +517,18 @@ export const esOverrides = {
         'OpenAI no aceptó tu clave API. Actualízala en Configuración → Claves e inténtalo de nuevo.',
       openaiTtsNeedsKey: 'La voz necesita una clave de OpenAI. Añade una en Configuración → Claves.',
       codeSkewRestartRequired:
-        'Hermes se actualizó, pero sigue ejecutando la versión anterior. Reinícialo para terminar la actualización.',
+        'Kouri Harness se actualizó, pero sigue ejecutando la versión anterior. Reinícialo para terminar la actualización.',
       rpcOutOfSync: 'La app y el backend están en versiones distintas. Actualiza ambos.',
-      restartHermesFailed: 'No se pudo reiniciar Hermes',
-      gatewayNoReply: 'Hermes está tardando demasiado en responder. Puede que esté ocupado; inténtalo de nuevo en un momento.',
-      gatewayDisconnected: 'Se perdió la conexión con Hermes. Se reconecta sola; inténtalo de nuevo en un momento.',
-      gatewayConnectionChanged: 'Hermes se reconectó mientras esto estaba en curso. Inténtalo de nuevo.',
-      gatewayNotConnected: 'Hermes aún no está conectado. Inténtalo de nuevo en un momento.',
-      gatewayUnreachable: 'No se puede contactar con Hermes. Comprueba que está en ejecución e inténtalo de nuevo.',
-      gatewayRestarting: 'Hermes se está reiniciando. Inténtalo de nuevo en un momento.'
+      restartHermesFailed: 'No se pudo reiniciar Kouri Harness',
+      gatewayNoReply: 'Kouri Harness está tardando demasiado en responder. Puede que esté ocupado; inténtalo de nuevo en un momento.',
+      gatewayDisconnected: 'Se perdió la conexión con Kouri Harness. Se reconecta sola; inténtalo de nuevo en un momento.',
+      gatewayConnectionChanged: 'Kouri Harness se reconectó mientras esto estaba en curso. Inténtalo de nuevo.',
+      gatewayNotConnected: 'Kouri Harness aún no está conectado. Inténtalo de nuevo en un momento.',
+      gatewayUnreachable: 'No se puede contactar con Kouri Harness. Comprueba que está en ejecución e inténtalo de nuevo.',
+      gatewayRestarting: 'Kouri Harness se está reiniciando. Inténtalo de nuevo en un momento.'
     },
     actions: {
-      restartHermes: 'Reiniciar Hermes',
+      restartHermes: 'Reiniciar Kouri Harness',
       openKeys: 'Abrir Claves',
       openGateways: 'Abrir Gateways',
       openMaintenance: 'Abrir Mantenimiento',
@@ -548,7 +559,7 @@ export const esOverrides = {
       ackDefault: 'Un momento.',
       ackSteer: 'Entendido, lo añado.',
       ackWeb: 'Lo compruebo ahora.',
-      promptApproval: what => `Hermes quiere ${what}. ¿Sigue adelante? Di sí o no.`,
+      promptApproval: what => `Kouri Harness quiere ${what}. ¿Sigue adelante? Di sí o no.`,
       promptChoices: list => `Tus opciones: ${list}.`,
       fullAnswerInChat: 'La respuesta completa está en el chat.',
       progressCode: 'Sigo en ello, revisando los detalles.',
@@ -575,7 +586,7 @@ export const esOverrides = {
       liveEndedSessionLimit: 'La llamada de voz en vivo alcanzó el límite de 10 minutos del servicio.',
       liveCallAgain: 'Llamar de nuevo',
       liveError: 'Voz en vivo',
-      liveDelegationFailed: 'No se pudo pasar la solicitud a Hermes',
+      liveDelegationFailed: 'No se pudo pasar la solicitud a Kouri Harness',
       liveUnavailable: reason =>
         `El chat de voz en vivo no está disponible: ${reason}. Se usará voz a texto en su lugar.`
     },
@@ -590,16 +601,16 @@ export const esOverrides = {
       accessReadWriteBody: folder => `Lectura y escritura: ${folder}`,
       networkTitle: 'Se necesita acceso a un sitio web',
       networkTitleNamed: session => `Se necesita acceso a un sitio web — ${session}`,
-      scheduleTitle: 'Hermes quiere programar una tarea',
-      scheduleTitleNamed: session => `Hermes quiere programar una tarea — ${session}`,
-      scheduleEditTitle: 'Hermes quiere cambiar una tarea programada',
-      scheduleEditTitleNamed: session => `Hermes quiere cambiar una tarea programada — ${session}`,
+      scheduleTitle: 'Kouri Harness quiere programar una tarea',
+      scheduleTitleNamed: session => `Kouri Harness quiere programar una tarea — ${session}`,
+      scheduleEditTitle: 'Kouri Harness quiere cambiar una tarea programada',
+      scheduleEditTitleNamed: session => `Kouri Harness quiere cambiar una tarea programada — ${session}`,
       allowAction: 'Permitir',
       denyAction: 'Denegar',
       inputTitle: 'Se necesita información',
       inputTitleNamed: session => `Se necesita una respuesta — ${session}`,
-      inputBody: 'Hermes espera tu respuesta.',
-      turnDoneTitle: 'Hermes terminó',
+      inputBody: 'Kouri Harness espera tu respuesta.',
+      turnDoneTitle: 'Kouri Harness terminó',
       turnDoneBody: '',
       turnErrorTitle: 'El turno falló',
       backgroundDoneTitle: 'Tarea en segundo plano finalizada',
@@ -845,13 +856,14 @@ export const esOverrides = {
       appUpdates: 'Versión y actualizaciones',
       uninstall: 'Desinstalar',
       billingOverview: 'Resumen',
-      billingPlans: 'Planes'
+      billingPlans: 'Planes',
+      chatBot: 'Bot'
     },
     closeSettings: 'Cerrar configuración',
     exportConfig: 'Exportar configuración',
     importConfig: 'Importar configuración',
     resetToDefaults: 'Restablecer valores predeterminados',
-    resetConfirm: '¿Restablecer toda la configuración a los valores predeterminados de Hermes?',
+    resetConfirm: '¿Restablecer toda la configuración a los valores predeterminados de Kouri Harness?',
     exportFailed: 'Falló la exportación',
     resetFailed: 'Falló el restablecimiento',
     pluginPages: {
@@ -946,7 +958,7 @@ export const esOverrides = {
         desktopSuccess: name => `Plugin de escritorio ${name} instalado`,
         agentFailed: 'Error al instalar el plugin del agente',
         installUncertain:
-          'Hermes dejó de esperar el resultado de la instalación, pero es posible que el plugin siga instalándose. Cierra este cuadro y actualiza la lista de plugins antes de volver a instalarlo.',
+          'Kouri Harness dejó de esperar el resultado de la instalación, pero es posible que el plugin siga instalándose. Cierra este cuadro y actualiza la lista de plugins antes de volver a instalarlo.',
         desktopFailed: 'Error al instalar el plugin de escritorio',
         missingEnv: (name, vars) =>
           `${name} está instalado, pero necesita una clave para funcionar: ${vars}. Añádela ahora o las herramientas del plugin fallarán.`,
@@ -1035,11 +1047,11 @@ export const esOverrides = {
       keepSecretPlaceholder: 'Déjalo en blanco para conservarlo',
       editOutdated: 'El elemento ha cambiado. Ciérralo y vuelve a abrirlo para editar la última versión.',
       editUnsupported:
-        'Esta versión de Hermes aún no puede editar elementos guardados. Actualiza Hermes, o elimina este elemento y vuelve a añadirlo.',
+        'Esta versión de Kouri Harness aún no puede editar elementos guardados. Actualiza Kouri Harness, o elimina este elemento y vuelve a añadirlo.',
       otpField: 'Clave del autenticador',
       otpPlaceholder: 'Secreto Base32 o enlace otpauth://',
       otpHint:
-        'La “clave de configuración” que muestra el sitio al activar la 2FA. Si la guardas, Hermes genera los códigos por sí mismo.',
+        'La “clave de configuración” que muestra el sitio al activar la 2FA. Si la guardas, Kouri Harness genera los códigos por sí mismo.',
       twoFactorBadge: '2FA automática',
       deleteTitle: '¿Eliminar este elemento?',
       deleteDescription: label => `Se quitará “${label}”. Esto no se puede deshacer.`,
@@ -1050,12 +1062,12 @@ export const esOverrides = {
           'Los gestores de contraseñas instalados se detectan automáticamente. El agente te pide desbloquear uno la primera vez que necesita un inicio de sesión de él (una vez por sesión); solo se guarda en memoria un token de sesión, y el agente nunca ve tu contraseña maestra ni ningún inicio de sesión.',
         toggleFailed: 'No se pudo actualizar el gestor de contraseñas',
         notInstalled: name =>
-          `No detectado. Instala la herramienta de línea de comandos de ${name} e inicia sesión en ella; Hermes la detectará automáticamente.`,
-        disabledDesc: 'Detectado, pero desactivado para Hermes.',
+          `No detectado. Instala la herramienta de línea de comandos de ${name} e inicia sesión en ella; Kouri Harness la detectará automáticamente.`,
+        disabledDesc: 'Detectado, pero desactivado para Kouri Harness.',
         lockedDesc:
           'Detectado. El agente te pedirá desbloquearlo cuando necesite un inicio de sesión, o puedes desbloquearlo ahora.',
         unlockedDesc:
-          'Permanece desbloqueado hasta que selecciones Bloquear o Hermes deje de ejecutarse. Así, las tareas programadas y los chats conservan el acceso. Las sesiones interactivas de 1Password pueden caducar antes.',
+          'Permanece desbloqueado hasta que selecciones Bloquear o Kouri Harness deje de ejecutarse. Así, las tareas programadas y los chats conservan el acceso. Las sesiones interactivas de 1Password pueden caducar antes.',
         statusLocked: 'Bloqueado',
         statusNotDetected: 'No detectado',
         statusOff: 'Desactivado',
@@ -1082,7 +1094,7 @@ export const esOverrides = {
       advanced: 'Avanzado'
     },
     searchPlaceholder: {
-      about: 'Acerca de Hermes Desktop',
+      about: 'Acerca de Kouri Harness Desktop',
       config: 'Buscar configuración...',
       gateway: 'Conexión del gateway...',
       keys: 'Buscar claves API...',
@@ -1118,7 +1130,7 @@ export const esOverrides = {
       title: 'Apariencia',
       intro: 'Solo escritorio. El modo es el brillo; el tema es la paleta y el marco del chat.',
       colorMode: 'Modo de color',
-      colorModeDesc: 'Elige un modo fijo o deja que Hermes siga la configuración del sistema.',
+      colorModeDesc: 'Elige un modo fijo o deja que Kouri Harness siga la configuración del sistema.',
       toolViewTitle: 'Visualización de llamadas a herramientas',
       toolViewDesc: 'Producto oculta las cargas útiles sin procesar; Técnico muestra entrada/salida completas.',
       hideCodeDiffsTitle: 'Ocultar diffs de código',
@@ -1200,14 +1212,14 @@ export const esOverrides = {
         'Muestra los precios de entrada, salida y lectura de caché por millón de tokens en el selector de modelos.',
       reactionsTitle: 'Reacciones a mensajes',
       reactionsDesc:
-        'Reacciones emoji estilo iMessage — reacciona a los mensajes, y Hermes puede reaccionar a los tuyos.',
+        'Reacciones emoji estilo iMessage — reacciona a los mensajes, y Kouri Harness puede reaccionar a los tuyos.',
       tipsTitle: 'Consejos en la app',
       tipsDesc:
-        'Sugerencias ocasionales de la app y de Hermes. Cada consejo aparece una vez. Se desactiva automáticamente tras tus primeros 30 días; puedes volver a activarlo.',
+        'Sugerencias ocasionales de la app y de Kouri Harness. Cada consejo aparece una vez. Se desactiva automáticamente tras tus primeros 30 días; puedes volver a activarlo.',
       tipsReset: (count: number) => `Volver a mostrar ${count} ${count === 1 ? 'consejo' : 'consejos'}`,
       toursTitle: 'Recorridos guiados',
       toursDesc:
-        'Deja que Hermes resalte cada paso mientras te guía por la app. Se desactiva automáticamente tras tus primeros 30 días; puedes volver a activarlo.',
+        'Deja que Kouri Harness resalte cada paso mientras te guía por la app. Se desactiva automáticamente tras tus primeros 30 días; puedes volver a activarlo.',
       composerPopoutTitle: 'Compositor flotante',
       composerPopoutDesc:
         'Permite arrastrar el compositor fuera de su posición fija. Si está desactivado, permanece anclado abajo.',
@@ -1248,9 +1260,9 @@ export const esOverrides = {
       pet: {
         title: 'Mascota',
         intro:
-          'Adopta una mascota animada de petdex que flota sobre la app y reacciona a lo que hace Hermes: corre mientras se ejecutan herramientas, celebra los éxitos y se entristece con los errores.',
+          'Adopta una mascota animada de petdex que flota sobre la app y reacciona a lo que hace Kouri Harness: corre mientras se ejecutan herramientas, celebra los éxitos y se entristece con los errores.',
         restartHint:
-          'Las mascotas necesitan un reinicio rápido: la aplicación en ejecución se inició antes de que se añadiera esta función. Cierra y vuelve a abrir Hermes y luego vuelve aquí.',
+          'Las mascotas necesitan un reinicio rápido: la aplicación en ejecución se inició antes de que se añadiera esta función. Cierra y vuelve a abrir Kouri Harness y luego vuelve aquí.',
         scaleTitle: 'Tamaño',
         scaleDesc: 'Cambia el tamaño de la mascota flotante. Se aplica al instante en todas partes.',
         roamTitle: 'Moverse libremente',
@@ -1319,7 +1331,12 @@ export const esOverrides = {
         dockerImage: 'Imagen de Docker',
         singularityImage: 'Imagen de Singularity',
         modalImage: 'Imagen de Modal',
-        daytonaImage: 'Imagen de Daytona'
+        daytonaImage: 'Imagen de Daytona',
+        sandbox: {
+          enabled: 'Sandbox de comandos',
+          escalation: 'Elevación por comando',
+          backend: 'Nivel de aislamiento del sandbox'
+        }
       },
       fileReadMaxChars: 'Límite de lectura de archivos',
       toolOutput: {
@@ -1331,7 +1348,13 @@ export const esOverrides = {
       approvals: {
         mode: 'Modo de aprobación',
         timeout: 'Tiempo límite de aprobación',
-        mcpReloadConfirm: 'Confirmar recargas de MCP'
+        mcpReloadConfirm: 'Confirmar recargas de MCP',
+        autoReview: {
+          policy: 'Política de revisión automática',
+          historyMessages: 'Ventana de historial de revisión',
+          maxArgChars: 'Límite de argumentos de revisión',
+          skipTools: 'Herramientas omitidas por la revisión'
+        }
       },
       commandAllowlist: 'Lista de comandos permitidos',
       security: {
@@ -1460,7 +1483,9 @@ export const esOverrides = {
         provider: 'Proveedor de memoria'
       },
       context: {
-        engine: 'Motor de contexto'
+        engine: 'Motor de contexto',
+        sessionWindowTurns: 'Ventana de sesión (turnos)',
+        frozenWindowTurns: 'Ventana congelada (turnos)'
       },
       compression: {
         enabled: 'Compresión automática',
@@ -1508,11 +1533,11 @@ export const esOverrides = {
       timezone: 'Identificador de zona horaria IANA. Vacío usa la zona horaria del sistema.',
       browser: {
         useRealProfile:
-          'La navegación local usa tus inicios de sesión reales. Hermes copia el perfil de tu navegador predeterminado (cookies, inicios de sesión, preferencias) en una instantánea gestionada y lo controla con su Chromium integrado: tu perfil activo nunca se abre directamente y la copia se actualiza a partir de él en cada ejecución. También permite que el agente abra bajo petición una sesión local con tu perfil real, incluso si hay un backend de navegador en la nube configurado. Solo se admiten navegadores Chromium (Chrome, Edge, Brave, Brave Origin, Chromium); un navegador predeterminado que no sea Chromium falla con un mensaje claro. Desactivado de forma predeterminada.'
+          'La navegación local usa tus inicios de sesión reales. Kouri Harness copia el perfil de tu navegador predeterminado (cookies, inicios de sesión, preferencias) en una instantánea gestionada y lo controla con su Chromium integrado: tu perfil activo nunca se abre directamente y la copia se actualiza a partir de él en cada ejecución. También permite que el agente abra bajo petición una sesión local con tu perfil real, incluso si hay un backend de navegador en la nube configurado. Solo se admiten navegadores Chromium (Chrome, Edge, Brave, Brave Origin, Chromium); un navegador predeterminado que no sea Chromium falla con un mensaje claro. Desactivado de forma predeterminada.'
       },
       agent: {
         imageInputMode: 'Controla cómo se envían los adjuntos de imagen al modelo.',
-        maxTurns: 'Límite superior de turnos con llamadas a herramientas antes de que Hermes detenga una ejecución.'
+        maxTurns: 'Límite superior de turnos con llamadas a herramientas antes de que Kouri Harness detenga una ejecución.'
       },
       terminal: {
         cwd: 'Carpeta de proyecto predeterminada para herramientas y terminal.',
@@ -1521,15 +1546,31 @@ export const esOverrides = {
         dockerImage: 'Imagen de contenedor usada cuando el backend de ejecución es Docker.',
         singularityImage: 'Imagen usada cuando el backend de ejecución es Singularity.',
         modalImage: 'Imagen usada cuando el backend de ejecución es Modal.',
-        daytonaImage: 'Imagen usada cuando el backend de ejecución es Daytona.'
+        daytonaImage: 'Imagen usada cuando el backend de ejecución es Daytona.',
+        sandbox: {
+          enabled:
+            'Ejecuta cada comando del agente dentro de sandctl; el acceso total lo omite. En Windows las sesiones con sandbox usan PowerShell. El perfil activo decide qué permite el espacio de trabajo, y todos los perfiles bloquean la red.',
+          escalation:
+            'El agente puede pedir, para un solo comando, un nivel de sandbox más amplio (hasta acceso total). Tú apruebas cada solicitud y luego vuelve a aplicarse el perfil configurado.',
+          backend:
+            'Nivel de aislamiento para cada comando: l1 (límite de proceso), l2 (gVisor) o l3 (VM Kata), o el nombre de un backend concreto. Un perfil de sandbox puede sobrescribirlo.'
+        }
       },
       codeExecution: {
         mode: 'Qué tan estrictamente se limita la ejecución de código al proyecto actual.'
       },
-      fileReadMaxChars: 'Máximo de caracteres que Hermes puede leer en una solicitud de archivo.',
+      fileReadMaxChars: 'Máximo de caracteres que Kouri Harness puede leer en una solicitud de archivo.',
       approvals: {
-        mode: 'Cómo maneja Hermes los comandos que necesitan aprobación explícita.',
-        timeout: 'Cuánto esperan los prompts de aprobación antes de vencer.'
+        mode: 'Cómo maneja Kouri Harness los comandos que necesitan aprobación explícita.',
+        timeout: 'Cuánto esperan los prompts de aprobación antes de vencer.',
+        autoReview: {
+          policy:
+            'Reglas adicionales para el revisor. Provienen de ti y se consideran de confianza; la llamada a la herramienta siempre es no confiable.',
+          historyMessages: 'Cuántos mensajes recientes de la conversación ve el revisor (0-50).',
+          maxArgChars: 'Cuánto de cada argumento de herramienta se muestra al revisor (500-20000 caracteres).',
+          skipTools:
+            'Nombres de herramientas que nunca se revisan. Las herramientas locales de solo lectura siempre se omiten.'
+        }
       },
       security: {
         redactSecrets: 'Oculta secretos detectados del contenido visible para el modelo cuando sea posible.'
@@ -1542,7 +1583,11 @@ export const esOverrides = {
         userProfileEnabled: 'Mantiene un perfil compacto de preferencias del usuario.'
       },
       context: {
-        engine: 'Estrategia para gestionar conversaciones largas cerca del límite de contexto.'
+        engine: 'Estrategia para gestionar conversaciones largas cerca del límite de contexto.',
+        sessionWindowTurns:
+          'Cada solicitud envía solo los últimos N turnos del usuario (0 = todo el historial). Se aplica a todas las conversaciones de esta configuración.',
+        frozenWindowTurns:
+          'Cuando la ventana de la sesión se llena, los últimos M turnos se congelan como prefijo de caché fijo y luego solo se añaden turnos nuevos hasta que se vuelva a llenar (0 = desactivado; debe ser menor que la ventana de sesión).'
       },
       compression: {
         enabled: 'Resume contexto antiguo cuando las conversaciones crecen.',
@@ -1555,34 +1600,34 @@ export const esOverrides = {
         }
       },
       voice: {
-        instructions: 'Cómo debe hablarte Hermes en cada conversación de voz, con tus propias palabras (idioma, nivel de detalle, pronunciación). Se envían con cada turno hablado y se añaden a la personalidad de GPT-Live; los mensajes escritos nunca las ven.',
+        instructions: 'Cómo debe hablarte Kouri Harness en cada conversación de voz, con tus propias palabras (idioma, nivel de detalle, pronunciación). Se envían con cada turno hablado y se añaden a la personalidad de GPT-Live; los mensajes escritos nunca las ven.',
         conciseResponses: 'Pide unas pocas frases breves y fáciles de decir (sin tablas ni bloques de código) cuando la respuesta se va a leer en voz alta. Desactívalo para tratar el dictado como texto escrito.',
         autoTts: 'Lee automáticamente en voz alta las respuestas del asistente.',
         voiceChatMode:
-          'chained: voz a texto → Hermes → texto a voz con los proveedores de abajo. gpt-live: un modelo de voz full-duplex de OpenAI escucha y habla, y pasa cada solicitud real a Hermes; el modelo que hayas seleccionado responde con todas las herramientas. Usa tu sesión de ChatGPT o una clave API de OpenAI (con la clave, la capa de voz cuesta 0,05 US$ por minuto); las cuentas de abajo eligen cuál. En Auto, gpt-live usa primero la sesión, luego la clave y por último tus créditos de Nous (cuenta de Nous con acceso de pago, se cobra por segundo), también cuando las otras no pueden atender la llamada.',
+          'chained: voz a texto → Kouri Harness → texto a voz con los proveedores de abajo. gpt-live: un modelo de voz full-duplex de OpenAI escucha y habla, y pasa cada solicitud real a Kouri Harness; el modelo que hayas seleccionado responde con todas las herramientas. Usa tu sesión de ChatGPT o una clave API de OpenAI (con la clave, la capa de voz cuesta 0,05 US$ por minuto); las cuentas de abajo eligen cuál. En Auto, gpt-live usa primero la sesión, luego la clave y por último tus créditos de Nous (cuenta de Nous con acceso de pago, se cobra por segundo), también cuando las otras no pueden atender la llamada.',
         gptLive: {
           model:
             'Modelo de voz en vivo de OpenAI. Déjalo vacío para usar gpt-live-1.2 con créditos de Nous y gpt-live-1.1 con una clave de API de OpenAI; un inicio de sesión de ChatGPT siempre usa su propio modelo. gpt-live-1 está obsoleto.',
           voice: 'Voz del modo GPT-Live. Se aceptan ID de voz personalizados.',
           instructions:
-            'Frases adicionales para la personalidad de voz en vivo (tono, ritmo, idioma). Hermes mantiene su propio prompt de sistema.'
+            'Frases adicionales para la personalidad de voz en vivo (tono, ritmo, idioma). Kouri Harness mantiene su propio prompt de sistema.'
         },
         greeting: 'La voz en vivo dice un breve saludo («Hola, ¿qué puedo hacer?») en cuanto se conecta una llamada.',
         grokLive: {
           model: 'Modelo de voz en tiempo real de xAI para el chat de voz full-duplex.',
           voice: 'Voz para el modo Grok Voice.',
-          instructions: 'Frases adicionales para la persona de Grok Voice (tono, ritmo, idioma). Hermes mantiene su propio prompt de sistema.'
+          instructions: 'Frases adicionales para la persona de Grok Voice (tono, ritmo, idioma). Kouri Harness mantiene su propio prompt de sistema.'
         },
         elevenlabsLive: {
           model: 'Modelo de ElevenLabs Realtime: Mini es el más rápido y barato, Max razona antes de responder.',
           voice: 'Voz del modo ElevenLabs Realtime (un nombre de voz de ElevenLabs Realtime).',
-          instructions: 'Frases adicionales para la persona de voz de ElevenLabs (tono, ritmo, idioma). Hermes mantiene su propio prompt de sistema.'
+          instructions: 'Frases adicionales para la persona de voz de ElevenLabs (tono, ritmo, idioma). Kouri Harness mantiene su propio prompt de sistema.'
         },
         geminiLive: {
           model: 'Modelo de audio nativo de Gemini Live usado para el chat de voz full-duplex.',
           voice: 'Voz del modo Gemini Live.',
           instructions:
-            'Frases adicionales para la personalidad de voz de Gemini Live (tono, ritmo, idioma). Hermes mantiene su propio prompt de sistema.',
+            'Frases adicionales para la personalidad de voz de Gemini Live (tono, ritmo, idioma). Kouri Harness mantiene su propio prompt de sistema.',
           googleSearch: 'Permite que Gemini Live fundamente respuestas rápidas con la Búsqueda de Google.',
           turnDetection: 'Sensibilidad de detección de actividad vocal para los turnos de Gemini Live.'
         }
@@ -1613,13 +1658,13 @@ export const esOverrides = {
       },
       updates: {
         nonInteractiveLocalChanges:
-          'Cuando Hermes se actualiza desde la app sin prompt de terminal, conserva los cambios locales de código fuente (stash) o descártalos. Las actualizaciones desde terminal siempre preguntan.'
+          'Cuando Kouri Harness se actualiza desde la app sin prompt de terminal, conserva los cambios locales de código fuente (stash) o descártalos. Las actualizaciones desde terminal siempre preguntan.'
       }
     }),
     uninstallSection: {
       dangerZone: 'Zona de peligro',
       checkingInstalled: 'Comprobando lo que está instalado…',
-      uninstallHermes: 'Desinstalar Hermes',
+      uninstallHermes: 'Desinstalar Kouri Harness',
       chooseHowMuch:
         'Elige cuánto quieres quitar. La app se cierra para terminar; vuelve a abrir el instalador cuando quieras para volver.',
       confirmUninstall: 'Confirmar desinstalación',
@@ -1631,22 +1676,22 @@ export const esOverrides = {
       options: {
         gui: {
           title: 'Desinstalar solo la interfaz de chat',
-          description: 'Quita esta app de escritorio. El agente de Hermes, tu configuración y tus chats se conservan.',
+          description: 'Quita esta app de escritorio. El agente de Kouri Harness, tu configuración y tus chats se conservan.',
           consequence: 'la interfaz de chat de escritorio (esta app y sus datos)'
         },
         lite: {
           title: 'Desinstalar la interfaz y el agente, conservar mis datos',
           description:
-            'Quita la app y el agente de Hermes, pero conserva la configuración, los chats y los secretos para una futura reinstalación.',
+            'Quita la app y el agente de Kouri Harness, pero conserva la configuración, los chats y los secretos para una futura reinstalación.',
           consequence:
-            'la interfaz de chat y el agente de Hermes (se conservan la configuración, los chats y los secretos)'
+            'la interfaz de chat y el agente de Kouri Harness (se conservan la configuración, los chats y los secretos)'
         },
         full: {
           title: 'Desinstalar todo',
           description:
             'Quita la app, el agente y todos los datos de usuario: configuración, chats, tareas programadas, secretos y registros.',
           consequence:
-            'TODO: la interfaz de chat, el agente de Hermes y toda tu configuración, chats, secretos y registros'
+            'TODO: la interfaz de chat, el agente de Kouri Harness y toda tu configuración, chats, secretos y registros'
         }
       }
     },
@@ -1700,13 +1745,17 @@ export const esOverrides = {
       updates: 'Actualizaciones',
       channel: esUpdateChannel,
       prestageTitle: 'Preparar actualizaciones en segundo plano',
-      prestageDesc: 'Descargar y preparar actualizaciones mientras Hermes se ejecuta para reiniciar en segundos.',
-      prestageFailed: 'No se pudo guardar el ajuste de preparación en segundo plano'
+      prestageDesc: 'Descargar y preparar actualizaciones mientras Kouri Harness se ejecuta para reiniciar en segundos.',
+      prestageFailed: 'No se pudo guardar el ajuste de preparación en segundo plano',
+      attribution: {
+        builtOn: 'Basado en Kouri Harness',
+        copyright: 'Kouri Harness © 2025 Nous Research · MIT License'
+      }
     },
     config: {
       minimizeToTrayTitle: 'Minimizar a la bandeja',
       minimizeToTrayDesc:
-        'Al minimizar las ventanas o cerrar la ventana principal, se ocultan en la bandeja del sistema (barra de menús en macOS) y Hermes sigue ejecutándose. Usa Salir de Hermes en el menú de la bandeja o Cmd+Q para salir. Desactivado por defecto; se aplica solo a este dispositivo.',
+        'Al minimizar las ventanas o cerrar la ventana principal, se ocultan en la bandeja del sistema (barra de menús en macOS) y Kouri Harness sigue ejecutándose. Usa Salir de Kouri Harness en el menú de la bandeja o Cmd+Q para salir. Desactivado por defecto; se aplica solo a este dispositivo.',
       minimizeToTrayUnavailable:
         'La bandeja del sistema no está disponible. Las ventanas se minimizarán y cerrarán con normalidad. Desactiva y vuelve a activar esta opción para reintentarlo.',
       none: 'Ninguno',
@@ -1718,7 +1767,7 @@ export const esOverrides = {
       searchPlaceholder: 'Buscar…',
       noResults: 'No se encontraron resultados',
       systemDefault: 'Valor del sistema',
-      loading: 'Cargando configuración de Hermes...',
+      loading: 'Cargando configuración de Kouri Harness...',
       emptyTitle: 'Nada que configurar',
       emptyDesc: 'Esta sección no tiene ajustes configurables.',
       failedLoad: 'No se pudo cargar la configuración',
@@ -1754,27 +1803,27 @@ export const esOverrides = {
       description:
         'Pulsa y suelta ⌘ + Opción en Mac, o Ctrl + Alt en Windows/Linux, para traer el HUD al frente desde cualquier app. Desactivado por defecto; se aplica solo a este dispositivo.',
       permission:
-        'Permite Hermes en Ajustes del Sistema → Privacidad y seguridad → Monitorización de entrada y vuelve a intentarlo. Este gesto no registra pulsaciones de teclas ni captura tu pantalla.',
+        'Permite Kouri Harness en Ajustes del Sistema → Privacidad y seguridad → Monitorización de entrada y vuelve a intentarlo. Este gesto no registra pulsaciones de teclas ni captura tu pantalla.',
       unavailable:
-        'El asistente del gesto del HUD no pudo iniciarse o se detuvo de forma inesperada. Reinténtalo o reinicia Hermes. El atajo del HUD existente sigue funcionando dentro de Hermes.',
+        'El asistente del gesto del HUD no pudo iniciarse o se detuvo de forma inesperada. Reinténtalo o reinicia Kouri Harness. El atajo del HUD existente sigue funcionando dentro de Kouri Harness.',
       missingHelper:
-        'A esta instalación de Hermes le falta el asistente del gesto del HUD. Actualiza o reinstala Hermes y vuelve a intentarlo.',
+        'A esta instalación de Kouri Harness le falta el asistente del gesto del HUD. Actualiza o reinstala Kouri Harness y vuelve a intentarlo.',
       unsupportedSession:
         'Esta sesión de escritorio no admite pulsaciones globales de teclas modificadoras. Linux requiere X11; Wayland no es compatible.'
     },
     screenshot: {
       enabledTitle: 'Atajo de captura de pantalla',
       enabledDesc:
-        'Pulsa las dos teclas Comando a la vez desde cualquier app para capturar su ventana frontal y adjuntarla a tu borrador actual de Hermes. Nunca se envía automáticamente. Desactivado por defecto; se aplica solo a este Mac. El contenido de la ventana puede ser confidencial: revisa el adjunto antes de enviarlo.',
+        'Pulsa las dos teclas Comando a la vez desde cualquier app para capturar su ventana frontal y adjuntarla a tu borrador actual de Kouri Harness. Nunca se envía automáticamente. Desactivado por defecto; se aplica solo a este Mac. El contenido de la ventana puede ser confidencial: revisa el adjunto antes de enviarlo.',
       statusTitle: 'Estado del atajo de captura',
       checking: 'Comprobando el atajo de captura…',
       disabled: 'El atajo de captura está desactivado.',
       starting: 'Iniciando la escucha del atajo. Todavía no está listo.',
       ready: 'El atajo está listo. Las capturas se adjuntan a tu borrador actual sin enviarse.',
       inputPermission:
-        'El permiso de Monitorización de entrada permite a Hermes detectar las dos teclas Comando mientras otra app está activa. Permite Hermes en Ajustes del Sistema → Privacidad y seguridad → Monitorización de entrada, vuelve aquí y reinténtalo.',
+        'El permiso de Monitorización de entrada permite a Kouri Harness detectar las dos teclas Comando mientras otra app está activa. Permite Kouri Harness en Ajustes del Sistema → Privacidad y seguridad → Monitorización de entrada, vuelve aquí y reinténtalo.',
       screenPermission:
-        'El permiso de Grabación de pantalla permite a Hermes capturar la ventana frontal cuando usas este atajo. Permite Hermes en Ajustes del Sistema → Privacidad y seguridad → Grabación de pantalla, vuelve aquí y reinténtalo. Reinicia Hermes si macOS te lo pide.',
+        'El permiso de Grabación de pantalla permite a Kouri Harness capturar la ventana frontal cuando usas este atajo. Permite Kouri Harness en Ajustes del Sistema → Privacidad y seguridad → Grabación de pantalla, vuelve aquí y reinténtalo. Reinicia Kouri Harness si macOS te lo pide.',
       openSettings: 'Abrir Ajustes del Sistema',
       retry: 'Reintentar',
       unavailable: 'El atajo de captura no está disponible. Reinténtalo o desactívalo.',
@@ -1789,14 +1838,14 @@ export const esOverrides = {
     quickEntry: {
       enabledTitle: 'Entrada rápida',
       enabledDesc:
-        'Invoca un pequeño compositor desde cualquier lugar con un atajo global y envía un prompt sin abrir Hermes.',
+        'Invoca un pequeño compositor desde cualquier lugar con un atajo global y envía un prompt sin abrir Kouri Harness.',
       shortcutTitle: 'Atajo de entrada rápida',
       shortcutDesc: 'Necesita al menos un modificador, p. ej. CommandOrControl+Shift+Espacio.',
       active: 'El atajo está activo.',
       takenBy: 'Otra app ya usa este atajo — elige uno diferente.',
       invalidShortcut: 'No es un atajo válido. Incluye al menos una tecla modificadora.',
-      ask: 'Pregunta a Hermes…',
-      disconnected: 'Sin conexión. Abre Hermes para volver a conectarte.',
+      ask: 'Pregunta a Kouri Harness…',
+      disconnected: 'Sin conexión. Abre Kouri Harness para volver a conectarte.',
       sendTo: 'Enviar a',
       targetSession: 'Sesión de destino',
       currentChat: 'Chat actual',
@@ -1811,7 +1860,7 @@ export const esOverrides = {
       windowRemove: 'Quitar ventana',
       windowCaptureFailed: 'Esa ventana está cerrada o no se pudo capturar. No se adjuntó nada.',
       windowExpired: 'Esa lista de ventanas está desactualizada. Busca de nuevo.',
-      windowPermission: 'Permite la grabación de pantalla a Hermes para capturar la ventana de otra app.',
+      windowPermission: 'Permite la grabación de pantalla a Kouri Harness para capturar la ventana de otra app.',
       windowOwnerUnavailable: 'No se puede verificar a qué aplicación pertenecen estas ventanas. Prueba con una ventana de otra aplicación.',
       windowX11FrameUnavailable: 'No se pueden verificar los marcos de X11. Usa un gestor que asigne un marco a cada ventana o envía solo texto.',
       windowX11Unavailable: 'No se pueden listar las ventanas. Comprueba que X11 o XWayland esté activo y que xprop y xwininfo estén instalados.',
@@ -1841,7 +1890,7 @@ export const esOverrides = {
     connections: {
       title: 'Gateways registrados',
       intro:
-        'Gestiona este dispositivo y cada gateway de Hermes al que puede llegar mediante conexiones remotas, SSH o Cloud.',
+        'Gestiona este dispositivo y cada gateway de Kouri Harness al que puede llegar mediante conexiones remotas, SSH o Cloud.',
       stagedNote:
         'Todos los gateways permanecen conectados. Los perfiles, chats, mensajería y tareas cron se quedan con su gateway, y Sesiones puede mostrarlos todos a la vez.',
       launchModeTitle: 'Al iniciar, volver a Sesiones en el último gateway usado',
@@ -1868,10 +1917,10 @@ export const esOverrides = {
       updateAllRunning: 'Actualizando todas las instancias…',
       updateAllDone: 'Actualizaciones enviadas',
       updateAllFailed: 'Falló el envío de actualizaciones',
-      updateAllConfirmTitle: '¿Actualizar Hermes en todas partes?',
+      updateAllConfirmTitle: '¿Actualizar Kouri Harness en todas partes?',
       updateAllConfirmDesc:
-        'Hermes se actualiza y reinicia en cada uno de estos. Los turnos en curso se detienen hasta que vuelva.',
-      updateSkippedCloud: 'Administrado por Hermes Cloud',
+        'Kouri Harness se actualiza y reinicia en cada uno de estos. Los turnos en curso se detienen hasta que vuelva.',
+      updateSkippedCloud: 'Administrado por Kouri Harness Cloud',
       updateSkippedTargetChanged: 'No actualizado: ahora apunta a una dirección distinta de la que confirmaste',
       updateUpToDate: 'Al día',
       updateAvailableShort: 'Actualización disponible',
@@ -1879,12 +1928,12 @@ export const esOverrides = {
       updateAllUnknown: 'No se pudo comprobar, se deja como está',
       kindLocal: 'Local',
       kindRemote: 'Gateway remoto',
-      kindCloud: 'Hermes Cloud',
+      kindCloud: 'Kouri Harness Cloud',
       kindSsh: 'SSH',
-      kindLocalDesc: 'El entorno de ejecución de Hermes administrado por esta app.',
-      kindRemoteDesc: 'Un gateway de Hermes accesible por HTTP(S): LAN, Tailscale o internet.',
-      kindCloudDesc: 'Una máquina de Hermes Cloud que se guarda automáticamente al iniciar sesión.',
-      kindSshDesc: 'Una instalación de Hermes accesible por SSH.',
+      kindLocalDesc: 'El entorno de ejecución de Kouri Harness administrado por esta app.',
+      kindRemoteDesc: 'Un gateway de Kouri Harness accesible por HTTP(S): LAN, Tailscale o internet.',
+      kindCloudDesc: 'Una máquina de Kouri Harness Cloud que se guarda automáticamente al iniciar sesión.',
+      kindSshDesc: 'Una instalación de Kouri Harness accesible por SSH.',
       labelTitle: 'Nombre',
       labelDesc:
         'Obligatorio. Se muestra en todos los lugares donde aparece esta instancia; debe ser único (p. ej., “Homelab”, “Portátil del trabajo”).',
@@ -1893,7 +1942,7 @@ export const esOverrides = {
       sshHostTitle: 'Host SSH',
       headersTitle: 'Encabezados adicionales del gateway',
       headersDesc:
-        'Se envían con cada solicitud HTTP y WebSocket a este gateway, para proxies de acceso como Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Los valores se guardan cifrados. Se ignoran los encabezados que gestiona Hermes (Authorization, Cookie, Host…).',
+        'Se envían con cada solicitud HTTP y WebSocket a este gateway, para proxies de acceso como Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Los valores se guardan cifrados. Se ignoran los encabezados que gestiona Kouri Harness (Authorization, Cookie, Host…).',
       headerValuePlaceholder: 'Valor',
       headerValueSaved: 'Guardado: déjalo en blanco para conservarlo',
       headerAdd: 'Añadir encabezado',
@@ -1904,7 +1953,7 @@ export const esOverrides = {
       sameBackendHint: (label: string) => `Mismo backend que “${label}”`,
       localAddHint: 'Local no está disponible: la conexión local administrada ya existe (solo puede haber una).',
       cloudAddHint:
-        'Consejo: al iniciar sesión en Hermes Cloud arriba, tus máquinas se añaden automáticamente; usa este formulario solo para registrar a mano la URL de una máquina conocida.',
+        'Consejo: al iniciar sesión en Kouri Harness Cloud arriba, tus máquinas se añaden automáticamente; usa este formulario solo para registrar a mano la URL de una máquina conocida.',
       save: 'Guardar conexión',
       saving: 'Guardando…',
       cancel: 'Cancelar',
@@ -1934,29 +1983,29 @@ export const esOverrides = {
       title: 'Conexión del gateway',
       envOverride: 'anulación de entorno',
       intro:
-        'Local por predeterminado. Usa remoto cuando esta app deba controlar un backend de Hermes en otro lugar. Anulaciones por perfil a continuación.',
-      envOverrideTitle: 'Esta conexión quedó fijada por la forma en que se inició Hermes.',
+        'Local por predeterminado. Usa remoto cuando esta app deba controlar un backend de Kouri Harness en otro lugar. Anulaciones por perfil a continuación.',
+      envOverrideTitle: 'Esta conexión quedó fijada por la forma en que se inició Kouri Harness.',
       envOverrideDesc:
-        'Un ajuste de inicio externo a la app eligió esta conexión, así que las opciones de abajo son de solo lectura. Reinicia Hermes sin ese ajuste (o pregunta a quien lo configuró) para cambiarla aquí.',
+        'Un ajuste de inicio externo a la app eligió esta conexión, así que las opciones de abajo son de solo lectura. Reinicia Kouri Harness sin ese ajuste (o pregunta a quien lo configuró) para cambiarla aquí.',
       modeTitle: 'Modo de conexión',
       localTitle: 'Gateway local',
       localDesc:
-        'Inicia un backend privado de Hermes en localhost. Es el valor predeterminado y funciona sin conexión.',
+        'Inicia un backend privado de Kouri Harness en localhost. Es el valor predeterminado y funciona sin conexión.',
       remoteTitle: 'Gateway remoto',
-      remoteDesc: 'Conecta esta shell de escritorio a un backend remoto de Hermes.',
+      remoteDesc: 'Conecta esta shell de escritorio a un backend remoto de Kouri Harness.',
       remoteAuthHint:
         'Los gateways alojados usan OAuth o usuario y contraseña; los autohospedados pueden usar un token de sesión.',
-      cloudTitle: 'Hermes Cloud',
+      cloudTitle: 'Kouri Harness Cloud',
       cloudDesc:
-        'Inicia sesión una vez en Hermes Cloud y elige uno de los agentes de tu cuenta; no tienes que pegar ninguna URL.',
+        'Inicia sesión una vez en Kouri Harness Cloud y elige uno de los agentes de tu cuenta; no tienes que pegar ninguna URL.',
       ...esCloudSignIn,
       cloudConnectFailed: 'No se pudo conectar con ese agente',
-      cloudSignInFailed: 'Falló el inicio de sesión en Hermes Cloud',
+      cloudSignInFailed: 'Falló el inicio de sesión en Kouri Harness Cloud',
       remoteUrlTitle: 'URL remota',
       remoteUrlDesc: 'URL base del backend del dashboard remoto. Se admiten prefijos de ruta, por ejemplo /hermes.',
       probing: 'Comprobando cómo se autentica este gateway…',
       probeError:
-        'Hermes no puede llegar a esa dirección. Comprueba la URL y que el otro equipo esté ejecutando Hermes; las opciones de inicio de sesión aparecen cuando responde.',
+        'Kouri Harness no puede llegar a esa dirección. Comprueba la URL y que el otro equipo esté ejecutando Kouri Harness; las opciones de inicio de sesión aparecen cuando responde.',
       signedIn: 'Sesión iniciada',
       signIn: 'Iniciar sesión',
       signOut: 'Cerrar sesión',
@@ -1997,9 +2046,9 @@ export const esOverrides = {
       enterUrlFirst: 'Introduce primero una URL remota.',
       restartingTitle: 'Reiniciando conexión del gateway',
       savedTitle: 'Ajustes del gateway guardados',
-      restartingMessage: 'Hermes Desktop se reconectará con los ajustes guardados.',
+      restartingMessage: 'Kouri Harness Desktop se reconectará con los ajustes guardados.',
       savedMessage: 'Guardado para el próximo reinicio.',
-      connectedTo: (baseUrl, version) => `Conectado a ${baseUrl}${version ? ` · Hermes ${version}` : ''}`,
+      connectedTo: (baseUrl, version) => `Conectado a ${baseUrl}${version ? ` · Kouri Harness ${version}` : ''}`,
       reachableTitle: 'Gateway remoto accesible',
       signedOutTitle: 'Sesión cerrada',
       signOutUnconfirmed: 'Se cerró la sesión local. No se confirmó el cierre de la sesión remota.',
@@ -2012,7 +2061,7 @@ export const esOverrides = {
       saveFailed: 'No se pudieron guardar los ajustes del gateway',
       sshTitle: 'Conectar por SSH',
       sshDesc:
-        'Hermes se inicia en el equipo remoto mediante SSH y se conecta a esta app a través de un túnel; no tienes que iniciar ni exponer nada por tu cuenta. Requiere acceso SSH mediante claves que ya funcione con el host.',
+        'Kouri Harness se inicia en el equipo remoto mediante SSH y se conecta a esta app a través de un túnel; no tienes que iniciar ni exponer nada por tu cuenta. Requiere acceso SSH mediante claves que ya funcione con el host.',
       sshTrustHint:
         'La primera clave de host presentada se acepta y se fija; si cambia después, la conexión se rechaza.',
       sshHostTitle: 'Host',
@@ -2028,29 +2077,61 @@ export const esOverrides = {
       sshPortDesc: 'En blanco = 22 o el puerto de ~/.ssh/config.',
       sshKeyTitle: 'Archivo de identidad',
       sshKeyDesc: 'Ruta de la clave privada. En blanco = ssh-agent o ~/.ssh/config.',
-      sshHermesPathTitle: 'Ruta de Hermes (opcional)',
-      sshHermesPathDesc: 'Ruta completa al binario remoto de Hermes. En blanco = detección automática.',
+      sshHermesPathTitle: 'Ruta de Kouri Harness (opcional)',
+      sshHermesPathDesc: 'Ruta completa al binario remoto de Kouri Harness. En blanco = detección automática.',
       sshHermesPathPlaceholder: 'detección automática',
       sshTestConnection: 'Probar SSH',
       sshConnect: 'Conectar',
       sshButtonsHint: 'Guardar se aplica en el próximo inicio. Conectar vuelve a conectar ahora.',
-      sshReachable: (host, platform) => `Accesible: ${host} (${platform}) — se encontró Hermes`,
+      sshReachable: (host, platform) => `Accesible: ${host} (${platform}) — se encontró Kouri Harness`,
       sshIncompleteHost: 'Introduce un host SSH antes de conectar.',
       sshErrUnreachable: 'No se pudo acceder a ese host por SSH. Revisa el host, el puerto y tu red.',
       sshErrAuth:
-        'Falló la autenticación SSH. Carga tu clave en ssh-agent (ssh-add) o configura un IdentityFile en ~/.ssh/config; Hermes ejecuta SSH de forma no interactiva.',
+        'Falló la autenticación SSH. Carga tu clave en ssh-agent (ssh-add) o configura un IdentityFile en ~/.ssh/config; Kouri Harness ejecuta SSH de forma no interactiva.',
       sshErrHostKey:
         'La clave del host CAMBIÓ desde la última conexión. Confirma que sea un cambio esperado, ejecuta ssh-keygen -R <host> y vuelve a conectar.',
       sshErrNotInstalled:
-        'Hermes no está instalado en el host remoto. Instálalo allí (curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh) o indica la ruta de Hermes.',
+        'Kouri Harness no está instalado en el host remoto. Instálalo allí (curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh) o indica la ruta de Kouri Harness.',
       sshErrPlatform:
-        'Plataforma remota no compatible. El modo SSH de Hermes Desktop admite hosts remotos Linux, macOS y Windows.',
+        'Plataforma remota no compatible. El modo SSH de Kouri Harness Desktop admite hosts remotos Linux, macOS y Windows.',
       sshRetryPaused: (seconds: number) => `Reintento en pausa durante ${seconds} s.`,
       sshErrTimeout: 'La conexión SSH agotó el tiempo de espera. Es posible que el host no responda o esté en reposo.',
-      sshErrUpdateRequired: 'Actualiza Hermes en el host remoto antes de conectarte con Desktop SSH.',
+      sshErrUpdateRequired: 'Actualiza Kouri Harness en el host remoto antes de conectarte con Desktop SSH.',
       sshErrInteractiveAuth:
-        'Tailscale SSH requiere una comprobación interactiva del navegador. Ejecuta `ssh <host> true` en la terminal, completa la comprobación y vuelve a intentarlo; Hermes ejecuta SSH de forma no interactiva.',
-      sshErrUnknown: 'Falló la conexión SSH.'
+        'Tailscale SSH requiere una comprobación interactiva del navegador. Ejecuta `ssh <host> true` en la terminal, completa la comprobación y vuelve a intentarlo; Kouri Harness ejecuta SSH de forma no interactiva.',
+      sshErrUnknown: 'Falló la conexión SSH.',
+      cloudSignInTitle: 'Kouri Harness Cloud',
+      cloudSignIn: 'Iniciar sesión en Kouri Harness Cloud',
+      cloudSignedIn: 'Sesión iniciada en Kouri Harness Cloud',
+      cloudNeedsSignIn: 'Inicia sesión en Kouri Harness Cloud para descubrir los agentes de tu cuenta.',
+      cloudSignedInDesc: 'Has iniciado sesión. Elige un agente de abajo; la sesión se actualiza automáticamente.',
+      cloudAgentsTitle: 'Tus agentes',
+      cloudOrgPickerTitle: 'Elige una organización',
+      cloudOrgSelect: 'Seleccionar',
+      cloudOrgChange: 'Cambiar organización',
+      cloudOrgRole: role => `Rol: ${role}`,
+      cloudLoadingAgents: 'Cargando tus agentes…',
+      cloudNoAgents: {
+        before: 'No se encontraron agentes en esta cuenta. Crea uno en el ',
+        linkText: 'Portal de Nous',
+        after: ', y luego actualiza.'
+      },
+      cloudRefresh: 'Actualizar',
+      cloudConnect: 'Conectar',
+      cloudSavedTitle: 'Gateways de Cloud guardados',
+      cloudSavedDesc:
+        'Usa un gateway guardado sin cambiar el predeterminado. Inicia sesión abajo para añadir instancias. Gestiona los nombres y el inicio de sesión en la lista de conexiones guardadas.',
+      cloudUseSaved: 'Usar gateway',
+      cloudActive: 'Activo en esta ventana',
+      cloudConnecting: 'Conectando…',
+      cloudDiscoverFailed: 'No se pudieron cargar tus agentes de Kouri Harness Cloud',
+      cloudSignedOutTitle: 'Sesión cerrada en Kouri Harness Cloud',
+      cloudSignedOutMessage: 'Se borró la sesión de Kouri Harness Cloud.',
+      cloudConnectedTitle: 'Conectado',
+      cloudConnectedPill: 'Conectado',
+      cloudConnectedTo: name => `Conectado a ${name}.`,
+      cloudAgentProvisioning: 'Preparando…',
+      cloudStatusLabel: status => `Estado: ${status}`
     },
     keys: {
       loading: 'Cargando claves API y credenciales...',
@@ -2058,7 +2139,7 @@ export const esOverrides = {
       empty: 'Aún no hay nada configurado en esta categoría.',
       customTitle: 'Claves personalizadas',
       customHint:
-        'Variables de entorno del .env que Hermes no define por sí mismo. Úsalas para skills, scripts, servidores MCP o tus propias herramientas.',
+        'Variables de entorno del .env que Kouri Harness no define por sí mismo. Úsalas para skills, scripts, servidores MCP o tus propias herramientas.',
       addCustomKey: 'Añadir una clave personalizada',
       customKeyName: 'Nombre de la variable',
       customKeyNamePlaceholder: 'p. ej. MY_SERVICE_API_KEY',
@@ -2109,7 +2190,7 @@ export const esOverrides = {
       noOutput: 'Aún no hay salida.',
       deepLinkTitle: '¿Añadir servidor MCP?',
       deepLinkDescription:
-        'Un enlace pidió añadir este servidor MCP a Hermes. Revisa la configuración exacta de abajo: viene del enlace, no de Hermes.',
+        'Un enlace pidió añadir este servidor MCP a Kouri Harness. Revisa la configuración exacta de abajo: viene del enlace, no de Kouri Harness.',
       deepLinkStdioWarning:
         'Este servidor ejecuta un proceso local en tu equipo con el comando que se muestra abajo. Continúa solo si confías en su origen.',
       deepLinkConfirm: 'Añadir servidor',
@@ -2120,7 +2201,10 @@ export const esOverrides = {
       deepLinkErrorConfig: 'La configuración del enlace no es JSON válido codificado en base64.',
       deepLinkErrorShape: 'La configuración debe ser un objeto JSON con un campo `url` o `command` de tipo cadena.',
       deepLinkErrorUrl: 'Solo se permiten URL de servidor http:// y https://.',
-      deepLinkErrorTooLarge: 'La configuración supera el límite de 32 KB.'
+      deepLinkErrorTooLarge: 'La configuración supera el límite de 32 KB.',
+      catalogLoading: 'Cargando catálogo MCP...',
+      catalogInstallFailed: name => `No se pudo instalar ${name}`,
+      catalogEnvRequired: 'Completa los valores obligatorios antes de instalar.'
     },
     model: esModelSettings,
     localModels: esLocalModels,
@@ -2227,7 +2311,7 @@ export const esOverrides = {
       },
       keepGoingOnCredits: {
         title: 'Seguir con créditos',
-        description: 'Usa tus créditos cuando se agote el uso incluido. Desactivado: Hermes espera al reinicio.',
+        description: 'Usa tus créditos cuando se agote el uso incluido. Desactivado: Kouri Harness espera al reinicio.',
         approveInBrowser: 'Aprueba Remote Spending en tu navegador para cambiar esto. Se aplica en cuanto lo apruebes.',
         openAgain: 'Abrir de nuevo',
         cancel: 'Cancelar',
@@ -2363,7 +2447,7 @@ export const esOverrides = {
         cliBillingDisabled: {
           title: 'El gasto remoto está desactivado',
           message:
-            'El gasto remoto está desactivado para esta cuenta; un administrador de facturación puede activarlo desde la página de Hermes Agent del portal.'
+            'El gasto remoto está desactivado para esta cuenta; un administrador de facturación puede activarlo desde la página de Kouri Harness del portal.'
         },
         roleRequired: {
           title: 'Se requiere rol de administrador',
@@ -2431,7 +2515,7 @@ export const esOverrides = {
       connectAccount: 'Conectar una cuenta',
       haveApiKey: '¿Tienes una clave API?',
       intro:
-        'Inicia sesión con una suscripción, sin copiar claves API. Hermes ejecuta el inicio de sesión del navegador por ti, aquí mismo en la app.',
+        'Inicia sesión con una suscripción, sin copiar claves API. Kouri Harness ejecuta el inicio de sesión del navegador por ti, aquí mismo en la app.',
       connected: 'Conectado',
       collapse: 'Contraer',
       connectAnother: 'Conectar otro proveedor',
@@ -2453,7 +2537,7 @@ export const esOverrides = {
       signOutLocal: 'Cerrar sesión en este dispositivo',
       disconnectAccount: 'Desconectar cuenta',
       signOutConfirm: 'Los demás dispositivos con esta cuenta seguirán conectados.',
-      disconnectConfirm: 'Esto revoca el acceso de Hermes en el proveedor y elimina las credenciales de este dispositivo.',
+      disconnectConfirm: 'Esto revoca el acceso de Kouri Harness en el proveedor y elimina las credenciales de este dispositivo.',
       failedRemove: provider => `No se pudo eliminar ${provider}`,
       noProviderKeys: 'No hay claves API de proveedores disponibles.',
       searchKeys: 'Buscar proveedores…',
@@ -2461,7 +2545,7 @@ export const esOverrides = {
       localEndpoint: {
         title: 'Endpoint local o personalizado',
         description:
-          'Conecta Hermes con cualquier endpoint compatible con OpenAI (Zyphra, vLLM, llama.cpp, Ollama, etc.).'
+          'Conecta Kouri Harness con cualquier endpoint compatible con OpenAI (Zyphra, vLLM, llama.cpp, Ollama, etc.).'
       },
       loading: 'Cargando proveedores...'
     },
@@ -2501,12 +2585,12 @@ export const esOverrides = {
     },
     backup: {
       sourceChanged: 'La dirección de origen cambió o no se pudo verificar. Vuelve a empezar para confirmar el origen antes de la transferencia.',
-      allowAccessTitle: 'Permitir el acceso a tus máquinas de Hermes Cloud',
-      allowAccessHelp: 'Ya iniciaste sesión en Nous Portal. Permite una vez que este Hermes abra tus máquinas de Hermes Cloud y aparecerán aquí.',
-      allowAccess: 'Permitir el acceso a tus máquinas de Hermes Cloud',
+      allowAccessTitle: 'Permitir el acceso a tus máquinas de Kouri Harness Cloud',
+      allowAccessHelp: 'Ya iniciaste sesión en Nous Portal. Permite una vez que este Kouri Harness abra tus máquinas de Kouri Harness Cloud y aparecerán aquí.',
+      allowAccess: 'Permitir el acceso a tus máquinas de Kouri Harness Cloud',
       machinesNotListed: 'Todavía no se pudieron listar tus máquinas en la nube.',
       newAgentTitle: 'Nueva máquina en la nube',
-      pitchTitle: '¿Por qué pasar a Hermes Cloud?',
+      pitchTitle: '¿Por qué pasar a Kouri Harness Cloud?',
       pitchPoints: [
         'Siempre activo: tus agentes siguen trabajando, respondiendo y ejecutando rutinas cuando este equipo está en reposo o apagado.',
         'Sin fricciones en la app móvil: chatea con los mismos agentes, con su historial, desde tu teléfono.',
@@ -2623,16 +2707,16 @@ export const esOverrides = {
         needsSetupConfirmAction: 'Seleccionar de todos modos',
         unavailableTitle: 'Los comandos de terminal no están disponibles',
         unavailableMessage: (backend: string) =>
-          `Hermes no puede ejecutar comandos de shell ahora mismo: ${backend} no está listo. Cambia a Local o termina de configurar ${backend} y vuelve a intentarlo.`,
+          `Kouri Harness no puede ejecutar comandos de shell ahora mismo: ${backend} no está listo. Cambia a Local o termina de configurar ${backend} y vuelve a intentarlo.`,
         openBackendSettings: 'Abrir ajustes del terminal',
         useLocal: 'Usar Local',
         switchedToLocal: 'Los comandos de terminal ahora se ejecutan localmente. Se aplica a las sesiones nuevas.'
       },
       browserRealProfile: {
         unavailable:
-          'No disponible: la máquina que ejecuta Hermes no tiene Chrome, Edge, Brave ni Chromium como navegador predeterminado, así que no hay ningún perfil que copiar. Los agentes en la nube nunca tienen uno.',
+          'No disponible: la máquina que ejecuta Kouri Harness no tiene Chrome, Edge, Brave ni Chromium como navegador predeterminado, así que no hay ningún perfil que copiar. Los agentes en la nube nunca tienen uno.',
         unavailableNoProfile:
-          'Aún no disponible: el navegador predeterminado de la máquina que ejecuta Hermes nunca se ha abierto, así que no tiene ningún perfil que copiar. Ábrelo una vez para crearlo y vuelve.',
+          'Aún no disponible: el navegador predeterminado de la máquina que ejecuta Kouri Harness nunca se ha abierto, así que no tiene ningún perfil que copiar. Ábrelo una vez para crearlo y vuelve.',
         label: 'Usar mi perfil real del navegador',
         description:
           'Copia los inicios de sesión y las cookies de tu navegador predeterminado en una instantánea administrada con la que navega el agente, y también inicia sesión con ellos en el navegador integrado. Tu perfil en uso nunca se abre directamente. Se aplica a las sesiones nuevas.',
@@ -2651,7 +2735,7 @@ export const esOverrides = {
         signinsFailed: 'No se pudieron importar los inicios de sesión al navegador integrado',
         prompt: {
           title: 'Mantén la sesión iniciada en tus sitios',
-          body: 'Deja que Hermes navegue con una instantánea de tu perfil predeterminado del navegador, para que los sitios se abran con la sesión ya iniciada, para el agente y en el navegador integrado.',
+          body: 'Deja que Kouri Harness navegue con una instantánea de tu perfil predeterminado del navegador, para que los sitios se abran con la sesión ya iniciada, para el agente y en el navegador integrado.',
           bulletSnapshot: 'Las cookies y los inicios de sesión se copian en una instantánea administrada.',
           bulletLiveProfile: 'Tu perfil del navegador en uso nunca se abre directamente.',
           bulletLocal: 'Nada sale de este equipo.',
@@ -2659,6 +2743,105 @@ export const esOverrides = {
           notNow: 'Ahora no',
           enable: 'Usar mi perfil'
         }
+      }
+    },
+    sandboxProfiles: {
+      title: 'Perfiles de sandbox de comandos',
+      activeTitle: 'Perfil activo',
+      activeDesc:
+        'Todo comando que no sea de acceso total se ejecuta dentro del perfil activo. El perfil se lee por comando, así que un cambio se aplica al siguiente comando sin reiniciar la sesión.',
+      profileName: 'Nombre del perfil',
+      addProfile: 'Añadir perfil',
+      deleteProfile: 'Eliminar perfil',
+      readDirectories: 'Directorios de lectura',
+      readDirectoriesDesc: 'Rutas adicionales que este perfil puede leer, una por línea.',
+      writeDirectories: 'Directorios de escritura',
+      writeDirectoriesDesc: 'Rutas adicionales que este perfil puede escribir, una por línea.',
+      pathsPlaceholder: 'Una ruta por línea',
+      presets: {
+        readOnly: {
+          title: 'Solo lectura',
+          description: 'Lee el espacio de trabajo. Toda escritura permanece bloqueada, igual que la red.'
+        },
+        workspaceWrite: {
+          title: 'Espacio de trabajo escribible',
+          description: 'Lee y escribe el espacio de trabajo. La red permanece bloqueada.'
+        },
+        workspaceExec: {
+          title: 'Espacio de trabajo ejecutable',
+          description: 'Lee, escribe y ejecuta comandos del espacio de trabajo. La red permanece bloqueada.'
+        },
+        fullAccess: {
+          title: 'Acceso total',
+          description: 'Ejecuta comandos fuera de sandctl, sin ninguna restricción.'
+        },
+        custom: {
+          title: 'Personalizado',
+          description: 'Solo lee y escribe las rutas indicadas, más las sobrescrituras de sandctl de abajo.'
+        }
+      },
+      fullAccess: {
+        title: '¿Activar el acceso total?',
+        description:
+          'El acceso total ejecuta comandos en este equipo sin la restricción de sandctl. Continúa solo si confías en todo lo que ejecute el agente.',
+        confirmLabel: 'Activar acceso total',
+        cancelLabel: 'Mantener el sandbox'
+      },
+      widen: {
+        title: '¿Ampliar el sandbox?',
+        description:
+          'Este cambio permite que los comandos lleguen más lejos de lo que permite el preajuste: la red, el filtro de syscalls o la inyección de secretos se vuelven más permisivos.',
+        confirmLabel: 'Ampliar',
+        cancelLabel: 'Cancelar'
+      },
+      policy: {
+        title: 'Sobrescrituras de la política de sandctl',
+        subtitle: 'Se aplica sobre el preajuste. Lo que dejes vacío conserva el valor del preajuste.',
+        isolation: 'Nivel de aislamiento',
+        inheritGlobal: 'Heredar global',
+        l1: 'L1 — límite de proceso',
+        l2: 'L2 — gVisor',
+        l3: 'L3 — VM Kata',
+        syscall: 'Filtro de syscalls',
+        inherit: 'Heredar preajuste',
+        none: 'Ninguno (sin filtrar)',
+        platformDefault: 'Predeterminado de la plataforma',
+        restricted: 'Restringido',
+        strict: 'Estricto',
+        networkMode: 'Modo de red',
+        networkModeDefault: 'Heredar preajuste',
+        networkModeAllowlist: 'Lista de permitidos',
+        networkModeDenylist: 'Lista de bloqueados',
+        networkDefault: 'Acción de red predeterminada',
+        networkDefaultDefault: 'Heredar preajuste',
+        deny: 'Denegar',
+        allow: 'Permitir',
+        allowedHosts: 'Hosts permitidos',
+        allowedHostsDesc: 'Nombres de host que este perfil puede alcanzar, uno por línea. Solo suma al preajuste.',
+        allowedHostsPlaceholder: 'api.example.com:443',
+        allowedCidrs: 'CIDR permitidos',
+        allowedCidrsDesc: 'Rangos CIDR que este perfil puede alcanzar, uno por línea. Solo suma al preajuste.',
+        allowedCidrsPlaceholder: '10.0.0.0/8:443',
+        blockedTargets: 'Destinos bloqueados',
+        blockedTargetsDesc: 'Nombres de host o CIDR que se deniegan, uno por línea.',
+        blockedTargetsPlaceholder: '169.254.0.0/16',
+        fsMode: 'Modo del sistema de archivos',
+        fsModeDefault: 'Heredar preajuste',
+        allowlist: 'Lista de permitidos',
+        denylist: 'Lista de bloqueados',
+        cpu: 'Límite de CPU',
+        memory: 'Límite de memoria',
+        pids: 'Límite de procesos',
+        wallTime: 'Límite de tiempo real',
+        noNewPrivs: 'Bloquear la elevación de privilegios',
+        noNewPrivsDesc: 'Activa no_new_privs para que un comando no gane privilegios mediante binarios setuid.',
+        injectSecrets: 'Inyectar secretos',
+        injectSecretsDesc: 'Pasa los valores de los secretos al entorno del sandbox. Es más amplio que el preajuste.',
+        proxySecrets: 'Secretos por proxy',
+        proxySecretsDesc: 'Mantiene los secretos fuera del sandbox y los inyecta en el proxy de salida.',
+        allowedSecrets: 'Secretos permitidos',
+        allowedSecretsDesc: 'Nombres de secretos que este perfil puede usar, uno por línea.',
+        allowedSecretsPlaceholder: 'OPENAI_API_KEY'
       }
     }
   },
@@ -2743,7 +2926,7 @@ export const esOverrides = {
       halfDesktopHint: 'esta app, igual para todos los perfiles',
       halfAgent: 'Agente',
       halfAgentIn: (profile: string) => `Agente en ${profile}`,
-      defaultProfile: 'Hermes (predeterminado)',
+      defaultProfile: 'Kouri Harness (predeterminado)',
       kindAgent: 'Agente',
       kindDesktop: 'Escritorio',
       kindBoth: 'Agente + Escritorio',
@@ -2764,18 +2947,18 @@ export const esOverrides = {
       loadFailed: 'No se pudieron cargar los plugins del agente',
       toggleFailed: (name: string) => `No se pudo cambiar ${name}`,
       restartRequired: 'Reinicio necesario',
-      restartRequiredTip: 'Reinicia Hermes para que este plugin surta efecto.',
-      restartRequiredToast: (name: string) => `${name} está activado. Reinicia Hermes para que surta efecto.`,
+      restartRequiredTip: 'Reinicia Kouri Harness para que este plugin surta efecto.',
+      restartRequiredToast: (name: string) => `${name} está activado. Reinicia Kouri Harness para que surta efecto.`,
       restartRequiredBanner: (count: number, names: string) =>
         count === 1
-          ? `${names} necesita reiniciar Hermes para surtir efecto.`
-          : `${count} plugins necesitan reiniciar Hermes para surtir efecto: ${names}.`,
+          ? `${names} necesita reiniciar Kouri Harness para surtir efecto.`
+          : `${count} plugins necesitan reiniciar Kouri Harness para surtir efecto: ${names}.`,
       toolsetOn: (name: string, profile: string) => `Herramientas de agente de ${name} activadas para ${profile}`,
       toolsetOff: (name: string, profile: string) => `Herramientas de agente de ${name} desactivadas para ${profile}`,
       toolsetToggleFailed: (name: string) =>
         `No se pudieron cambiar las herramientas de agente de ${name}; el panel de Escritorio no se modificó`,
       legacyBackend:
-        'Este backend es anterior a los interruptores de plugins por clave: actualiza Hermes para gestionarlo aquí.',
+        'Este backend es anterior a los interruptores de plugins por clave: actualiza Kouri Harness para gestionarlo aquí.',
       portableBadge: 'portátil',
       serverStates: {
         connected: 'conectado',
@@ -2790,7 +2973,7 @@ export const esOverrides = {
       },
       alreadyInstalled: (name: string) => `${name} ya está instalado en este perfil.`,
       catalogProvenance: (sha: string) =>
-        `Instalado desde el catálogo de Hermes${sha ? ` en el commit fijado ${sha}` : ''}.`,
+        `Instalado desde el catálogo de Kouri Harness${sha ? ` en el commit fijado ${sha}` : ''}.`,
       pinnedProvenance: (sha: string) =>
         `Fijado al commit ${sha}. Las actualizaciones se rechazan hasta que se reinstale con un nuevo commit fijado.`,
       pinnedBadge: (sha: string) => `fijado @ ${sha}`,
@@ -2812,9 +2995,9 @@ export const esOverrides = {
       deepLinkErrorTitle: 'Enlace de instalación de plugin rechazado',
       deepLinkCatalogInvalidName: 'Falta el nombre del catálogo del enlace o no es válido.',
       deepLinkCatalogUnknown: (name: string) =>
-        `\u201C${name}\u201D no está en el catálogo de plugins de Hermes. No se instaló nada.`,
+        `\u201C${name}\u201D no está en el catálogo de plugins de Kouri Harness. No se instaló nada.`,
       deepLinkCatalogUnavailable:
-        'No se pudo cargar el catálogo de plugins de Hermes. Comprueba tu conexión y vuelve a abrir el enlace.',
+        'No se pudo cargar el catálogo de plugins de Kouri Harness. Comprueba tu conexión y vuelve a abrir el enlace.',
       settingsToggle: (name: string) => `Configuración: ${name}`,
       settingsForm: {
         save: 'Guardar configuración',
@@ -2882,7 +3065,8 @@ export const esOverrides = {
       previewFailed: 'No se pudo cargar la vista previa de la skill',
       scanFailed: 'Falló el análisis de seguridad',
       searchFailed: 'Falló la búsqueda en el hub'
-    }
+    },
+    tabLink: 'Enlace'
   },
   starmap: {
     title: 'Grafo de memoria',
@@ -2897,7 +3081,7 @@ export const esOverrides = {
     loadFailed: 'No se pudo cargar el grafo de memoria',
     loading: 'Cargando…',
     emptyTitle: 'Aún no se ha aprendido nada',
-    emptyDesc: 'A medida que Hermes crea skills y memorias para tu trabajo, aparecerán aquí.',
+    emptyDesc: 'A medida que Kouri Harness crea skills y memorias para tu trabajo, aparecerán aquí.',
     share: 'Compartir mapa',
     shareHint:
       'Copia el código para compartir este mapa o pega uno para cargarlo. Solo incluye el diseño, no el texto de tus memorias ni skills.',
@@ -2986,7 +3170,7 @@ export const esOverrides = {
       placeholder: 'Buscar mascotas…',
       loading: 'Cargando la galería petdex…',
       error: 'No se pudo acceder a la galería petdex.',
-      staleBackend: 'Reinicia Hermes para usar mascotas; el backend es anterior a esta función.',
+      staleBackend: 'Reinicia Kouri Harness para usar mascotas; el backend es anterior a esta función.',
       empty: 'No hay mascotas coincidentes.',
       turnOff: 'Desactivar',
       turnOn: 'Activar',
@@ -3013,8 +3197,8 @@ export const esOverrides = {
       hatchComposing: 'Uniendo las piezas…',
       hatchSaving: 'Ya casi…',
       namePlaceholder: 'Ponle nombre a tu mascota',
-      staleBackend: 'Actualiza Hermes para generar mascotas.',
-      backgroundHint: 'Puedes cerrar esto; Hermes te avisará cuando termine.',
+      staleBackend: 'Actualiza Kouri Harness para generar mascotas.',
+      backgroundHint: 'Puedes cerrar esto; Kouri Harness te avisará cuando termine.',
       slowProviderHint: 'Esto puede tardar varios minutos',
       remix: 'Remixar',
       remixConfirmTitle: '¿Remixar este aspecto?',
@@ -3054,7 +3238,7 @@ export const esOverrides = {
       },
       settings: {
         title: 'Configuración',
-        detail: 'Configura Hermes Desktop'
+        detail: 'Configura Kouri Harness Desktop'
       },
       capabilities: {
         title: 'Capacidades',
@@ -3095,7 +3279,7 @@ export const esOverrides = {
     noSessions: 'Aún no hay sesiones.',
     gatewayRunning: 'Gateway de mensajería en ejecución',
     gatewayStopped: 'Gateway de mensajería detenido',
-    hermesActiveSessions: (version, count) => `Hermes ${version} · Sesiones activas ${count}`,
+    hermesActiveSessions: (version, count) => `Kouri Harness ${version} · Sesiones activas ${count}`,
     restartGateway: 'Reiniciar gateway',
     openBrowser: 'Alternar navegador',
     toggleBrowser: 'Alternar navegador',
@@ -3105,7 +3289,7 @@ export const esOverrides = {
     sharedGatewayRestartConfirm: 'Reiniciar todo',
     sharedGatewayRestarted: (count: number) =>
       `Gateway compartido reiniciado (${count} ${count === 1 ? 'bot' : 'bots'})`,
-    updateHermes: 'Actualizar Hermes',
+    updateHermes: 'Actualizar Kouri Harness',
     reloadWindow: 'Recargar ventana',
     actionRunning: 'en ejecución',
     actionDone: 'listo',
@@ -3148,7 +3332,7 @@ export const esOverrides = {
         'Envía un paquete de depuración con los registros completos de forma privada al equipo de Nous (no es un paste público; se elimina automáticamente a los 14 días)',
       debugShareConfirm: '¿Enviar el informe de depuración de forma privada al equipo de Nous?',
       debugShareConfirmDesc:
-        'Sube un paquete de depuración al almacenamiento interno de Nous, no a un paste público. Incluye información del sistema (sistema operativo, versiones de Python y Hermes, proveedor, qué claves de API están configuradas, nunca las claves) y los registros completos del agente, del servicio Hermes y de la app de escritorio (hasta 512 KB cada uno, más los registros de actualización si existen), que probablemente contienen contenido de conversaciones, salidas de herramientas y rutas de archivos. Los secretos se ocultan antes de subirlo. Solo el personal de Nous y los moderadores de Discord autorizados pueden verlo, y se elimina automáticamente a los 14 días.',
+        'Sube un paquete de depuración al almacenamiento interno de Nous, no a un paste público. Incluye información del sistema (sistema operativo, versiones de Python y Kouri Harness, proveedor, qué claves de API están configuradas, nunca las claves) y los registros completos del agente, del servicio Kouri Harness y de la app de escritorio (hasta 512 KB cada uno, más los registros de actualización si existen), que probablemente contienen contenido de conversaciones, salidas de herramientas y rutas de archivos. Los secretos se ocultan antes de subirlo. Solo el personal de Nous y los moderadores de Discord autorizados pueden verlo, y se elimina automáticamente a los 14 días.',
       debugShareSend: 'Enviar a Nous',
       debugShareRunning: 'Enviando a Nous…',
       debugShareSent: 'Enviado de forma privada al equipo de Nous',
@@ -3158,7 +3342,7 @@ export const esOverrides = {
       debugShareReference: 'ID de referencia',
       debugShareFailed: 'No se pudieron compartir los datos de depuración',
       debugShareBackendTooOld:
-        'No se envió: el Hermes al que está conectada esta app es demasiado antiguo para compartir datos de depuración en privado. Actualiza Hermes en esa máquina y vuelve a intentarlo.',
+        'No se envió: el Kouri Harness al que está conectada esta app es demasiado antiguo para compartir datos de depuración en privado. Actualiza Kouri Harness en esa máquina y vuelve a intentarlo.',
       copyLink: 'Copiar enlace',
       linkCopied: 'Enlace copiado',
       copyId: 'Copiar ID',
@@ -3187,7 +3371,8 @@ export const esOverrides = {
       actionStarted: name => `${name} se inició; siguiendo el registro…`,
       actionFailed: name => `No se pudo iniciar ${name}`,
       running: 'En ejecución…',
-      viewLog: 'Registro de acciones'
+      viewLog: 'Registro de acciones',
+      debugShareLinks: 'Enlaces para compartir'
     }
   },
   messaging: {
@@ -3207,14 +3392,14 @@ export const esOverrides = {
       sectionTitle: 'Disponibles para instalar',
       badges: { official: 'Oficial', verified: 'Verificado' },
       notInstalled: 'No instalado',
-      intro: (name: string) => `${name} es un plugin del catálogo de Hermes. Al instalarlo se activa y luego puedes introducir sus credenciales aquí.`,
+      intro: (name: string) => `${name} es un plugin del catálogo de Kouri Harness. Al instalarlo se activa y luego puedes introducir sus credenciales aquí.`,
       disclosure: 'Aviso:',
       install: 'Instalar',
       installing: 'Instalando…',
       installed: (name: string) => `${name} instalado`,
       installedDetail: 'Introduce sus credenciales para conectarlo.',
       installFailed: (name: string) => `No se pudo instalar ${name}`,
-      lazyOff: 'Las instalaciones automáticas de plugins están desactivadas (security.allow_lazy_installs), así que Hermes no lo instala desde aquí.',
+      lazyOff: 'Las instalaciones automáticas de plugins están desactivadas (security.allow_lazy_installs), así que Kouri Harness no lo instala desde aquí.',
       runCommand: 'Instálalo desde una terminal:',
     },
     search: 'Buscar mensajería...',
@@ -3301,7 +3486,7 @@ export const esOverrides = {
     restartNeeded: 'Guardado. Reinicia el gateway de mensajería para que la nueva configuración surta efecto.',
     restartNow: 'Reiniciar ahora',
     restarting: 'Reiniciando…',
-    restartFailedManual: 'Hermes no pudo reiniciarse para aplicar tu configuración de mensajería',
+    restartFailedManual: 'Kouri Harness no pudo reiniciarse para aplicar tu configuración de mensajería',
     restartFailedManualDetail:
       'Vuelve a pulsar Reiniciar; si sigue fallando, abre los registros y envía un diagnóstico.',
     restartAgain: 'Reiniciar de nuevo',
@@ -3310,7 +3495,7 @@ export const esOverrides = {
       title: 'Team Gateway',
       badge: 'Sin token de bot',
       intro: (platform: string) =>
-        `${platform} llega a este agente a través del bot compartido de Hermes. Vincula tu cuenta de ${platform} y escribe al bot para hablar con tu agente.`,
+        `${platform} llega a este agente a través del bot compartido de Kouri Harness. Vincula tu cuenta de ${platform} y escribe al bot para hablar con tu agente.`,
       link: (platform: string) => `Vincular ${platform}`,
       linkAnother: (platform: string) => `Vincular otra cuenta de ${platform}`,
       linkedAccounts: 'Cuentas vinculadas',
@@ -3318,7 +3503,7 @@ export const esOverrides = {
       unlinkFailed: 'No se pudo desvincular la cuenta',
       unlinkConfirmTitle: '¿Desvincular esta cuenta?',
       unlinkConfirmDesc: (account, platform) =>
-        `${account} ya no podrá escribir a Hermes en ${platform} hasta que se vuelva a vincular.`,
+        `${account} ya no podrá escribir a Kouri Harness en ${platform} hasta que se vuelva a vincular.`,
       stepOpen: (platform: string) => `1. Escanea el código con el móvil o abre el bot en ${platform}.`,
       stepSend: '2. Envía al bot este mensaje desde la cuenta que quieres vincular:',
       open: (platform: string) => `Abrir ${platform}`,
@@ -3340,11 +3525,11 @@ export const esOverrides = {
     telegramQr: {
       title: 'Elige cómo conectar tu bot de Telegram',
       subtitle:
-        'Ambas opciones conectan un bot que controlas y guardan sus credenciales solo en esta instalación de Hermes.',
+        'Ambas opciones conectan un bot que controlas y guardan sus credenciales solo en esta instalación de Kouri Harness.',
       quickSetup: 'Configuración rápida',
       recommended: 'Recomendado',
       quickHelp:
-        'Escanea un código QR y confirma en Telegram. Hermes crea el bot y detecta tu ID de usuario de Telegram automáticamente.',
+        'Escanea un código QR y confirma en Telegram. Kouri Harness crea el bot y detecta tu ID de usuario de Telegram automáticamente.',
       createWithQr: 'Crear con QR',
       starting: 'Iniciando…',
       replaceWarning:
@@ -3583,7 +3768,7 @@ export const esOverrides = {
     failedImport: 'No se pudo importar el perfil',
     failedExport: 'No se pudo exportar el perfil',
     exportNeedsHost: name =>
-      `El navegador no puede guardar un archivo de perfil. En el host de Hermes, ejecuta: hermes profile export ${name}`,
+      `El navegador no puede guardar un archivo de perfil. En el host de Kouri Harness, ejecuta: hermes profile export ${name}`,
     allProfiles: 'Todos los perfiles',
     showAllProfiles: 'Mostrar todos los perfiles',
     notServedHere: 'No se ofrece aquí',
@@ -3599,10 +3784,10 @@ export const esOverrides = {
       onGateway: (name: string, gateway: string) => `${name} · ${gateway}`,
       switchTo: (name: string, gateway: string) => `Abrir ${name} en ${gateway}`,
       deleteOn: (gateway: string) => ` en ${gateway}`,
-      localDevice: 'Este dispositivo (backend local: instala Hermes si falta; si no, abre una sesión nueva)',
-      installDeviceTitle: '¿Instalar Hermes en este dispositivo?',
+      localDevice: 'Este dispositivo (backend local: instala Kouri Harness si falta; si no, abre una sesión nueva)',
+      installDeviceTitle: '¿Instalar Kouri Harness en este dispositivo?',
       installDeviceDesc:
-        'Esto instalará Hermes localmente y luego abrirá una sesión nueva en este equipo. No se instala nada hasta que confirmes.',
+        'Esto instalará Kouri Harness localmente y luego abrirá una sesión nueva en este equipo. No se instala nada hasta que confirmes.',
       installDeviceConfirm: 'Instalar localmente',
       connectExistingInstead: 'Conectar uno existente en su lugar'
     },
@@ -3619,7 +3804,7 @@ export const esOverrides = {
       sandboxed: 'En sandbox',
       title: (profile: string) => `Conectar ${profile} a un host remoto`,
       description:
-        'Las sesiones de este perfil se ejecutarán en el Hermes remoto que indiques, en lugar de en este equipo.',
+        'Las sesiones de este perfil se ejecutarán en el Kouri Harness remoto que indiques, en lugar de en este equipo.',
       urlLabel: 'Dirección remota',
       urlPlaceholder: 'https://hermes.example.com',
       urlInvalid: 'Introduce una dirección completa que empiece por http:// o https://',
@@ -3655,7 +3840,7 @@ export const esOverrides = {
     defaultProfile: 'Perfil predeterminado',
     defaultSet: (name: string) => `${name} es ahora el predeterminado`,
     defaultDescription:
-      'Se usa al abrir Hermes y para los chats nuevos. Las sesiones existentes se quedan en sus perfiles.',
+      'Se usa al abrir Kouri Harness y para los chats nuevos. Las sesiones existentes se quedan en sus perfiles.',
     failedSetDefault: 'No se pudo establecer el perfil predeterminado',
     setColor: color => `Definir color ${color}`,
     autoColor: 'Auto',
@@ -3692,7 +3877,7 @@ export const esOverrides = {
     deleteDescMid: ' y quitará su directorio ',
     deleteDescSuffix: '. Esto no se puede deshacer.',
     deleting: 'Eliminando...',
-    createDesc: 'Los perfiles son entornos independientes de Hermes: configuración, skills y SOUL.md separados.',
+    createDesc: 'Los perfiles son entornos independientes de Kouri Harness: configuración, skills y SOUL.md separados.',
     nameLabel: 'Nombre',
     cloneFrom: 'Clonar desde',
     cloneFromNone: 'Ninguno (vacío)',
@@ -3727,7 +3912,7 @@ export const esOverrides = {
     failedRename: 'No se pudo renombrar el perfil'
   },
   modelAssignment: {
-    saveFailed: 'Hermes no guardó ese cambio de modelo.',
+    saveFailed: 'Kouri Harness no guardó ese cambio de modelo.',
     confirmTitle: 'Aviso sobre la selección de modelo',
     confirmDetail: 'Confirma solo si aceptas esta contrapartida.',
     confirmAction: 'Confirmar',
@@ -3796,7 +3981,7 @@ export const esOverrides = {
     everyHourAt: minute => `Cada hora en :${minute}`,
     newCron: 'Nueva tarea cron',
     emptyDescNew:
-      'Programa un prompt para ejecutarlo con una expresión cron. Hermes lo ejecutará y entregará los resultados al destino que elijas.',
+      'Programa un prompt para ejecutarlo con una expresión cron. Kouri Harness lo ejecutará y entregará los resultados al destino que elijas.',
     emptyDescSearch: 'Prueba una búsqueda más amplia.',
     emptyTitleNew: 'Aún no hay tareas programadas',
     emptyTitleSearch: 'Sin coincidencias',
@@ -4019,9 +4204,9 @@ export const esOverrides = {
     storageCorrupt: {
       title: 'La base de datos de sesiones está dañada',
       body: (profiles: string) =>
-        `Hermes no puede leer todo el historial de sesiones de ${profiles}. Los chats que faltan en esta lista no se eliminaron; el archivo donde se guardan está dañado.`,
+        `Kouri Harness no puede leer todo el historial de sesiones de ${profiles}. Los chats que faltan en esta lista no se eliminaron; el archivo donde se guardan está dañado.`,
       action:
-        'Sal de Hermes en este perfil y luego inspecciona el archivo sin modificarlo, o restaura una instantánea:',
+        'Sal de Kouri Harness en este perfil y luego inspecciona el archivo sin modificarlo, o restaura una instantánea:',
       guide: 'Guía de recuperación'
     },
     noFilterMatches: 'Ninguna sesión coincide con estos filtros',
@@ -4119,14 +4304,14 @@ export const esOverrides = {
     switchingProfileSlow: 'Aún conectando. Los mensajes que envíes ahora esperarán y llegarán a este agente.',
     switchProfileFailed: profile => `No se pudo cambiar a ${profile}`,
     willSendTo: profile => `Se enviará a ${profile}`,
-    placeholderStarting: 'Iniciando Hermes...',
-    placeholderReconnecting: 'Reconectando con Hermes…',
+    placeholderStarting: 'Iniciando Kouri Harness...',
+    placeholderReconnecting: 'Reconectando con Kouri Harness…',
     placeholderFollowUp: 'Enviar seguimiento',
     useSuggestion: 'Usar sugerencia',
     browseAllSessions: 'Ver todas las sesiones…',
     newSessionPlaceholders: [
       '¿Qué vamos a construir?',
-      'Dale una tarea a Hermes',
+      'Dale una tarea a Kouri Harness',
       '¿Qué tienes en mente?',
       'Describe lo que necesitas',
       '¿Qué abordamos?',
@@ -4165,12 +4350,12 @@ export const esOverrides = {
     voiceControls: 'Voz',
     sessionControls: 'Controles de sesión',
     voiceEngine: 'Motor del chat de voz',
-    voiceEngineChained: 'Voz a texto + voz de Hermes',
-    voiceEngineLive: 'GPT-Live (full-duplex, delega en Hermes)',
+    voiceEngineChained: 'Voz a texto + voz de Kouri Harness',
+    voiceEngineLive: 'GPT-Live (full-duplex, delega en Kouri Harness)',
     voiceEngineLiveNeedsKey: 'GPT-Live: inicia sesión en Nous o ChatGPT, o añade una clave API de OpenAI',
-    voiceEngineGeminiLive: 'Gemini Live (full-duplex, delega en Hermes)',
+    voiceEngineGeminiLive: 'Gemini Live (full-duplex, delega en Kouri Harness)',
     voiceEngineGeminiLiveNeedsKey: 'Gemini Live: añade una clave API de Gemini',
-    voiceEngineNotInNous: 'GPT-Live usa tu cuenta de Nous (acceso de pago), tu sesión de ChatGPT o una clave de OpenAI; las demás voces en vivo usan tu propia cuenta de xAI, Google o ElevenLabs. La transcripción + la voz de Hermes funcionan con Nous.',
+    voiceEngineNotInNous: 'GPT-Live usa tu cuenta de Nous (acceso de pago), tu sesión de ChatGPT o una clave de OpenAI; las demás voces en vivo usan tu propia cuenta de xAI, Google o ElevenLabs. La transcripción + la voz de Kouri Harness funcionan con Nous.',
     voiceAccessDescription: 'Las voces en vivo usan tu suscripción, tu propia clave API o (GPT-Live) tu cuenta de Nous. En Auto va primero tu propia suscripción, luego tu clave API y luego los créditos de Nous, cada uno cuando el anterior no puede atender la llamada.',
     voiceAccessUse: engine => `${engine} usa`,
     voiceAccessAuto: 'Primero suscripción, luego clave API',
@@ -4203,9 +4388,9 @@ export const esOverrides = {
     voiceEngineGeminiLiveShort: 'Gemini Live',
     voiceEngineAuto: 'Automático (la mejor voz en directo con clave)',
     voiceEngineAutoPicked: name => `Automático — ${name}`,
-    voiceEngineGrokLive: 'Grok Voice (full-duplex, delega en Hermes)',
+    voiceEngineGrokLive: 'Grok Voice (full-duplex, delega en Kouri Harness)',
     voiceEngineGrokLiveNeedsKey: 'Grok Voice: inicia sesión o añade una clave API de xAI',
-    voiceEngineElevenLabsLive: 'ElevenLabs Realtime (full-duplex, delega en Hermes)',
+    voiceEngineElevenLabsLive: 'ElevenLabs Realtime (full-duplex, delega en Kouri Harness)',
     voiceEngineElevenLabsLiveNeedsKey: 'ElevenLabs Realtime: añade una clave API de ElevenLabs',
     voiceEngineElevenLabsLiveShort: 'ElevenLabs',
     voiceEngineGrokLiveShort: 'Grok Voice',
@@ -4256,7 +4441,7 @@ export const esOverrides = {
       '/queue':
         'Poner un prompt en cola para el siguiente turno, o listar/editar/quitar/mover/vaciar los prompts en cola',
       '/steer': 'Insertar un mensaje tras la siguiente llamada a herramienta sin interrumpir',
-      '/goal': 'Fijar un objetivo permanente en el que Hermes trabaja durante varios turnos hasta cumplirlo',
+      '/goal': 'Fijar un objetivo permanente en el que Kouri Harness trabaja durante varios turnos hasta cumplirlo',
       '/refine': 'Revisar esta conversación ahora y guardar lo aprendido en memoria/skills',
       '/review':
         'Lanzar un subagente independiente para revisar el trabajo que se acaba de comentar (PR, código, docs)',
@@ -4267,7 +4452,7 @@ export const esOverrides = {
       '/context':
         'Mostrar la vista detallada de la ventana de contexto con indicador de uso, desglose por categoría, estadísticas de compresión y rendimiento',
       '/whoami': 'Mostrar tu acceso a los comandos de barra (admin / usuario)',
-      '/profile': 'Cambiar el perfil activo de Hermes',
+      '/profile': 'Cambiar el perfil activo de Kouri Harness',
       '/personality': 'Establecer una personalidad predefinida',
       '/timestamps': 'Mostrar u ocultar las marcas de tiempo [HH:MM] en los mensajes y /history',
       '/diff': 'Mostrar los cambios de git en el directorio de trabajo',
@@ -4290,9 +4475,17 @@ export const esOverrides = {
       '/usage':
         'Mostrar el uso de tokens y los límites de frecuencia; `reset` canjea un restablecimiento de límite de Codex acumulado',
       '/platform': 'Pausar, reanudar o listar una plataforma del gateway que falla',
-      '/version': 'Mostrar la versión de Hermes Agent',
+      '/version': 'Mostrar la versión de Kouri Harness',
       '/debug': 'Informe de depuración (versiones, claves de configuración, recuentos de errores; sin texto de registros): muestra primero el aviso de privacidad; /debug upload comparte enlaces',
-      '/model': 'Cambiar el modelo de esta sesión'
+      '/model': 'Cambiar el modelo de esta sesión',
+      '/heartbeat': 'Configurar un prompt recurrente que vuelve a esta sesión cuando está inactiva',
+      '/subgoal': 'Añadir o gestionar criterios adicionales del objetivo activo',
+      '/egress': 'Mostrar el estado del proxy de salida de Docker',
+      '/codex-runtime': 'Activar o desactivar el runtime codex app-server para modelos OpenAI/Codex',
+      '/battery': 'Mostrar u ocultar un indicador de batería por colores en la barra de estado',
+      '/focus': 'Activar o desactivar la vista de enfoque: solo tu prompt y la respuesta final',
+      '/subscription': 'Ver tu plan de Nous y cambiarlo en el navegador',
+      '/topup': 'Mostrar tu saldo de Nous y gestionar la facturación en el portal'
     },
     hotkeyDescs: {
       'composer.mention': 'referenciar archivos, carpetas, URL y Git',
@@ -4305,7 +4498,7 @@ export const esOverrides = {
       'composer.history': 'recorrer el menú emergente o el historial'
     },
     attachUrlTitle: 'Adjuntar una URL',
-    attachUrlDesc: 'Hermes obtendrá la página y la incluirá como contexto para este turno.',
+    attachUrlDesc: 'Kouri Harness obtendrá la página y la incluirá como contexto para este turno.',
     urlPlaceholder: 'https://example.com/post',
     urlHintPre: 'Incluye la URL completa, p. ej. ',
     attach: 'Adjuntar',
@@ -4343,15 +4536,15 @@ export const esOverrides = {
     restoreImageDraft: 'Restaurar borrador con imagen',
     queueCancelFailed: 'No se pudo quitar el turno en cola',
     steerAnsweredTitle: 'La corrección llegó al agente',
-    steerAnsweredBody: 'Se cortó la conexión, pero Hermes indica que el agente recibió tu corrección y respondió después, antes de que terminara el turno. No se volvió a enviar: revisa la respuesta para ver si tuvo efecto.',
+    steerAnsweredBody: 'Se cortó la conexión, pero Kouri Harness indica que el agente recibió tu corrección y respondió después, antes de que terminara el turno. No se volvió a enviar: revisa la respuesta para ver si tuvo efecto.',
     steerUnansweredTitle: 'Corrección enviada, sin respuesta',
     steerUnansweredBody: 'Tu corrección se envió, pero el turno terminó antes de que el agente respondiera. No se volvió a enviar: comprueba si tuvo efecto antes de repetirla.',
     steerUnknownTitle: 'No se pudo confirmar la corrección',
-    steerUnknownBody: 'Se cortó la conexión antes de que Hermes confirmara tu corrección y no se puede verificar su entrega. No se volvió a enviar: revisa el chat antes de repetirla.',
+    steerUnknownBody: 'Se cortó la conexión antes de que Kouri Harness confirmara tu corrección y no se puede verificar su entrega. No se volvió a enviar: revisa el chat antes de repetirla.',
     steerRanSeparatelyTitle: 'Enviado como mensaje propio',
-    steerRanSeparatelyBody: 'Se cortó la conexión antes de que Hermes dirigiera tu corrección al turno en curso, así que la cola la ejecutó como un turno propio. Se entregó y no se vuelve a enviar: su respuesta está en el chat.',
+    steerRanSeparatelyBody: 'Se cortó la conexión antes de que Kouri Harness dirigiera tu corrección al turno en curso, así que la cola la ejecutó como un turno propio. Se entregó y no se vuelve a enviar: su respuesta está en el chat.',
     steerRanSeparatelyFailedTitle: 'Enviado como mensaje propio, con error',
-    steerRanSeparatelyFailedBody: 'Se cortó la conexión antes de que Hermes dirigiera tu corrección al turno en curso, así que la cola la ejecutó como un turno propio, y ese turno terminó con un error. Se entregó y no se vuelve a enviar: revisa el error en el chat.',
+    steerRanSeparatelyFailedBody: 'Se cortó la conexión antes de que Kouri Harness dirigiera tu corrección al turno en curso, así que la cola la ejecutó como un turno propio, y ese turno terminó con un error. Se entregó y no se vuelve a enviar: revisa el error en el chat.',
     queueLostDiscard: 'Descartar',
     queueLostDiscardTip:
       'El gateway se reinició a mitad del turno y no puede terminarlo. Descártalo para que se ejecuten los turnos en cola que esperan detrás.',
@@ -4401,7 +4594,20 @@ export const esOverrides = {
         description: 'Recorre cómo funciona el código seleccionado y enlaza los archivos clave.',
         text: 'Explica cómo funciona esto y señala los archivos clave.'
       }
-    }
+    },
+    sandboxProfile: 'Perfil de sandbox',
+    autoReview: 'Auto Review',
+    autoReviewDescription:
+      'Cada llamada de herramienta se revisa con un modelo auxiliar antes de ejecutarse; una llamada denegada te pregunta.',
+    autoReviewSaveFailed: 'No se pudo cambiar Auto Review.',
+    sandboxProfileHint:
+      'Cada comando se ejecuta dentro del perfil seleccionado; la elección se aplica al siguiente comando.',
+    sandboxProfileSaveFailed: 'No se pudo cambiar el perfil de sandbox.',
+    sandboxProfileFullAccessTitle: '¿Activar acceso total?',
+    sandboxProfileFullAccessDesc:
+      'El acceso total elimina el sandbox de comandos para este perfil: los comandos se ejecutan con tu cuenta de usuario y acceso a la red, y las herramientas de archivos pueden escribir en cualquier parte del equipo. Actívalo solo si confías en el trabajo que ejecutará el agente.',
+    sandboxProfileFullAccessConfirm: 'Activar acceso total',
+    sandboxProfileCancel: 'Mantener el sandbox'
   },
   statusStack: {
     hideStack: 'Ocultar la pila de estado',
@@ -4562,7 +4768,7 @@ export const esOverrides = {
       createPr: 'Crear PR',
       openPr: 'Abrir PR',
       ghMissing: 'Instala GitHub CLI (gh) e inicia sesión para abrir PR',
-      agentShip: 'Pedir a Hermes que abra un PR',
+      agentShip: 'Pedir a Kouri Harness que abra un PR',
       agentShipUnavailable: 'El chat al que pertenecen estos cambios no está en pantalla.',
       agentShipPrompt:
         'Revisa los cambios actuales, haz un commit con un mensaje convencional claro, envía la rama y abre un pull request.',
@@ -4578,23 +4784,23 @@ export const esOverrides = {
     }
   },
   updates: {
-    discontinuedTitle: 'Esta versión de Hermes ya no tiene soporte',
+    discontinuedTitle: 'Esta versión de Kouri Harness ya no tiene soporte',
     discontinuedBody:
-      'Esta versión de Hermes ya no tiene soporte y podría dejar de funcionar; desinstálala. Tus datos permanecen en el disco.',
+      'Esta versión de Kouri Harness ya no tiene soporte y podría dejar de funcionar; desinstálala. Tus datos permanecen en el disco.',
     channels: { stable: 'Estable', canary: 'Canary' },
-    appName: 'Hermes',
+    appName: 'Kouri Harness',
     availableBodyRelease: tag => `La versión ${tag} está lista para instalarse.`,
     releaseAvailable: tag => `La versión ${tag} está disponible.`,
     checkingShort: 'Comprobando…',
     availableBodyAppInstaller:
-      'Hay una nueva versión de Hermes. Hermes se cerrará, Windows terminará la actualización y Hermes volverá a abrirse automáticamente.',
+      'Hay una nueva versión de Kouri Harness. Kouri Harness se cerrará, Windows terminará la actualización y Kouri Harness volverá a abrirse automáticamente.',
     applyingBodyAppInstaller:
-      'Hermes se cerrará y Windows terminará la actualización. Hermes volverá a abrirse al finalizar; no tienes que hacer nada.',
+      'Kouri Harness se cerrará y Windows terminará la actualización. Kouri Harness volverá a abrirse al finalizar; no tienes que hacer nada.',
     applyingCloseAppInstaller:
-      'Esta ventana se cerrará; Windows terminará la actualización y Hermes volverá a abrirse automáticamente.',
+      'Esta ventana se cerrará; Windows terminará la actualización y Kouri Harness volverá a abrirse automáticamente.',
     checkUnknownTitleAppInstaller: 'No se pudieron buscar actualizaciones',
     checkUnknownBodyAppInstaller:
-      'Windows no pudo buscar actualizaciones ahora. También se instalan automáticamente al reiniciar Hermes.',
+      'Windows no pudo buscar actualizaciones ahora. También se instalan automáticamente al reiniciar Kouri Harness.',
     versionDetailsTitle: 'Detalles de la versión',
     versionDetailsBody:
       'Esta instalación se administra fuera de la app. Actualízala de la misma forma en que la instalaste.',
@@ -4621,12 +4827,12 @@ export const esOverrides = {
     versionUnavailable: 'Versión no disponible',
     bundleOutOfSync: 'La compilación de la app está desactualizada',
     bundleOutOfSyncDesc:
-      'El entorno de ejecución de Hermes se actualizó, pero la app de escritorio sigue siendo una compilación anterior: faltarán funciones nuevas de la interfaz (como el modo Bot) hasta que se actualice. Ejecuta la actualización de abajo para recompilar la app. Si eso no elimina este aviso, reinstala desde el instalador de escritorio más reciente.',
+      'El entorno de ejecución de Kouri Harness se actualizó, pero la app de escritorio sigue siendo una compilación anterior: faltarán funciones nuevas de la interfaz (como el modo Bot) hasta que se actualice. Ejecuta la actualización de abajo para recompilar la app. Si eso no elimina este aviso, reinstala desde el instalador de escritorio más reciente.',
     bundleOutOfSyncAction: 'Obtener el instalador',
     bundleSwapPending: 'Reinicia para terminar la actualización',
     bundleSwapPendingDesc:
-      'La app actualizada ya está instalada; Hermes solo necesita reiniciarse para cargarla. Los chats y los ajustes no se tocan.',
-    bundleSwapPendingAction: 'Reiniciar Hermes',
+      'La app actualizada ya está instalada; Kouri Harness solo necesita reiniciarse para cargarla. Los chats y los ajustes no se tocan.',
+    bundleSwapPendingAction: 'Reiniciar Kouri Harness',
     checkNow: 'Comprobar ahora',
     seeWhatsNew: 'Ver novedades',
     releaseNotes: 'Notas de la versión',
@@ -4650,9 +4856,9 @@ export const esOverrides = {
       fetch: 'Descargando…',
       pull: 'Casi listo…',
       pydeps: 'Terminando…',
-      update: 'Actualizando Hermes…',
+      update: 'Actualizando Kouri Harness…',
       rebuild: 'Reconstruyendo la aplicación de escritorio…',
-      restart: 'Reiniciando Hermes…',
+      restart: 'Reiniciando Kouri Harness…',
       done: 'Actualización completada',
       manual: 'Actualizar desde la terminal',
       guiSkew: 'Actualiza la aplicación de escritorio',
@@ -4662,10 +4868,10 @@ export const esOverrides = {
     checkFailedTitle: 'No se pudieron buscar actualizaciones',
     tryAgain: 'Intentar de nuevo',
     notAvailableTitle: 'Actualización no disponible',
-    unsupportedMessage: 'Esta versión de Hermes no puede actualizarse desde la app.',
+    unsupportedMessage: 'Esta versión de Kouri Harness no puede actualizarse desde la app.',
     connectionRetry:
-      'Hermes no pudo llegar al servidor de actualizaciones. Comprueba tu conexión a internet y vuelve a intentarlo. Si usas un Hermes remoto, asegúrate de que esté en línea.',
-    gitUnusable: 'Hermes no pudo ejecutar Git en este equipo, así que no pudo buscar actualizaciones.',
+      'Kouri Harness no pudo llegar al servidor de actualizaciones. Comprueba tu conexión a internet y vuelve a intentarlo. Si usas un Kouri Harness remoto, asegúrate de que esté en línea.',
+    gitUnusable: 'Kouri Harness no pudo ejecutar Git en este equipo, así que no pudo buscar actualizaciones.',
     connectionSettings: 'Configuración de conexión',
     openDownloadPage: 'Abrir la página de descarga',
     latestBody: 'Estás usando la versión más reciente.',
@@ -4674,10 +4880,10 @@ export const esOverrides = {
     latestBodyBackendAhead: track => `El backend está por delante de la última versión (${track}).`,
     allSetTitle: 'Todo listo',
     availableTitle: 'Nueva actualización disponible',
-    availableBody: 'Hay una nueva versión de Hermes lista para instalar.',
+    availableBody: 'Hay una nueva versión de Kouri Harness lista para instalar.',
     availableTitleBackend: 'Actualización del backend disponible',
     availableBodyBackend:
-      'Hay una versión más reciente del backend de Hermes al que estás conectado lista para instalar.',
+      'Hay una versión más reciente del backend de Kouri Harness al que estás conectado lista para instalar.',
     availableBodyNoChangelog:
       'Hay una versión más reciente lista. Las notas de la versión no están disponibles para este tipo de instalación.',
     updateNow: 'Actualizar ahora',
@@ -4690,31 +4896,31 @@ export const esOverrides = {
     manualTitle: 'Actualizar desde la terminal',
     manualUnavailableTitle: 'No se puede actualizar desde aquí',
     manualBody:
-      'Instalaste Hermes desde la línea de comandos, así que las actualizaciones también se ejecutan ahí. Pega esto en tu terminal:',
-    manualPickedUp: 'Hermes usará la nueva versión la próxima vez que lo abras.',
-    manualBodyBackend: 'El backend de Hermes se gestiona fuera de esta app. Ejecuta esto en el servidor que lo aloja:',
+      'Instalaste Kouri Harness desde la línea de comandos, así que las actualizaciones también se ejecutan ahí. Pega esto en tu terminal:',
+    manualPickedUp: 'Kouri Harness usará la nueva versión la próxima vez que lo abras.',
+    manualBodyBackend: 'El backend de Kouri Harness se gestiona fuera de esta app. Ejecuta esto en el servidor que lo aloja:',
     manualPickedUpBackend: 'El backend cargará la nueva versión cuando termine la actualización.',
     guiSkewTitle: 'Actualiza la aplicación de escritorio',
     guiSkewBody:
-      'El backend se actualizó, pero el paquete de esta aplicación de escritorio no cambió. Actualiza o reinstala la aplicación de escritorio de Hermes (tu AppImage / .deb / .rpm) para que coincidan.',
+      'El backend se actualizó, pero el paquete de esta aplicación de escritorio no cambió. Actualiza o reinstala la aplicación de escritorio de Kouri Harness (tu AppImage / .deb / .rpm) para que coincidan.',
     copy: 'Copiar',
     copied: 'Copiado',
     done: 'Listo',
     applyingBody:
-      'El actualizador de Hermes tomará el control en su propia ventana y volverá a abrir Hermes al terminar.',
+      'El actualizador de Kouri Harness tomará el control en su propia ventana y volverá a abrir Kouri Harness al terminar.',
     applyingBodyBackend:
-      'El backend remoto está aplicando la actualización y se reiniciará. Hermes se reconectará automáticamente cuando vuelva a estar disponible.',
-    applyingClose: 'Hermes se cerrará para aplicar la actualización.',
+      'El backend remoto está aplicando la actualización y se reiniciará. Kouri Harness se reconectará automáticamente cuando vuelva a estar disponible.',
+    applyingClose: 'Kouri Harness se cerrará para aplicar la actualización.',
     errorTitle: 'La actualización no terminó',
     errorBody: 'No pasa nada: no se perdió nada. Puedes intentarlo de nuevo ahora.',
-    blockerTitle: '¿Cerrar las vistas previas locales para actualizar Hermes?',
+    blockerTitle: '¿Cerrar las vistas previas locales para actualizar Kouri Harness?',
     blockerBody:
-      'Hermes necesita detener estas vistas previas locales antes de actualizar. Esto no modifica ni elimina tus archivos.',
-    foreignBlockerTitle: 'Cierra otros procesos para actualizar Hermes',
+      'Kouri Harness necesita detener estas vistas previas locales antes de actualizar. Esto no modifica ni elimina tus archivos.',
+    foreignBlockerTitle: 'Cierra otros procesos para actualizar Kouri Harness',
     foreignBlockerBody:
-      'Hermes no puede cerrar estos procesos automáticamente de forma segura. Cierra la app, el terminal o el servicio al que pertenece cada uno y vuelve a intentar la actualización.',
+      'Kouri Harness no puede cerrar estos procesos automáticamente de forma segura. Cierra la app, el terminal o el servicio al que pertenece cada uno y vuelve a intentar la actualización.',
     mixedBlockerBody:
-      'Hermes puede cerrar las vistas previas locales que se indican abajo. Los demás procesos deben cerrarse manualmente antes de continuar con la actualización.',
+      'Kouri Harness puede cerrar las vistas previas locales que se indican abajo. Los demás procesos deben cerrarse manualmente antes de continuar con la actualización.',
     closePreviewsAndUpdate: 'Cerrar vistas previas y actualizar',
     closePreviewsAndCheckAgain: 'Cerrar vistas previas y volver a comprobar',
     localPreview: 'Vista previa local',
@@ -4756,7 +4962,7 @@ export const esOverrides = {
       skipped: 'Omitido',
       failed: 'Falló'
     },
-    oneTimeTitle: 'Hermes necesita una instalación única',
+    oneTimeTitle: 'Kouri Harness necesita una instalación única',
     unsupportedDesc: platform =>
       `La instalación automática del primer inicio aún no está disponible en ${platform}. Abre Terminal y ejecuta el comando de abajo; luego vuelve a abrir la app. Los siguientes inicios omitirán este paso.`,
     installCommand: 'Comando de instalación',
@@ -4765,29 +4971,29 @@ export const esOverrides = {
     installTo: 'Se instalará en',
     retryAfterRun: 'Ya lo ejecuté -- reintentar',
     chooseCloudAgents: 'Elige los agentes que quieres conectar. Se abrirá el primero que selecciones.',
-    runLocally: 'Ejecutar Hermes en este equipo',
+    runLocally: 'Ejecutar Kouri Harness en este equipo',
     fullDesktopDownload: 'Abrir la página de descarga de la aplicación de escritorio completa.',
     remoteAccessOff: 'Los agentes remotos no tienen acceso a este equipo de forma predeterminada.',
     changeCloudAccount: 'Usar otra cuenta o equipo',
-    setupChoiceTitle: 'Configurar Hermes Desktop',
+    setupChoiceTitle: 'Configurar Kouri Harness Desktop',
     setupChoiceDesc:
-      'Conecta esta app con un gateway de Hermes que ya esté en ejecución o instala Hermes localmente en este equipo.',
-    connectExistingTitle: 'Conectar con un Hermes existente',
+      'Conecta esta app con un gateway de Kouri Harness que ya esté en ejecución o instala Kouri Harness localmente en este equipo.',
+    connectExistingTitle: 'Conectar con un Kouri Harness existente',
     connectExistingShort: 'Conectar existente',
     connectExistingDesc:
       'Usa un backend remoto con un token de sesión o inicio de sesión en el navegador. No se iniciará ninguna instalación local.',
-    installLocalTitle: 'Instalar Hermes localmente',
-    installLocalDesc: 'Descarga Hermes, crea su entorno de Python y ejecuta el backend en este equipo.',
-    localStartUnavailable: 'No se pudo iniciar la instalación local. Reinicia Hermes Desktop e inténtalo de nuevo.',
-    remoteSetupTitle: 'Conectar con un Hermes existente',
+    installLocalTitle: 'Instalar Kouri Harness localmente',
+    installLocalDesc: 'Descarga Kouri Harness, crea su entorno de Python y ejecuta el backend en este equipo.',
+    localStartUnavailable: 'No se pudo iniciar la instalación local. Reinicia Kouri Harness Desktop e inténtalo de nuevo.',
+    remoteSetupTitle: 'Conectar con un Kouri Harness existente',
     remoteSetupDesc:
-      'Introduce la URL de tu gateway. Hermes Desktop detectará si necesita un token o iniciar sesión en el navegador.',
+      'Introduce la URL de tu gateway. Kouri Harness Desktop detectará si necesita un token o iniciar sesión en el navegador.',
     remoteUrlTitle: 'URL del gateway',
-    remoteUrlDesc: 'Usa la URL base del gateway de Hermes e incluye https:// si es remoto.',
+    remoteUrlDesc: 'Usa la URL base del gateway de Kouri Harness e incluye https:// si es remoto.',
     remoteUrlPlaceholder: 'https://gateway.example.com/hermes',
     probing: 'Detectando la autenticación del gateway…',
     probeError:
-      'Hermes no puede llegar a esa dirección. Comprueba la URL y que el otro equipo esté ejecutando Hermes; las opciones de inicio de sesión aparecen cuando responde.',
+      'Kouri Harness no puede llegar a esa dirección. Comprueba la URL y que el otro equipo esté ejecutando Kouri Harness; las opciones de inicio de sesión aparecen cuando responde.',
     probeErrorDetails: 'Detalles',
     identityProvider: 'tu proveedor de identidad',
     authTitle: 'Autenticación',
@@ -4808,12 +5014,12 @@ export const esOverrides = {
     applyRemote: 'Aplicar y reconectar',
     backToSetup: 'Atrás',
     failedTitle: 'Falló la instalación',
-    settingUpTitle: 'Configurando Hermes Agent',
+    settingUpTitle: 'Configurando Kouri Harness',
     finishingTitle: 'Terminando',
     failedDesc:
-      'Uno de los pasos de configuración no terminó. Puede ocurrir si hay otra copia de Hermes en ejecución, se cortó la conexión a internet o un antivirus bloqueó el instalador. Cierra las demás ventanas de Hermes y elige Recargar y reintentar. Si vuelve a fallar, abre los registros y envíalos al soporte.',
+      'Uno de los pasos de configuración no terminó. Puede ocurrir si hay otra copia de Kouri Harness en ejecución, se cortó la conexión a internet o un antivirus bloqueó el instalador. Cierra las demás ventanas de Kouri Harness y elige Recargar y reintentar. Si vuelve a fallar, abre los registros y envíalos al soporte.',
     activeDesc:
-      'Esta configuración se realiza una sola vez. El instalador de Hermes está descargando dependencias y configurando tu máquina. Los siguientes inicios omitirán este paso.',
+      'Esta configuración se realiza una sola vez. El instalador de Kouri Harness está descargando dependencias y configurando tu máquina. Los siguientes inicios omitirán este paso.',
     progress: (completed, total) => `${completed} de ${total} pasos completados`,
     currentStage: stage => ` -- ahora: ${stage}`,
     fetchingManifest: 'Obteniendo manifiesto del instalador...',
@@ -4839,12 +5045,12 @@ export const esOverrides = {
     mainModel: 'El modelo con el que empiezan los chats nuevos y cuánto piensa antes de responder.',
     behavior: 'Cómo te hablan tus agentes y qué muestran en un chat.',
     projectsDiscovery:
-      'Dónde trabajan tus agentes en este ordenador y qué carpetas revisa Hermes en busca de proyectos.'
+      'Dónde trabajan tus agentes en este ordenador y qué carpetas revisa Kouri Harness en busca de proyectos.'
   },
   freeTier: {
     providerRowTitle: 'Nous · plan gratuito',
     providerRowPitch: 'Inicia sesión con una cuenta de Nous para desbloquear más modelos y herramientas.',
-    readyTitle: 'Hermes está listo.',
+    readyTitle: 'Kouri Harness está listo.',
     readyCaption: 'Gratis · conectores incluidos',
     begin: 'Empezar',
     signInInstead: 'Iniciar sesión con una cuenta de Nous',
@@ -4880,26 +5086,26 @@ export const esOverrides = {
     errorBody: 'No se completó el inicio de sesión. Vuelve a intentarlo cuando quieras.',
     busyHeading: 'Ya casi está',
     busyBody: (wait: string) =>
-      `Hermes no pudo terminar de iniciar tu sesión porque el servicio de Nous está ocupado. Vuelve a intentarlo en ${wait}. Mientras tanto, tu sesión sigue aquí.`,
+      `Kouri Harness no pudo terminar de iniciar tu sesión porque el servicio de Nous está ocupado. Vuelve a intentarlo en ${wait}. Mientras tanto, tu sesión sigue aquí.`,
     unreachableBody:
-      'Hermes no pudo llegar al servicio de Nous para terminar de iniciar tu sesión. Comprueba tu conexión a internet y vuelve a intentarlo. Tu sesión sigue aquí.',
+      'Kouri Harness no pudo llegar al servicio de Nous para terminar de iniciar tu sesión. Comprueba tu conexión a internet y vuelve a intentarlo. Tu sesión sigue aquí.',
     alreadySignedInHeading: 'Ya has iniciado sesión.',
-    alreadySignedInBody: 'Este Hermes ya tiene la sesión iniciada en una cuenta de Nous.',
+    alreadySignedInBody: 'Este Kouri Harness ya tiene la sesión iniciada en una cuenta de Nous.',
     offer: {
-      heading: 'Sigue adelante con Hermes',
-      body: 'Estás usando el uso gratuito. Si sigues usando Hermes, empezarás a encontrarte con límites. Inicia sesión con una cuenta gratuita de Nous para tener un uso mayor.',
+      heading: 'Sigue adelante con Kouri Harness',
+      body: 'Estás usando el uso gratuito. Si sigues usando Kouri Harness, empezarás a encontrarte con límites. Inicia sesión con una cuenta gratuita de Nous para tener un uso mayor.',
       signIn: 'Iniciar sesión',
       notNow: 'Ahora no'
     },
     setupFailed: {
       gateClosed:
-        'Esta versión de Hermes no puede iniciarse sin una cuenta de Nous. Inicia sesión o crea una: es gratis y solo lleva un minuto.',
+        'Esta versión de Kouri Harness no puede iniciarse sin una cuenta de Nous. Inicia sesión o crea una: es gratis y solo lleva un minuto.',
       paused:
-        'El uso de Hermes sin iniciar sesión está en pausa por un momento. Hermes seguirá comprobándolo. Iniciar sesión es gratis y te permite empezar ahora mismo.',
+        'El uso de Kouri Harness sin iniciar sesión está en pausa por un momento. Kouri Harness seguirá comprobándolo. Iniciar sesión es gratis y te permite empezar ahora mismo.',
       rateLimited: (wait: string) =>
-        `Mucha gente está empezando ahora mismo, así que Hermes volverá a intentarlo en ${wait}. Iniciar sesión es gratis y te ahorra la espera.`,
+        `Mucha gente está empezando ahora mismo, así que Kouri Harness volverá a intentarlo en ${wait}. Iniciar sesión es gratis y te ahorra la espera.`,
       unreachable:
-        'Hermes no pudo llegar al servicio de Nous. Comprueba tu conexión a internet y pulsa Reintentar. O conecta otro proveedor por ahora.',
+        'Kouri Harness no pudo llegar al servicio de Nous. Comprueba tu conexión a internet y pulsa Reintentar. O conecta otro proveedor por ahora.',
       serverError:
         'El servicio de Nous tuvo un fallo. Pulsa Reintentar en un momento o conecta otro proveedor por ahora.',
       powRequired:
@@ -4907,7 +5113,7 @@ export const esOverrides = {
       locked:
         'Esta sesión no puede continuar sin iniciar sesión. Inicia sesión o crea una cuenta gratuita de Nous para seguir.',
       generic:
-        'Hermes no pudo configurar el acceso gratuito sin iniciar sesión. Iniciar sesión es gratis; también puedes conectar otro proveedor.',
+        'Kouri Harness no pudo configurar el acceso gratuito sin iniciar sesión. Iniciar sesión es gratis; también puedes conectar otro proveedor.',
       signInBelow: 'Iniciar sesión es gratis. Elige Nous abajo.',
       tryAgain: 'Reintentar',
       retrying: 'Reintentando…'
@@ -4957,7 +5163,9 @@ export const esOverrides = {
       `Usa unas ${multiplier}× veces el uso de tu plan por solicitud que ${model}.`,
     usageLessTip: (model: string) => `Usa menos del uso de tu plan por solicitud que ${model}.`,
     sectionRecommended: 'Recomendados',
-    sectionOther: 'Otros modelos'
+    sectionOther: 'Otros modelos',
+    usageLevels: { free: 'Gratis', top_tier: 'Grande' },
+    largeFootnote: 'Los modelos grandes también cuentan para tu límite mensual de modelos grandes.'
   },
   modelVisibility: {
     title: 'Modelos',
@@ -5020,7 +5228,7 @@ export const esOverrides = {
       machineStatus: (machine, status) => `Estado de ${machine}: ${status}`,
 
       address: 'Dirección',
-      cloudMachine: 'Máquina de Hermes Cloud',
+      cloudMachine: 'Máquina de Kouri Harness Cloud',
       deviceActions: device => `Detalles y acciones del dispositivo: ${device}`,
       expandAgentsFor: device => `Expandir los agentes de ${device}`,
       collapseAgentsFor: device => `Contraer los agentes de ${device}`,
@@ -5047,7 +5255,9 @@ export const esOverrides = {
       off: 'Desactivado',
       offDescription: 'Ejecutar sin solicitudes de aprobación',
       unread: 'Desconocido',
-      unreadDescription: 'Este agente no está conectado ahora, así que aún no se puede leer su modo de aprobación.'
+      unreadDescription: 'Este agente no está conectado ahora, así que aún no se puede leer su modo de aprobación.',
+      auto: 'Automático',
+      autoDescription: 'Revisar cada llamada de herramienta y preguntar si se rechaza'
     },
     statusbar: {
       unknown: 'desconocido',
@@ -5055,13 +5265,13 @@ export const esOverrides = {
       update: 'actualizar',
       updateInProgress: 'Actualización en curso',
       commitsBehind: (count, branch) => `${count} ${count === 1 ? 'commit' : 'commits'} detrás de ${branch}`,
-      desktopVersion: version => `Hermes Desktop v${version}`,
+      desktopVersion: version => `Kouri Harness Desktop v${version}`,
       backendVersion: version => `backend v${version}`,
       clientLabel: version => `cliente v${version}`,
       connectionSsh: host => `SSH: ${host}`,
       connectionRemote: host => `Remoto: ${host}`,
       connectionCloud: host => `Nube: ${host}`,
-      connectionCloudTooltip: host => `Hermes Cloud · ${host}`,
+      connectionCloudTooltip: host => `Kouri Harness Cloud · ${host}`,
       connectionSshTooltip: host => `SSH · ${host}`,
       connectionRemoteTooltip: host => `Remoto · ${host}`,
       backendLabel: version => `backend v${version}`,
@@ -5226,7 +5436,7 @@ export const esOverrides = {
       'Se eliminó el gateway donde se ejecutaba esta terminal, así que no puede reabrirse. Cierra esta pestaña.',
     terminalGatewayNoShellBody:
       'Este gateway no ofrece acceso a shell, así que esta terminal no puede reabrirse. Cierra esta pestaña.',
-    terminalGatewayTooOldBody: 'El Hermes de este gateway es demasiado antiguo para terminales remotas. Actualiza Hermes allí y abre una terminal nueva.',
+    terminalGatewayTooOldBody: 'El Kouri Harness de este gateway es demasiado antiguo para terminales remotas. Actualiza Kouri Harness allí y abre una terminal nueva.',
     terminalGatewayUnresolvedBody: 'Desktop no pudo cargar sus gateways guardados, así que esta terminal aún no puede abrirse. Se abrirá en cuanto se carguen.',
     terminalDisconnectedBody:
       'Terminal desconectada. Pulsa Intro para iniciar una nueva shell; el historial se conserva.',
@@ -5296,12 +5506,12 @@ export const esOverrides = {
   },
   interfaceMode: {
     title: 'Modo de interfaz',
-    hint: 'Cambia lo que se muestra, no lo que Hermes puede hacer.',
+    hint: 'Cambia lo que se muestra, no lo que Kouri Harness puede hacer.',
     sessionNote:
       'Definido por el modo Simple. Un cambio aquí dura esta sesión; cambia a Avanzado para que sea permanente.',
     simple: {
       label: 'Simple',
-      description: 'Para hablar con Hermes. Barra lateral y chat; sin paneles de terminal, archivos ni diferencias.'
+      description: 'Para hablar con Kouri Harness. Barra lateral y chat; sin paneles de terminal, archivos ni diferencias.'
     },
     advanced: {
       label: 'Avanzado',
@@ -5397,7 +5607,7 @@ export const esOverrides = {
       loadingSession: 'Cargando sesión',
       showEarlier: 'Mostrar mensajes anteriores',
       showNewer: 'Mostrar mensajes más recientes',
-      loadingResponse: 'Hermes está cargando una respuesta',
+      loadingResponse: 'Kouri Harness está cargando una respuesta',
       loadingLocalModel: (model: string) => `Cargando ${model} en memoria`,
       processingPrompt: 'Procesando el prompt',
       waitingForModel: model => `Esperando a ${model}`,
@@ -5430,7 +5640,7 @@ export const esOverrides = {
       reply: 'Responder',
       replyingTo: author => `Respondiendo a ${author}`,
       replyTargetUser: 'Tú',
-      replyTargetAgent: 'Hermes',
+      replyTargetAgent: 'Kouri Harness',
       cancelReply: 'Cancelar respuesta',
       dismissError: 'Descartar error',
       responseContinuing: 'Continuando…',
@@ -5472,11 +5682,11 @@ export const esOverrides = {
         timeout: {
           title: (provider: string) => `Sin conexión con ${provider}`,
           body: (provider: string) =>
-            `Hermes no pudo conectar con ${provider}. Revisa tu conexión y vuelve a intentarlo.`
+            `Kouri Harness no pudo conectar con ${provider}. Revisa tu conexión y vuelve a intentarlo.`
         },
         no_reply: {
           title: 'La respuesta no llegó',
-          body: 'Hermes terminó este turno, pero no llegó ninguna respuesta a esta ventana. Reinténtalo para enviarla de nuevo.'
+          body: 'Kouri Harness terminó este turno, pero no llegó ninguna respuesta a esta ventana. Reinténtalo para enviarla de nuevo.'
         },
         stream_drop: {
           title: 'La respuesta se cortó',
@@ -5537,21 +5747,21 @@ export const esOverrides = {
           body: (provider: string) => `${provider} no devolvió nada para este mensaje. Reinténtalo en un momento.`
         },
         loop_error: {
-          title: 'Hermes no pudo terminar este paso',
+          title: 'Kouri Harness no pudo terminar este paso',
           body: 'Algo salió mal al procesar la respuesta. Reinténtalo; si vuelve a ocurrir, envía un diagnóstico desde los detalles.'
         },
         agent_init_failed: {
           title: 'No se pudo iniciar este chat',
           body: (provider: string) =>
-            `Hermes no pudo conectar con ${provider} para este chat. Reinténtalo; si sigue fallando, revisa el proveedor en Configuración.`
+            `Kouri Harness no pudo conectar con ${provider} para este chat. Reinténtalo; si sigue fallando, revisa el proveedor en Configuración.`
         },
         SESSION_NOT_OWNED: {
           title: 'Chat abierto en otro sitio',
-          body: 'Este chat está abierto en otra ventana de Hermes o en un terminal. Empieza un chat nuevo aquí o ciérralo allí primero.'
+          body: 'Este chat está abierto en otra ventana de Kouri Harness o en un terminal. Empieza un chat nuevo aquí o ciérralo allí primero.'
         },
         disk_full: {
           title: 'Tu disco está lleno',
-          body: 'Hermes no pudo guardar esta conversación. Libera espacio y reinténtalo.'
+          body: 'Kouri Harness no pudo guardar esta conversación. Libera espacio y reinténtalo.'
         },
         free_tier_disabled: {
           title: 'Inicia sesión para seguir chateando',
@@ -5567,7 +5777,7 @@ export const esOverrides = {
         },
         free_tier_model_not_free: {
           title: 'Este modelo requiere iniciar sesión',
-          body: 'Por ahora Hermes usa el modelo gratuito. Inicia sesión con una cuenta de Nous para tener más modelos; es gratis.'
+          body: 'Por ahora Kouri Harness usa el modelo gratuito. Inicia sesión con una cuenta de Nous para tener más modelos; es gratis.'
         },
         free_tier_route: {
           title: 'Sin acceso al modelo gratuito',
@@ -5614,7 +5824,7 @@ export const esOverrides = {
         `Tu límite de uso de ${provider} se restableció. Reintenta para enviarlo de nuevo.`,
       errorResolvedNote: (title: string) => `${title} · Resuelto, una respuesta posterior llegó.`,
       errorGenericProvider: 'El servicio de IA',
-      errorToastTitle: 'Hermes no pudo terminar la respuesta',
+      errorToastTitle: 'Kouri Harness no pudo terminar la respuesta',
       errorRetry: 'Reintentar',
       errorSwitchToModel: (model, note) => (note ? `Cambiar a ${model} (${note})` : `Cambiar a ${model}`),
       errorSwitchModelFailed: 'No se pudo cambiar de modelo',
@@ -5630,8 +5840,8 @@ export const esOverrides = {
       errorChooseModel: 'Elegir un modelo',
       errorCompressConversation: 'Comprimir conversación',
       errorCompressFailed: 'No se pudo comprimir la conversación',
-      errorOpenHermesFolder: 'Abrir la carpeta de Hermes',
-      errorOpenHermesFolderFailed: 'No se pudo abrir la carpeta de Hermes',
+      errorOpenHermesFolder: 'Abrir la carpeta de Kouri Harness',
+      errorOpenHermesFolderFailed: 'No se pudo abrir la carpeta de Kouri Harness',
       errorUpdateApiKey: 'Actualizar clave API',
       errorSignInAgain: (provider: string) => `Volver a iniciar sesión en ${provider}`,
       errorSignInFreeTier: 'Inicia sesión o regístrate en Nous Portal',
@@ -5737,7 +5947,7 @@ export const esOverrides = {
       envRequired: 'Rellena primero las credenciales obligatorias',
       sendFailed: 'No se pudo enviar la respuesta de configuración MCP',
       reloadFailed: 'Servidor guardado, pero falló la recarga de herramientas MCP — se cargarán en la próxima sesión',
-      gatewayDisconnected: 'Hermes está sin conexión ahora mismo. Reconéctate y vuelve a enviarlo.'
+      gatewayDisconnected: 'Kouri Harness está sin conexión ahora mismo. Reconéctate y vuelve a enviarlo.'
     },
     tool: {
       copyCode: 'Copiar código',
@@ -5956,20 +6166,20 @@ export const esOverrides = {
     }
   },
   prompts: {
-    gatewayDisconnected: 'Hermes está sin conexión ahora mismo. Reconéctate y vuelve a enviarlo.',
+    gatewayDisconnected: 'Kouri Harness está sin conexión ahora mismo. Reconéctate y vuelve a enviarlo.',
     reconnect: 'Reconectar',
     sudoSendFailed: 'No se pudo enviar la contraseña sudo',
     sudoRequestClosed: 'El comando dejó de esperar la contraseña. Ejecútalo de nuevo.',
     secretSendFailed: 'No se pudo enviar el secreto',
     sudoTitle: 'Contraseña de administrador',
     sudoDesc:
-      'Revisa el comando antes de introducir tu contraseña de sudo. Hermes la guarda en memoria y se la pasa a sudo, no al modelo, para este comando y para cualquier comando sudo posterior en esta sesión. La salida del comando sigue llegando al modelo.',
+      'Revisa el comando antes de introducir tu contraseña de sudo. Kouri Harness la guarda en memoria y se la pasa a sudo, no al modelo, para este comando y para cualquier comando sudo posterior en esta sesión. La salida del comando sigue llegando al modelo.',
     sudoCommandUnavailable: 'Este agente no indicó el comando. Cancela si no puedes verificarlo en la conversación.',
     sudoInstallDesc:
-      'Hermes necesita tu contraseña de sudo para instalar los paquetes de Bot Screen (TigerVNC + Xfce) en el host del gateway. Solo se envía a ese host.',
+      'Kouri Harness necesita tu contraseña de sudo para instalar los paquetes de Bot Screen (TigerVNC + Xfce) en el host del gateway. Solo se envía a ese host.',
     sudoPlaceholder: 'contraseña sudo',
     secretTitle: 'Se requiere un secreto',
-    secretDesc: 'Hermes necesita una credencial para continuar.',
+    secretDesc: 'Kouri Harness necesita una credencial para continuar.',
     secretPlaceholder: 'valor secreto',
     vaultUnlockSendFailed: 'No se pudo enviar la contraseña maestra',
     vaultUnlockTitle: (name: string) => `Desbloquear ${name}`,
@@ -5981,7 +6191,7 @@ export const esOverrides = {
     vaultSaveSendFailed: 'No se pudo guardar el acceso',
     vaultSaveTitle: (site: string) => `¿Guardar tu acceso a ${site}?`,
     vaultSaveDesc: (origin: string) =>
-      `Hermes llegó a una página de inicio de sesión en ${origin} y no tiene un acceso para ella. Introdúcelo una vez aquí; se cifra en este equipo y se rellena en la página sin que el modelo vea nunca la contraseña.`,
+      `Kouri Harness llegó a una página de inicio de sesión en ${origin} y no tiene un acceso para ella. Introdúcelo una vez aquí; se cifra en este equipo y se rellena en la página sin que el modelo vea nunca la contraseña.`,
     vaultSaveIdentifierLabel: 'Correo electrónico o nombre de usuario',
     vaultSaveIdentifierPlaceholder: 'tu@ejemplo.com',
     vaultSavePasswordPlaceholder: 'Contraseña',
@@ -5991,10 +6201,10 @@ export const esOverrides = {
     vaultCodeSendFailed: 'No se pudo enviar el código',
     vaultCodeTitle: (site: string) => `Código de verificación de ${site}`,
     vaultCodeDesc: (site: string) =>
-      `${site} pide un código de un solo uso (SMS, correo o app de autenticación). Introdúcelo aquí y Hermes lo escribe en la página; el modelo nunca lo ve.`,
+      `${site} pide un código de un solo uso (SMS, correo o app de autenticación). Introdúcelo aquí y Kouri Harness lo escribe en la página; el modelo nunca lo ve.`,
     vaultCodeLabel: 'Código',
     vaultCodeFootnote:
-      'Consejo: guarda la clave del autenticador con este acceso en Configuración → Contraseñas e inicios de sesión y Hermes introducirá los códigos por ti.',
+      'Consejo: guarda la clave del autenticador con este acceso en Configuración → Contraseñas e inicios de sesión y Kouri Harness introducirá los códigos por ti.',
     vaultCodeSkip: 'Omitir',
     vaultCodeConfirm: 'Introducir código'
   },
@@ -6029,7 +6239,7 @@ export const esOverrides = {
     sttCheckFailed: 'No se pudo comprobar si voz a texto está activado para este agente. Inténtalo de nuevo.',
     stopFailed: 'No se pudo detener',
     stopRetry: 'Reintentar',
-    stopHoldNotStored: 'Detenido, pero no se pudo guardar la pausa de la cola: reiniciar Hermes ejecutaría los mensajes en cola.',
+    stopHoldNotStored: 'Detenido, pero no se pudo guardar la pausa de la cola: reiniciar Kouri Harness ejecutaría los mensajes en cola.',
     regenerateFailed: 'No se pudo regenerar',
     editFailed: 'No se pudo editar',
     editTurnUnavailable: 'Este turno ya no está en el historial del servidor (puede haber sido comprimido).',
@@ -6081,8 +6291,8 @@ export const esOverrides = {
     sessionExportFailed: 'No se pudo exportar la sesión',
     imageSaved: 'Imagen guardada',
     downloadStarted: 'Descarga iniciada',
-    restartToUseSaveImage: 'Reinicia Hermes Desktop para usar Guardar imagen.',
-    restartToSaveImages: 'Reinicia Hermes Desktop para guardar imágenes',
+    restartToUseSaveImage: 'Reinicia Kouri Harness Desktop para usar Guardar imagen.',
+    restartToSaveImages: 'Reinicia Kouri Harness Desktop para guardar imágenes',
     imageDownloadFailed: 'Falló la descarga de imagen',
     openImage: 'Abrir imagen',
     downloadImage: 'Descargar imagen',
@@ -6108,7 +6318,7 @@ export const esOverrides = {
       systemNote: platform => `↻ Transferido a ${platform}; puedes reanudar aquí cuando quieras.`,
       failed: error => `La transferencia falló: ${error}`,
       timedOut:
-        'Hermes no pudo llegar a tu conexión de mensajería. Iníciala desde Configuración → Mensajería y vuelve a intentar el traspaso.',
+        'Kouri Harness no pudo llegar a tu conexión de mensajería. Iníciala desde Configuración → Mensajería y vuelve a intentar el traspaso.',
       startMessaging: 'Iniciar mensajería'
     }
   },
@@ -6121,14 +6331,14 @@ export const esOverrides = {
       },
       skills: {
         title: 'Enséñale una vez',
-        text: 'Las skills son carpetas de instrucciones que Hermes carga cuando el trabajo las necesita.'
+        text: 'Las skills son carpetas de instrucciones que Kouri Harness carga cuando el trabajo las necesita.'
       },
       messaging: {
-        title: 'Hermes lejos de tu escritorio',
+        title: 'Kouri Harness lejos de tu escritorio',
         text: 'Conecta Telegram, Discord, Slack y más: el mismo agente, la misma memoria.'
       },
       artifacts: {
-        title: 'Todo lo que ha creado Hermes',
+        title: 'Todo lo que ha creado Kouri Harness',
         text: 'Imágenes, archivos y enlaces de cada sesión, indexados en un solo lugar.'
       },
       cron: {
@@ -6141,7 +6351,7 @@ export const esOverrides = {
       },
       profiles: {
         title: 'Los perfiles son independientes',
-        text: 'Cada uno es su propio Hermes: sus propias claves, su propia memoria, sus propias sesiones.'
+        text: 'Cada uno es su propio Kouri Harness: sus propias claves, su propia memoria, sus propias sesiones.'
       },
       'composer-mentions': {
         title: 'Adjunta y ordena',

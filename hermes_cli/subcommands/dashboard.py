@@ -18,10 +18,10 @@ from typing import Callable
 #: starts for itself) and in --help. The one place to change their wording; the docs and the dashboard's banner
 #: say the same.
 DASHBOARD_DEPRECATION = (
-    "`hermes dashboard` is deprecated: the gateway's Webapp (`hermes webapp`) and Hermes Desktop replace it. "
+    "`hermes dashboard` is deprecated: the gateway's Webapp (`hermes webapp`) and Kouri Harness Desktop replace it. "
     "See what a move would do with `hermes gateway migrate --backends`.")
 SERVE_DEPRECATION = (
-    "`hermes serve` is deprecated as a way to host chats: the gateway is the supported backend for Hermes "
+    "`hermes serve` is deprecated as a way to host chats: the gateway is the supported backend for Kouri Harness "
     "Desktop, the Webapp and the mobile apps.")
 
 
@@ -62,9 +62,9 @@ def _add_server_runtime_args(parser) -> None:
     # manager / PID file: they scan the process table for `hermes dashboard|serve`
     # cmdlines and SIGTERM them — the same path `hermes update` uses.
     parser.add_argument(
-        "--stop", action="store_true", help="Stop all running Hermes web server processes and exit")
+        "--stop", action="store_true", help="Stop all running Kouri Harness web server processes and exit")
     parser.add_argument(
-        "--status", action="store_true", help="List running Hermes web server processes and exit")
+        "--status", action="store_true", help="List running Kouri Harness web server processes and exit")
 
 
 def _configure_serve_parser(parser, *, cmd_dashboard: Callable) -> None:
@@ -87,7 +87,7 @@ def build_serve_parser(
     """Build the standalone parser used by the lean ``serve`` dispatch path."""
     parser = argparse.ArgumentParser(
         prog="hermes serve",
-        description="Run the Hermes backend server - the JSON-RPC/WebSocket gateway the "
+        description="Run the Kouri Harness backend server - the JSON-RPC/WebSocket gateway the "
             "desktop app and remote clients connect to. Headless: it never opens "
             "a browser UI.",
         epilog=SERVE_DEPRECATION, add_help=add_help, exit_on_error=exit_on_error)
@@ -107,7 +107,7 @@ def build_dashboard_parser(
     """Attach ``dashboard`` (browser UI) and ``serve`` (headless backend the desktop spawns)."""
     dashboard_parser = subparsers.add_parser(
         "dashboard", help="Start the web UI dashboard (deprecated)",
-        description="Launch the Hermes Agent web dashboard for managing config, API keys, and sessions",
+        description="Launch the Kouri Harness web dashboard for managing config, API keys, and sessions",
         epilog=DASHBOARD_DEPRECATION,
     )
     _add_server_runtime_args(dashboard_parser)
@@ -127,8 +127,8 @@ def build_dashboard_parser(
     # surfaces that merely share this server.
     serve_parser = subparsers.add_parser(
         "serve",
-        help="Start the Hermes backend server (headless; powers the desktop app and remote backends)",
-        description="Run the Hermes backend server — the JSON-RPC/WebSocket gateway the "
+        help="Start the Kouri Harness backend server (headless; powers the desktop app and remote backends)",
+        description="Run the Kouri Harness backend server — the JSON-RPC/WebSocket gateway the "
             "desktop app and remote clients connect to. Headless: it never opens "
             "a browser UI.",
         epilog=SERVE_DEPRECATION)

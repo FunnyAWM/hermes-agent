@@ -34,6 +34,7 @@ import { CatalogSkeleton } from './catalog/catalog-skeleton'
 import { ConnectorsTab } from './connectors/connectors-tab'
 import { type ConnectionsCopy, useConnectionsCopy } from './connectors/redesign/connections-copy'
 import { useCapabilitiesPageCopy } from './page-copy'
+import { LinkTab } from './link/link-tab'
 import { PluginsTab } from './plugins/plugins-tab'
 import {
   type CapabilityScope,
@@ -52,12 +53,12 @@ import { CapabilitySearch } from './ui/capability-search'
 
 // Skills Hub browsing lives inside the Skills tab. Legacy `?tab=hub` links resolve to
 // 'skills' through the tab aliases below, while a bare page opens on Plugins.
-const CAPABILITY_MODES = ['plugins', 'skills', 'connectors', 'toolsets'] as const
+const CAPABILITY_MODES = ['plugins', 'skills', 'connectors', 'toolsets', 'link'] as const
 
 // The redesign splits today's Capabilities page in two: Connections owns apps and messaging,
 // Capabilities owns plugins and skills. Both keep classic's tab ids, so old deep links resolve.
 const CONNECTIONS_MODES = ['connectors', 'messaging'] as const
-const CAPABILITIES_MODES = ['plugins', 'skills'] as const
+const CAPABILITIES_MODES = ['plugins', 'skills', 'link'] as const
 /** Old Hub links named the Skills tab; a bare `?tab=` value is not in `values`, so map it here. */
 const CAPABILITY_TAB_ALIASES = { hub: 'skills' } as const
 
@@ -277,7 +278,15 @@ export function CapabilitiesView({
           query={query}
           toolsets={toolsets ?? []}
         />
-      )
+      ),
+    // KouriChat Link device-chain sync for the scoped profile.
+    link: () => (
+      <div className="capabilities-scroll">
+        <div className="capabilities-page">
+          <LinkTab key={`link-${scope.key}`} profile={scope.profile} />
+        </div>
+      </div>
+    )
   } satisfies Record<CapabilityMode, () => React.ReactNode>
 
   // The redesigned inventory names Connectors "Connections"; its own page owns the title, and a
@@ -714,7 +723,8 @@ function capabilityTabs(
     plugins: { label: t.skills.tabPlugins },
     connectors: { label: connectorsLabel ?? t.connectorsPage.title },
     messaging: { label: t.sidebar.nav.messaging },
-    toolsets: { label: t.skills.tabToolsets, meta: toolsets ? visibleToolsetCount(toolsets) : null }
+    toolsets: { label: t.skills.tabToolsets, meta: toolsets ? visibleToolsetCount(toolsets) : null },
+    link: { label: t.skills.tabLink }
   }
   return modes.map(id => ({ id, ...tabs[id] }))
 }

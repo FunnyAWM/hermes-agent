@@ -118,7 +118,7 @@ describe('formatFullChangelogText', () => {
   it('formats conventional commit lines', () => {
     const result = formatFullChangelogText([{ sha: 'abc', summary: 'feat: add login', author: 'Alice' }], 3, 'main')
 
-    expect(result).toContain('=== Hermes Update Changelog ===')
+    expect(result).toContain('=== Kouri Harness Update Changelog ===')
     expect(result).toContain('Behind by 3 commits on branch main')
     expect(result).toContain('feat: add login — Alice')
   })

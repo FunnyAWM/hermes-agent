@@ -71,7 +71,7 @@ def _operator_home() -> str:
 
 
 def _minimal_env(home: Path, hermes_home: Path, token: str, extra: dict[str, str] | None) -> dict[str, str]:
-    """A clean child env: nothing Hermes-, provider- or credential-shaped leaks in from the test runner."""
+    """A clean child env: nothing Kouri Harness-, provider- or credential-shaped leaks in from the test runner."""
     env = hermes_child_env(("PATH", "LANG", "LC_ALL", "TERM", "SYSTEMROOT"))
     tmpdir = home.parent / "tmp"
     tmpdir.mkdir(parents=True, exist_ok=True)
@@ -107,7 +107,7 @@ class Backend:
     def start(self, *, timeout: float = 90.0) -> Backend:
         operator_root = (Path(_operator_home()) / ".hermes").resolve()
         assert operator_root not in (self.hermes_home.resolve(), *self.hermes_home.resolve().parents), (
-            f"sandbox {self.hermes_home} sits inside the operator's Hermes home {operator_root}")
+            f"sandbox {self.hermes_home} sits inside the operator's Kouri Harness home {operator_root}")
         self.llm.start()
         # These suites drive serve's own session path (its events, leases, reaper and approvals). Under the
         # default (``dashboard.sessions: gateway``) a standalone serve hands ``/api/ws`` to the home's gateway.

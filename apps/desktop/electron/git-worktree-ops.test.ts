@@ -289,7 +289,7 @@ test('addWorktree: base origin/main does not set up upstream tracking', async ()
       '-c',
       'user.email=hermes@localhost',
       '-c',
-      'user.name=Hermes',
+      'user.name=Kouri Harness',
       'commit',
       '--allow-empty',
       '-m',
@@ -328,7 +328,7 @@ test('addWorktree: base origin/main does not set up upstream tracking', async ()
 // installers made: remote.origin.fetch maps only the tag, so no branch has a
 // tracking ref. The remote has `main` and `feature` one commit past the tag.
 // Returns both paths and the tip. The caller must remove them.
-const IDENT = ['-c', 'user.email=hermes@localhost', '-c', 'user.name=Hermes']
+const IDENT = ['-c', 'user.email=hermes@localhost', '-c', 'user.name=Kouri Harness']
 
 function seedNarrowClone(label) {
   const remoteDir = fs.mkdtempSync(path.join(os.tmpdir(), `hermes-${label}-remote-`))
@@ -496,7 +496,16 @@ function seedRemoteAndClone(label, branches) {
       .trim()
 
   execFileSync('git', ['init', '-b', 'main', remoteDir])
-  remoteGit('-c', 'user.email=hermes@localhost', '-c', 'user.name=Hermes', 'commit', '--allow-empty', '-m', 'root')
+  remoteGit(
+    '-c',
+    'user.email=hermes@localhost',
+    '-c',
+    'user.name=Kouri Harness',
+    'commit',
+    '--allow-empty',
+    '-m',
+    'root'
+  )
 
   for (const branch of branches) {
     remoteGit('branch', branch)

@@ -181,7 +181,7 @@ class UnscopedSecretError(RuntimeError):
             secret_name, developer_detail = "", secret_name
         what = f"this profile's {secret_name}" if secret_name else "this profile's API key"
         super().__init__(
-            f"Hermes could not read {what} (an internal profile-scoping bug on the multiplexed "
+            f"Kouri Harness could not read {what} (an internal profile-scoping bug on the multiplexed "
             "gateway, not your configuration). Run `hermes gateway restart`; if it keeps happening, "
             "report it with `hermes debug share`."
         )
@@ -292,7 +292,7 @@ def get_secret_str(name: str, default: str = "") -> str:
 
 
 def _parse_env_value(raw_value: str) -> str:
-    """Parse the small .env value subset Hermes writes itself (bare, 'single', or "double" with
+    """Parse the small .env value subset Kouri Harness writes itself (bare, 'single', or "double" with
     ``\\"`` / ``\\\\`` escapes)."""
     value = raw_value.strip()
     if len(value) >= 2 and value[0] == value[-1] == '"':

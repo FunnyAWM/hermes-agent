@@ -15,7 +15,7 @@ import { installUserTheme } from './user-themes'
 beforeEach(() => $shellChoice.set(false))
 afterEach(() => $shellChoice.set(null))
 
-// The live-authoring loop: Hermes writes/edits one skin file and every surface
+// The live-authoring loop: Kouri Harness writes/edits one skin file and every surface
 // repaints. An in-place edit keeps the NAME — only the palette moves.
 const bloomberg = (foreground: string) => ({
   name: 'bloomberg',

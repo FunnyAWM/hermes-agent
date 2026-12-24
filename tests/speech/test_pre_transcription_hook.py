@@ -35,7 +35,7 @@ import hermes_cli.plugins as plugins_mod
 from speech.transcription import transcriber as transcription_tools
 
 
-PROMPT = "Hermes, Teknium, Nous Research, kanban"
+PROMPT = "Kouri Harness, Teknium, Nous Research, kanban"
 
 
 # ---------------------------------------------------------------------------

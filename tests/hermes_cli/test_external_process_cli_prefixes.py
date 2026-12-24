@@ -1,6 +1,6 @@
 """``claude setup-token`` runs a Claude Code CLI found outside PATH.
 
-A backend started by a macOS LaunchAgent or spawned by Hermes Desktop inherits a bare PATH that
+A backend started by a macOS LaunchAgent or spawned by Kouri Harness Desktop inherits a bare PATH that
 carries none of Claude Code's install prefixes (``~/.local/bin``, ``~/.claude/local``, ...).
 Reported against hermes-plugin-claude-subscription-directsdk#32. The external-process provider
 half is in ``test_external_process_auth_status.py``.

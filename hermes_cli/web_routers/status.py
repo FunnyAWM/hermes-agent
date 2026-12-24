@@ -100,7 +100,7 @@ def _fresh_count(db_path: Path) -> int | None:
 
 def _count_status_active_sessions() -> int:
     """Best-effort status garnish. Opens read-only (via the shared stale-schema heal) so
-    /api/status never routinely writes to state.db while another Hermes process uses it."""
+    /api/status never routinely writes to state.db while another Kouri Harness process uses it."""
     from persistence.conversation.sessions import SessionQuery, SessionWindow
 
     # The heal helper bootstraps a missing store; this garnish must not — on a fresh install

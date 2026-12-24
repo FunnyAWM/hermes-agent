@@ -65,9 +65,9 @@ _TYPING_CHARS = string.digits + string.ascii_letters + "-_.:/ "
 def _agent_name() -> str:
     try:
         from hermes_cli.skin_engine import get_active_skin
-        return get_active_skin().get_branding("agent_name", "Hermes")
+        return get_active_skin().get_branding("agent_name", "Kouri Harness")
     except Exception:
-        return "Hermes"
+        return "Kouri Harness"
 
 
 def _tn(key: str, count: int, **kwargs) -> str:
@@ -1065,7 +1065,7 @@ class CLITuiMixin:
         import signal as _sig
         from prompt_toolkit.application import run_in_terminal
         from hermes_cli.skin_engine import get_active_skin
-        agent_name = get_active_skin().get_branding("agent_name", "Hermes Agent")
+        agent_name = get_active_skin().get_branding("agent_name", "Kouri Harness")
         msg = "\n" + t("cli.tui.suspended", agent_name=agent_name)
 
         def _suspend():

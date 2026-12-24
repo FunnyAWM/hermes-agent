@@ -11,6 +11,8 @@ import { DesktopOnboardingOverlay } from '.'
 // The boot due check has run and no first-run onboarding is open.
 markOnboardingDecided()
 
+const HEADER = "Let's get you setup with Kouri Harness"
+
 // Never answers: the readiness effect stays in flight, so each case is observed
 // on exactly the state it set up instead of racing a round to completion.
 const pendingGateway = (() => new Promise(() => {})) as OnboardingContext['requestGateway']
@@ -44,6 +46,16 @@ afterEach(() => {
 })
 
 describe('DesktopOnboardingOverlay first-run skip gate', () => {
+  it('boots straight into the app when a first run is unconfigured', () => {
+    // No auto-opening setup page on launch: the main window goes to the chat,
+    // and setup stays reachable through Settings and the credential wall.
+    $desktopOnboarding.set(skippedState({ firstRunSkipped: false }))
+
+    render(<DesktopOnboardingOverlay enabled profile="default" requestGateway={pendingGateway} />)
+
+    expect(screen.queryByText(HEADER)).toBeNull()
+  })
+
   it('stays out of the way for a user who chose "I\'ll choose a provider later"', () => {
     $desktopOnboarding.set(skippedState())
 

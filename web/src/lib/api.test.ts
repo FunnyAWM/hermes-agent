@@ -20,7 +20,7 @@ vi.mock("./dashboard-auth-reload", () => ({
   clearDashboardTokenReloadAttempt: reloadMocks.clearDashboardTokenReloadAttempt,
 }));
 
-const SESSION_HEADER = "X-Hermes-Session-Token";
+const SESSION_HEADER = "X-Kouri Harness-Session-Token";
 
 beforeEach(() => {
   reloadMocks.attemptDashboardTokenReloadOnce.mockReset();
@@ -331,8 +331,8 @@ describe("session token stays on the dashboard origin", () => {
     const fetchMock = jsonFetchMock();
     vi.stubGlobal("fetch", fetchMock);
 
-    await expect(authedFetch(url)).rejects.toThrow(/Refusing to send the Hermes session/);
-    await expect(fetchJSON(url)).rejects.toThrow(/Refusing to send the Hermes session/);
+    await expect(authedFetch(url)).rejects.toThrow(/Refusing to send the Kouri Harness session/);
+    await expect(fetchJSON(url)).rejects.toThrow(/Refusing to send the Kouri Harness session/);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

@@ -35,6 +35,7 @@ import {
   InboxView,
   MessagingView
 } from '../page-views'
+import { MemoryView } from '../memory'
 import { PortalStatusBarItems, PortalSystemStatus } from '../redesign/portal-status-bar'
 import { TerminalPaneChrome } from '../right-sidebar/terminal/chrome'
 import {
@@ -322,6 +323,7 @@ export const ChatRoutesSurface = memo(function ChatRoutesSurface({ actions }: { 
         path="artifacts"
       />
       <Route element={page(<InboxView />, 'page')} path="inbox" />
+      <Route element={page(<MemoryView />, 'page')} path="memory" />
       <Route element={page(<DesignSystemView />, 'page')} path="design-system" />
       <Route element={null} path="agents" />
       <Route element={null} path="command-center" />

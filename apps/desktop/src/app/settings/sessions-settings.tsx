@@ -1,7 +1,7 @@
 import { useStore } from '@nanostores/react'
 import { useCallback, useEffect, useId, useState } from 'react'
 
-import { restoreListedSession } from '@/app/session/hooks/use-session-actions/utils'
+import { dropListedSession, restoreListedSession } from '@/app/session/hooks/use-session-actions/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -16,17 +16,29 @@ import { hostHas } from '@/lib/host-capabilities'
 import { Archive, ArchiveOff, FolderOpen, Loader2, Trash2 } from '@/lib/icons'
 import { purgeInFlightTurnJournals } from '@/lib/inflight-turn-journal'
 import { formatCombo } from '@/lib/keybinds/combo'
+import { invalidateSessionListQueries } from '@/lib/query-client'
 import { forgetArchivedSession } from '@/store/archive-undo'
 import { confirm } from '@/store/confirm'
 import { bindingsFor } from '@/store/keybinds'
 import { notify, notifyError } from '@/store/notifications'
-import { $connection, applyConfiguredDefaultProjectDir, ensureDefaultWorkspaceCwd } from '@/store/session'
-import { untombstoneSessions } from '@/store/session-removal'
+import {
+  $connection,
+  applyConfiguredDefaultProjectDir,
+  ensureDefaultWorkspaceCwd,
+  sessionMatchesStoredId
+} from '@/store/session'
+import {
+  beginSessionMutation,
+  endSessionMutation,
+  tombstoneSessions,
+  untombstoneSessions
+} from '@/store/session-removal'
 import { sessionOwnerRouteFromRow } from '@/store/session-request-router'
+import { broadcastSessionsChanged, onSessionsChanged } from '@/store/session-sync'
 import { forgetSessionUnread } from '@/store/session-unread'
 import { usePortalShell } from '@/store/shell-variant'
-import { listEveryArchivedSession } from '@/store/sidebar-archive'
-import type { SessionInfo } from '@/types/hermes'
+import { $archivedSessions, listEveryArchivedSession } from '@/store/sidebar-archive'
+import type { HermesConfigRecord, SessionInfo } from '@/types/hermes'
 
 import { AUTO_ARCHIVE_PERIODS, useAutoArchiveConfig } from './auto-archive'
 import { EmptyState, ListRow, SectionHeading, SettingsContent, SettingsSkeleton, ToggleRow } from './primitives'
@@ -101,7 +113,17 @@ function useArchivedSessions(wanted: boolean, failedLoad: string) {
     }
   }, [failedLoad, loaded, requested])
 
-  return { loaded, sessions, setLocalSessions }
+  const reload = useCallback(() => {
+    if (!requested) {
+      return
+    }
+
+    listEveryArchivedSession()
+      .then(setLocalSessions)
+      .catch(err => notifyError(err, failedLoad))
+  }, [failedLoad, requested])
+
+  return { loaded, reload, sessions, setLocalSessions }
 }
 
 function ArchivedSessionsSettings({ includeDefaultDirectory }: { includeDefaultDirectory: boolean }) {
@@ -116,8 +138,12 @@ function ArchivedSessionsSettings({ includeDefaultDirectory }: { includeDefaultD
   // opens, so it reads every profile's archive only then: a deep archive is thousands of rows the
   // closed page never shows. Classic counts the archive in its fold's heading, so it reads on mount.
   const wantsList = archiveOpen || !redesign
-  const { loaded, sessions, setLocalSessions } = useArchivedSessions(wantsList, s.failedLoad)
+  const { loaded, reload, sessions, setLocalSessions } = useArchivedSessions(wantsList, s.failedLoad)
   const loading = wantsList && !loaded
+
+  // Another window archiving/restoring/deleting a chat leaves this page's
+  // local list stale. Reload silently so the rows settle without the skeleton.
+  useEffect(() => onSessionsChanged(reload), [reload])
 
   const unarchive = useCallback(
     async (session: SessionInfo) => {
@@ -130,8 +156,11 @@ function ArchivedSessionsSettings({ includeDefaultDirectory }: { includeDefaultD
         setLocalSessions(prev => prev.filter(s => archivedSessionKey(s) !== rowKey))
         // Surface it again in the sidebar without waiting for a full refresh, and
         // lift any optimistic eviction so the grouped tree shows it again too.
-        untombstoneSessions([session.id, session._lineage_root_id], session)
+untombstoneSessions([session.id, session._lineage_root_id], session)
+        $archivedSessions.set($archivedSessions.get().filter(row => !sessionMatchesStoredId(row, session.id)))
         restoreListedSession({ ...session, archived: false })
+        invalidateSessionListQueries()
+        broadcastSessionsChanged({ released: [session.id, session._lineage_root_id] })
         triggerHaptic('selection')
         notify({ durationMs: 2_000, kind: 'success', message: s.restored })
       } catch (err) {
@@ -158,6 +187,12 @@ function ArchivedSessionsSettings({ includeDefaultDirectory }: { includeDefaultD
       const rowKey = archivedSessionKey(session)
       setBusyKey(rowKey)
 
+      const removedIds = [session.id, session._lineage_root_id]
+      // Tombstone before the RPC: an in-flight sidebar/tree refresh can still
+      // carry the row, and this page is not the only surface listing it.
+      tombstoneSessions(removedIds)
+      beginSessionMutation(removedIds)
+
       try {
         await deleteSession(session.id, sessionOwnerRouteFromRow(session) ?? session.profile)
         forgetArchivedSession(session.id, session)
@@ -170,11 +205,23 @@ function ArchivedSessionsSettings({ includeDefaultDirectory }: { includeDefaultD
         // stored tip and the durable lineage root — the journal keys on the
         // stored id and the row may carry either.
         purgeInFlightTurnJournals([session.id, session._lineage_root_id])
+        // Evict from every shared list, not just this page's local state: the
+        // sidebar's archived view reads $archivedSessions, and a stale refresh
+        // could otherwise re-list the row. Other windows and the cached
+        // server pages (the /resume picker, the command palette) get the push.
+        dropListedSession(session.id)
+        $archivedSessions.set($archivedSessions.get().filter(row => !sessionMatchesStoredId(row, session.id)))
         setLocalSessions(prev => prev.filter(s => archivedSessionKey(s) !== rowKey))
+        invalidateSessionListQueries()
+        // The ids ride along: the receiver tombstones them, so its pinned /
+        // selected keep set cannot re-admit the deleted row on the next pull.
+        broadcastSessionsChanged({ removed: removedIds })
         triggerHaptic('warning')
       } catch (err) {
+        untombstoneSessions(removedIds)
         notifyError(err, s.deleteFailed)
       } finally {
+        endSessionMutation(removedIds)
         setBusyKey(null)
       }
     },
@@ -407,7 +454,7 @@ function AutoArchivePeriodRow() {
 
 // Lets the user pin the default cwd for new sessions. Without this, packaged
 // builds on Windows used to spawn sessions in the install dir (`win-unpacked`
-// / Program Files), which buried any files Hermes wrote there.
+// / Program Files), which buried any files Kouri Harness wrote there.
 function DefaultProjectDirSetting({ compact = false }: { compact?: boolean } = {}) {
   const { t } = useI18n()
   const s = t.settings.sessions

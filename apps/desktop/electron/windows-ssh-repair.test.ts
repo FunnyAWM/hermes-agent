@@ -30,7 +30,7 @@ test('platform and marker scripts survive outer-shell parsing as one compressed 
     return calls.length === 1 ? JSON.stringify(runtime) : 'CLEAR'
   } }
 
-  await probeWindowsRemote(ssh, 'C:\\用户\\Hermes\\hermes.exe')
+  await probeWindowsRemote(ssh, 'C:\\用户\\Kouri Harness\\hermes.exe')
   await assertWindowsRemoteInstallUpdateClear(ssh, runtime.hermesHome, runtime.python)
 
   for (const { command, options } of calls) {

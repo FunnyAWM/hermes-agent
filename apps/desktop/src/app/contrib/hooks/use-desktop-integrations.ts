@@ -9,6 +9,7 @@ import { openConnectionDoneLink } from '@/components/assistant-ui/connector-tool
 import { sessionWindowKey } from '@/lib/browser-window'
 import { resolveDeepLinkAction } from '@/lib/deeplink-routes'
 import { pathFromHermesDeepLink, resolveHermesOpenPath } from '@/lib/hermes-open-target'
+import { invalidateSessionListQueries } from '@/lib/query-client'
 import { storedSessionIdForNotification } from '@/lib/session-ids'
 import { recordAction } from '@/store/desktop-metrics'
 import { $fleetRoster } from '@/store/fleet-roster'
@@ -352,7 +353,7 @@ export function useDesktopIntegrations({
     // notifies on transitions into needs-auth/error with a Sign in action.
     startMcpHealthChecker()
     // The native "Check for Updates…" menu item lives in the app menu next to
-    // "About Hermes" — it is the OS-standard affordance for updating THIS app,
+    // "About Kouri Harness" — it is the OS-standard affordance for updating THIS app,
     // so it always opens the client overlay. Inheriting the connection-mode
     // default pointed a Mac at its remote Linux backend and left the app itself
     // silently stale (#70266).
@@ -627,13 +628,21 @@ export function useDesktopIntegrations({
     return () => unsubscribe?.()
   }, [])
 
-  // Another window mutated the shared session list -> re-pull the sidebar.
+  // Another window mutated the shared session list -> re-pull the sidebar and
+  // drop the cached server pages (the /resume picker, the command palette).
+  // Even a secondary/browser window subscribes: it holds no sidebar to refresh,
+  // but the bus is also where the sender's removal tombstones land, and those
+  // must be applied in every renderer that can list sessions.
   useEffect(() => {
-    if (isSecondaryWindow() || isBrowserWindow()) {
-      return
-    }
+    const rendersSidebar = !isSecondaryWindow() && !isBrowserWindow()
 
-    return onSessionsChanged(() => void refreshSessions())
+    return onSessionsChanged(() => {
+      invalidateSessionListQueries()
+
+      if (rendersSidebar) {
+        void refreshSessions()
+      }
+    })
   }, [refreshSessions])
 
   useSecondaryGatewaySessionRefresh(refreshSessions)

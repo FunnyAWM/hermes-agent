@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { BUILTIN_THEME_LIST, DEFAULT_TYPOGRAPHY, nousTheme } from './presets'
+import { BUILTIN_THEME_LIST, BUILTIN_THEMES, DEFAULT_TYPOGRAPHY, nousTheme } from './presets'
 
 // #40364: none of the UI text/mono fonts carry emoji glyphs, so every font
 // stack must end with a color-emoji fallback or emoji render as tofu on
@@ -91,4 +91,17 @@ describe('theme typography Thai script fallback (HADESK-266)', () => {
       expect(idx, `${face} must precede the generic families in ${label}`).toBeLessThan(genericIdx)
     }
   })
+})
+
+// T-11: a default-config desktop must not fetch remote stylesheets. The theme
+// loader injects `typography.fontUrl` as a <link>, so any built-in theme that
+// carries one makes the app reach fonts.googleapis.com on first paint.
+it('no built-in theme declares a remote font stylesheet', () => {
+  const offenders = Object.values(BUILTIN_THEMES).flatMap((theme) => {
+    const url = theme.typography?.fontUrl
+
+    return url && /^https?:\/\//i.test(url) ? [`${theme.name} -> ${url}`] : []
+  })
+
+  expect(offenders).toEqual([])
 })

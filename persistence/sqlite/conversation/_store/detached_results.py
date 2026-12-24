@@ -19,25 +19,35 @@ from session_rules.turns import stamp_message_uid
 _SESSION_MATCH_SQL = "SELECT m.id FROM messages m INDEXED BY idx_messages_session_id WHERE m.session_id = ? AND ("
 _PARENT_SQL = "SELECT parent_session_id FROM sessions WHERE id = ?"
 _END_REASON_SQL = "SELECT end_reason FROM sessions WHERE id = ?"
+_ROUTE_SEEDS = "SELECT ?1 UNION SELECT id FROM sessions WHERE session_key=(SELECT session_key FROM sessions WHERE id=?1)"
 
 
-def _compression_lineage(conn, session_id: str | None) -> Iterator[str]:
-    """Yield the session, then each ancestor it was compressed out of, nearest first (once each)."""
+def _compression_lineage(conn, session_id: str | None, *, seeds_route: bool = False) -> Iterator[str]:
+    """Yield the session, then each ancestor it was compressed out of, nearest first (once each). With
+    ``seeds_route`` the session's same-session_key siblings seed the walk too (one logical delivery)."""
+    pending = [session_id]
+    if seeds_route and session_id is not None:
+        pending.extend(row[0] for row in conn.execute(_ROUTE_SEEDS, (session_id,)).fetchall())
     seen = set()
-    while session_id is not None and session_id not in seen:
-        yield session_id
-        seen.add(session_id)
-        parent = conn.execute(_PARENT_SQL, (session_id,)).fetchone()
+    while pending:
+        current = pending.pop(0)
+        if current is None or current in seen:
+            continue
+        yield current
+        seen.add(current)
+        parent = conn.execute(_PARENT_SQL, (current,)).fetchone()
         parent_id = parent[0] if parent else None
         ended = conn.execute(_END_REASON_SQL, (parent_id,)).fetchone() if parent_id is not None else None
-        session_id = parent_id if ended and ended[0] == 'compression' else None
+        if ended and ended[0] == 'compression':
+            pending.append(parent_id)
 
 
 def _first_lineage_match(conn, session_id: str, match_sql: str, params: tuple, *, newer_than: int = 0,
-                         read: frozenset[str] = frozenset(), walked: list[str] | None = None):
+                         read: frozenset[str] = frozenset(), walked: list[str] | None = None,
+                         seeds_route: bool = False):
     """The first row ``match_sql`` (a condition on ``m``) finds walking up the lineage, or None. In a session
     listed in ``read`` only rows with an id above ``newer_than`` are checked; ``walked`` collects the visit."""
-    for lineage_id in _compression_lineage(conn, session_id):
+    for lineage_id in _compression_lineage(conn, session_id, seeds_route=seeds_route):
         if walked is not None:
             walked.append(lineage_id)
         floor = newer_than if lineage_id in read else 0
@@ -49,7 +59,8 @@ def _first_lineage_match(conn, session_id: str, match_sql: str, params: tuple, *
     return None
 
 
-def _precheck_lineage(holder: StoreHolder, session_id: str, match_sql: str, params: tuple):
+def _precheck_lineage(holder: StoreHolder, session_id: str, match_sql: str, params: tuple, *,
+                      seeds_route: bool = False):
     """Walk the lineage on a reader before the writer is taken: (copy id or None, id horizon, sessions read).
 
     A miss reads every row of every lineage session, so it must not run under the writer mutex (#157132). The
@@ -64,7 +75,7 @@ def _precheck_lineage(holder: StoreHolder, session_id: str, match_sql: str, para
         if conn is None:
             return None, 0, frozenset()
         horizon = conn.execute("SELECT coalesce(max(id), 0) FROM messages").fetchone()[0]
-        row = _first_lineage_match(conn, session_id, match_sql, params, walked=walked)
+        row = _first_lineage_match(conn, session_id, match_sql, params, walked=walked, seeds_route=seeds_route)
     return (None if row is None else row[0]), horizon, frozenset(walked)
 
 
@@ -90,22 +101,33 @@ def append_completion_note(holder: StoreHolder, session_id: str, admission_id: s
         "json_extract(m.display_metadata, '$.completion_admission') = ?", (admission_id,))
 
 
-def _append_detached_result(holder: StoreHolder, session_id: str, content: str, display_kind: str, metadata: dict[str, Any],
-                            match_sql: str, params: tuple) -> int:
+def append_delivery_report(holder: StoreHolder, session_id: str, delivery_id: str, content: str) -> int:
+    """One visible assistant message for the complete logical delivery, irrespective of transport fragments."""
+    if not delivery_id:
+        raise ValueError("A delivery report needs a stable identifier")
+    return _append_detached_result(holder, session_id, content, None, {"delivery_report_id": delivery_id},
+                                   "json_extract(m.display_metadata, '$.delivery_report_id') = ?", (delivery_id,),
+                                   role="assistant", seeds_route=True)
+
+
+def _append_detached_result(holder: StoreHolder, session_id: str, content: str, display_kind: str | None,
+                            metadata: dict[str, Any], match_sql: str, params: tuple, *, role: str = "user",
+                            seeds_route: bool = False) -> int:
     """Record a result that arrived between turns as a user row once, including replay after rotation: a row
     ``match_sql`` (a condition on ``m``) finds in the compression lineage is returned instead. The full lineage
     is read before the writer is taken; the writer transaction re-checks the rows committed since, then inserts,
     so independent gateway processes cannot duplicate it; a live turn refuses it."""
     from persistence.sqlite.conversation._store.messages_sql import _INSERT_MESSAGE_SQL
-    found, horizon, read = _precheck_lineage(holder, session_id, match_sql, params)
+    found, horizon, read = _precheck_lineage(holder, session_id, match_sql, params, seeds_route=seeds_route)
     if found is not None:
         return found
     msg = {"content": content, "display_kind": display_kind, "display_metadata": metadata}
     stamp_message_uid(msg)  # a fresh occurrence: mint its durable id
-    row = _message_row_params(holder, session_id, "user", msg, None, time.time(), keep_reasoning=True)
+    row = _message_row_params(holder, session_id, role, msg, None, time.time(), keep_reasoning=True)
 
     def _do(conn):
-        existing = _first_lineage_match(conn, session_id, match_sql, params, newer_than=horizon, read=read)
+        existing = _first_lineage_match(conn, session_id, match_sql, params, newer_than=horizon, read=read,
+                                        seeds_route=seeds_route)
         if existing is not None:
             return existing[0]
         _check_transcript_write_guards(holder, conn, session_id, None, reject_active_turn_lease=True)

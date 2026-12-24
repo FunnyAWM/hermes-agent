@@ -11,6 +11,8 @@ import { cn } from '@/lib/utils'
 import type { PluginSettingField, PluginSettingFieldType } from '@/store/agent-plugins'
 
 import { CONTROL_TEXT } from './constants'
+import { PluginCatalogSelect } from './plugin-catalog-select'
+import { isMessageSourcesField, PluginMessageSourcesSelect } from './plugin-message-sources-select'
 import { ListRow, Pill, SectionHeading } from './primitives'
 import { SettingsCard } from './settings-card'
 
@@ -280,14 +282,18 @@ export function collectChanges(fields: PluginSettingField[], draft: PluginSettin
 }
 
 export function PluginSettingsForm({
+  bundledPlugin,
   fields,
   idPrefix,
   disabled,
   intro,
   onSave,
+  scope,
   title
 }: {
+  bundledPlugin?: string
   fields: PluginSettingField[]
+  scope?: null | string
   idPrefix: string
   disabled: boolean
   /** Lead copy under the page heading (the plugin's description). */
@@ -374,16 +380,51 @@ export function PluginSettingsForm({
           const Control = FIELD_CONTROLS[field.type]
           const label = fieldLabel(field)
 
-          const control = (
-            <Control
-              disabled={disabled || saving}
-              field={field}
-              id={id}
-              onChange={raw => setDraft(current => ({ ...current, [field.key]: raw }))}
-              raw={draft[field.key] ?? ''}
-              secretSetHint={s.secretSet}
-            />
-          )
+          const sources = isMessageSourcesField(bundledPlugin, field)
+
+          const dependentModels = fields.filter(model => model.model_provider_key === field.key)
+          const isProvider = dependentModels.length > 0
+
+          const control =
+            sources ? (
+              <PluginMessageSourcesSelect
+                disabled={disabled || saving}
+                id={id}
+                label={label}
+                onChange={raw => setDraft(current => ({ ...current, [field.key]: raw }))}
+                raw={draft[field.key] ?? ''}
+                scope={scope}
+                write={field.key === 'write_message_sources'}
+              />
+            ) : isProvider || field.model_provider_key ? (
+              <PluginCatalogSelect
+                disabled={disabled || saving}
+                id={id}
+                isProvider={isProvider}
+                label={label}
+                onChange={value =>
+                  setDraft(current => ({
+                    ...current,
+                    ...(value !== current[field.key]
+                      ? Object.fromEntries(dependentModels.map(model => [model.key, '']))
+                      : {}),
+                    [field.key]: value
+                  }))
+                }
+                provider={draft[field.model_provider_key ?? field.key] ?? ''}
+                scope={scope}
+                value={draft[field.key] ?? ''}
+              />
+            ) : (
+              <Control
+                disabled={disabled || saving}
+                field={field}
+                id={id}
+                onChange={raw => setDraft(current => ({ ...current, [field.key]: raw }))}
+                raw={draft[field.key] ?? ''}
+                secretSetHint={s.secretSet}
+              />
+            )
 
           const description =
             joinSentences(field.description, field.type === 'secret' && field.env ? s.secretStoredAs(field.env) : '') ||
@@ -398,7 +439,7 @@ export function PluginSettingsForm({
 
           // Editors too big for the control column take the full width under
           // the description, as native config rows do.
-          return field.type === 'json' ? (
+          return field.type === 'json' && !sources ? (
             <ListRow
               below={<div className="mt-3">{control}</div>}
               data-tour={`plugin-field-${field.key}`}

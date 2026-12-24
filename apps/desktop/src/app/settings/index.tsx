@@ -5,7 +5,6 @@ import { type ComponentType, type ReactNode, useCallback, useEffect, useMemo, us
 import { Navigate, useLocation, useNavigate } from 'react-router'
 
 import { Button } from '@/components/ui/button'
-import { codiconIcon } from '@/components/ui/codicon'
 import { KbdCombo } from '@/components/ui/kbd'
 import { Tip } from '@/components/ui/tooltip'
 import { type Translations, useI18n } from '@/i18n'
@@ -74,6 +73,7 @@ import {
   PLUGINS_NAV_ICON,
   pluginSettingsNavChildren,
   PluginSettingsPane,
+  pluginSettingsTopLevelNav,
   usePluginSettingsRoute
 } from './plugin-settings'
 import { SettingsBreadcrumbContext } from './primitives'
@@ -442,9 +442,9 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
       setActiveView('gateway')
     }
   }, [activeView, setActiveView])
-  // Providers subnav (Accounts vs API keys) lives in its own param so each
+  // Providers subnav (Custom Endpoints vs API keys) lives in its own param so each
   // sub-view is deep-linkable and survives a refresh.
-  const [providerView, setProviderView] = useRouteEnumParam<ProviderView>('pview', PROVIDER_VIEWS, 'accounts')
+  const [providerView] = useRouteEnumParam<ProviderView>('pview', PROVIDER_VIEWS, 'custom-endpoints')
   const [keysView] = useRouteEnumParam<KeysView>('kview', KEYS_VIEWS, 'tools')
   const [billingView] = useRouteEnumParam<BillingSubView>('bview', BILLING_VIEWS, 'overview')
   const billingState = useBillingState()
@@ -478,13 +478,18 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
   )
 
   const openProviderView = useCallback(
-    (view: ProviderView) => openSubView('providers', 'pview', view, 'accounts'),
+    (view: ProviderView) => openSubView('providers', 'pview', view, 'custom-endpoints'),
     [openSubView]
   )
 
   const openKeysView = useCallback((view: KeysView) => openSubView('keys', 'kview', view, 'tools'), [openSubView])
 
   const plugins = usePluginSettingsRoute(activeView === 'plugins')
+
+  const topLevelPluginNav = useMemo(
+    () => pluginSettingsTopLevelNav(plugins.entries, plugins.target, plugins.open),
+    [plugins.entries, plugins.open, plugins.target]
+  )
 
   const importInputRef = useRef<HTMLInputElement | null>(null)
 
@@ -572,11 +577,11 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
             active: activeView === 'providers',
             children: [
               {
-                active: activeView === 'providers' && providerView === 'accounts',
-                icon: codiconIcon('account'),
-                id: 'pview:accounts',
-                label: t.settings.nav.providerAccounts,
-                onSelect: () => openProviderView('accounts')
+                active: activeView === 'providers' && providerView === 'custom-endpoints',
+                icon: Globe,
+                id: 'pview:custom-endpoints',
+                label: t.settings.nav.providerCustomEndpoints,
+                onSelect: () => openProviderView('custom-endpoints')
               },
               {
                 active: activeView === 'providers' && providerView === 'keys',
@@ -585,17 +590,10 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
                 label: t.settings.nav.providerApiKeys,
                 onSelect: () => openProviderView('keys')
               },
-              {
-                active: activeView === 'providers' && providerView === 'custom-endpoints',
-                icon: Globe,
-                id: 'pview:custom-endpoints',
-                label: t.settings.nav.providerCustomEndpoints,
-                onSelect: () => openProviderView('custom-endpoints')
-              },
               // Local models ships behind the --local launch flag: no flag, no
               // nav entry (the pane itself also refuses to render, so a stale
-              // ?pview=local deep link falls back to accounts-shaped emptiness
-              // rather than a hidden feature).
+              // ?pview=local deep link falls back to custom-endpoints rather
+              // than a hidden feature).
               ...($localModelsEnabled.get()
                 ? [
                     {
@@ -685,10 +683,11 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
             label: servedByHermesCloud() ? t.settings.nav.backupOnly : t.settings.nav.backup,
             onSelect: () => setActiveView('backup')
           },
+          ...topLevelPluginNav.map((group, index) => ({ ...group, gapBefore: index === 0 })),
           {
-            active: activeView === 'plugins',
+            active: activeView === 'plugins' && plugins.target?.entry.location !== 'root',
             children: pluginSettingsNavChildren(plugins.entries, plugins.target, plugins.open),
-            gapBefore: true,
+            gapBefore: topLevelPluginNav.length === 0,
             hasOverview: true,
             icon: PLUGINS_NAV_ICON,
             id: 'plugins',
@@ -727,6 +726,7 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
       canViewPlans,
       keysView,
       plugins,
+      topLevelPluginNav,
       providerView,
       simplified,
       subpage,
@@ -795,11 +795,8 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
   ) : activeView === 'providers' ? (
     <ProvidersSettings
       key={scopeProfile}
-      onClose={onClose}
       onConfigSaved={onConfigSaved}
       onMainModelChanged={onMainModelChanged}
-      onViewChange={setProviderView}
-      showViewSwitcher={simplified}
       view={providerView}
     />
   ) : activeView === 'keys' ? (
@@ -812,7 +809,7 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
     <WebAccessSettings />
   ) : activeView === 'plugins' ? (
     <PluginSettingsPane
-      entries={plugins.entries}
+      entries={plugins.entries.filter(entry => entry.location === 'plugins')}
       missing={plugins.missing}
       onOpen={plugins.open}
       pending={plugins.pending}

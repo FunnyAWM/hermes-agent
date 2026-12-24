@@ -16,7 +16,7 @@ Desktop, TUI and API turns keep the pause, where Retry / Discard live beside the
 
 Such a row settles through the same fenced resolution a person's Discard uses
 (``admissions.resolve_unknown``): terminal ``interrupted``, never requeued or replayed, with a
-Hermes transcript notice committed in the same transaction. No second recovery store.
+Kouri Harness transcript notice committed in the same transaction. No second recovery store.
 """
 from __future__ import annotations
 

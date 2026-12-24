@@ -298,6 +298,18 @@ export function mergeSearchResults(
   return [...out.values()]
 }
 
+/** The AppView each built-in nav row lights up for. One table instead of a
+ *  `item.id === … && currentView === …` ladder per page — adding a page is a
+ *  row here, not another branch in the render. Contributed rows have no
+ *  AppView: they light up at their own path (see `active` below). */
+const NAV_VIEW_BY_ID: Record<string, AppView | undefined> = {
+  artifacts: 'artifacts',
+  capabilities: 'capabilities',
+  cron: 'cron',
+  memory: 'memory',
+  messaging: 'messaging'
+}
+
 interface ChatSidebarProps extends React.ComponentProps<typeof Sidebar> {
   currentView: AppView
   onNavigate: (item: SidebarNavItem) => void
@@ -1030,7 +1042,7 @@ export function ChatSidebar({
   const [scopedRepoWorktrees] = useRepoWorktreeMap(scopedRepoPaths, inEnteredProject, enteredProject)
 
   // Re-probe worktree lanes on out-of-band git changes the renderer can't see.
-  // A turn can `git worktree add/remove` in the terminal (e.g. you ask Hermes to
+  // A turn can `git worktree add/remove` in the terminal (e.g. you ask Kouri Harness to
   // "remove that worktree"), and the window never blurs during an in-app chat,
   // so nothing would otherwise re-run the visual probe. Re-sync when a working
   // session settles (its turn finished) or the window refocuses (an external

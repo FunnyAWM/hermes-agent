@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getToolsetModels, searchSkillsHub, testMcpServer } from './hermes'
 
-describe('Hermes REST parity helpers (hub / mcp / maintenance)', () => {
+describe('Kouri Harness REST parity helpers (hub / mcp / maintenance)', () => {
   let api: ReturnType<typeof vi.fn>
 
   beforeEach(() => {

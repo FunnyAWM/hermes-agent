@@ -180,7 +180,7 @@ export function installBrowserViewport(): () => void {
       return
     }
 
-    // Hermes' UI scale is CSS zoom on <html>, separate from pinch zoom.
+    // Kouri Harness' UI scale is CSS zoom on <html>, separate from pinch zoom.
     const zoom = Number.parseFloat(getComputedStyle(docEl).zoom) || 1
     const effectiveHeight = height / zoom
     const layoutMatchesVisual = Math.abs(viewport.height - window.innerHeight) < 1
