@@ -50,7 +50,6 @@ ANCHORS: dict[str, str | tuple[str, ...]] = {
     # mautrix) does not import OlmMachine. `matrix` already proves mautrix.
     "matrix-e2ee": ("olm", "unpaddedbase64", "Crypto", "base58"),
     "feishu": "lark_oapi",
-    "wecom": "defusedxml",
     # `sms` installs only aiohttp; the old bare "sms" anchor never imported, so a
     # bundle dropped the extra from enabled-features.json and every writable
     # generation then lost aiohttp (Weixin/XML callbacks run on it).
