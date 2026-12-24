@@ -64,6 +64,7 @@ import {
   CONNECTIONS_ROUTE,
   CRON_ROUTE,
   isOverlayView,
+  MEMORY_ROUTE,
   NEW_CHAT_ROUTE,
   PROFILES_ROUTE,
   sessionRoute,
@@ -887,6 +888,16 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
       route: ARTIFACTS_ROUTE,
       active: view === 'artifacts',
       metric: 'ia.rail.artifacts',
+      spot: undefined
+    },
+    {
+      id: 'memory',
+      label: t.sidebar.nav.memory,
+      icon: 'book',
+      area: 'memory',
+      route: MEMORY_ROUTE,
+      active: view === 'memory',
+      metric: undefined,
       spot: undefined
     },
     // Figma's Routines glyph is a clock (16292:15264).
