@@ -3,18 +3,12 @@ import { atom } from 'nanostores'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { ConfirmHost } from '@/components/confirm-host'
-import { $confirmRequest } from '@/store/confirm'
-import type { EnvVarInfo, OAuthProvider } from '@/types/hermes'
+import type { EnvVarInfo } from '@/types/hermes'
 
-const listOAuthProviders = vi.fn()
-const disconnectOAuthProvider = vi.fn()
 const getEnvVars = vi.fn()
 const revealEnvVar = vi.fn()
 const setEnvVar = vi.fn()
-const startManualProviderOAuth = vi.fn()
 const startManualLocalEndpoint = vi.fn()
-const onboarding = atom({ manual: false })
 
 vi.mock('@/store/profile', () => ({
   $activeGatewayProfile: atom('alpha'),
@@ -27,16 +21,12 @@ vi.mock('@/store/profile', () => ({
 vi.mock('@/hermes', () => ({
   setApiRequestProfile: vi.fn(),
   getProfiles: async () => ({ profiles: (await import('@/store/profile')).$profiles.get() }),
-  disconnectOAuthProvider: (...args: unknown[]) => disconnectOAuthProvider(...args),
   getEnvVars: (...args: unknown[]) => getEnvVars(...args),
-  listOAuthProviders: (...args: unknown[]) => listOAuthProviders(...args),
   revealEnvVar: (key: string, profile?: string) => revealEnvVar(key, profile),
   setEnvVar: (key: string, value: string, profile?: string) => setEnvVar(key, value, profile)
 }))
 
 vi.mock('@/store/onboarding', () => ({
-  $desktopOnboarding: onboarding,
-  startManualProviderOAuth: (...args: unknown[]) => startManualProviderOAuth(...args),
   startManualLocalEndpoint: (reason: null | string) => startManualLocalEndpoint(reason)
 }))
 
@@ -46,24 +36,8 @@ const { ProvidersSettings } = await import('./providers-settings')
 const { $settingsScopeOverride } = await import('@/store/settings-scope')
 const { $activeGatewayProfile, $profiles } = await import('@/store/profile')
 
-function provider(id: string, loggedIn: boolean, patch: Partial<OAuthProvider> = {}): OAuthProvider {
-  return {
-    cli_command: `hermes auth add ${id}`,
-    disconnectable: true,
-    docs_url: '',
-    flow: 'device_code',
-    id,
-    name: id === 'nous' ? 'Nous Portal' : 'MiniMax',
-    status: {
-      logged_in: loggedIn
-    },
-    ...patch
-  }
-}
-
-// One `/api/env` row (an EnvVarInfo) for the API-keys view. Mirrors the
-// `provider()` factory above: a valid base + per-test overrides, typed against
-// the real response shape so it can't drift from EnvVarInfo.
+// One `/api/env` row (an EnvVarInfo) for the API-keys view: a valid base plus
+// per-test overrides, typed against the real response shape so it can't drift.
 function keyVar(patch: Partial<EnvVarInfo> = {}): EnvVarInfo {
   return {
     advanced: false,
@@ -81,38 +55,16 @@ function keyVar(patch: Partial<EnvVarInfo> = {}): EnvVarInfo {
 }
 
 beforeEach(() => {
-  onboarding.set({ manual: false })
   getEnvVars.mockResolvedValue({})
-  disconnectOAuthProvider.mockResolvedValue({ ok: true, provider: 'nous' })
   revealEnvVar.mockResolvedValue({ value: 'old-secret' })
   setEnvVar.mockResolvedValue({ ok: true })
-  listOAuthProviders.mockResolvedValue({
-    providers: [provider('nous', true), provider('minimax-oauth', false)]
-  })
 })
 
 afterEach(() => {
   cleanup()
-  $confirmRequest.set(null)
   vi.restoreAllMocks()
   vi.clearAllMocks()
 })
-
-// Removal goes through confirm() from @/store/confirm, so the host has to be
-// mounted for the prompt to render — same as in the real app shell.
-async function renderProvidersSettings() {
-  let result: ReturnType<typeof render>
-  await act(async () => {
-    result = render(
-      <>
-        <ProvidersSettings onClose={vi.fn()} onViewChange={vi.fn()} view="accounts" />
-        <ConfirmHost />
-      </>
-    )
-  })
-
-  return result!
-}
 
 describe('ProvidersSettings', () => {
   it('reads and saves API keys for the shared Settings target and reloads when it changes', async () => {
@@ -132,7 +84,7 @@ describe('ProvidersSettings', () => {
     getEnvVars.mockResolvedValue({ WIDGET_API_KEY: keyVar({ provider: 'widget', provider_label: 'Widget' }) })
 
     try {
-      const { container } = render(<ProvidersSettings onClose={vi.fn()} onViewChange={vi.fn()} view="keys" />)
+      const { container } = render(<ProvidersSettings view="keys" />)
       await screen.findByText('Widget')
       expect(getEnvVars).toHaveBeenLastCalledWith('profile-b')
       expect(screen.getByText('Applies to')).toBeTruthy()
@@ -153,76 +105,6 @@ describe('ProvidersSettings', () => {
     }
   })
 
-  it('uses the settings target for account reads, removal and sign-in', async () => {
-    $settingsScopeOverride.set('beta')
-
-    try {
-      await renderProvidersSettings()
-      expect(getEnvVars).toHaveBeenCalledWith('beta')
-      expect(listOAuthProviders).toHaveBeenCalledWith('beta')
-      fireEvent.click(await screen.findByText('Nous Portal'))
-      expect(startManualProviderOAuth).toHaveBeenCalledWith('nous', 'beta')
-      fireEvent.click(await screen.findByRole('button', { name: 'Remove Nous Portal' }))
-      fireEvent.click(await screen.findByRole('button', { name: 'Disconnect' }))
-      await waitFor(() => expect(disconnectOAuthProvider).toHaveBeenCalledWith('nous', 'beta'))
-    } finally {
-      $settingsScopeOverride.set(null)
-    }
-  })
-
-  it('disconnects a connected provider account and refreshes the accounts list', async () => {
-    await renderProvidersSettings()
-
-    const remove = await screen.findByRole('button', { name: 'Remove Nous Portal' })
-    await act(async () => {
-      fireEvent.click(remove)
-    })
-
-    // Removal is confirmed first — nothing has been disconnected yet.
-    expect(await screen.findByRole('dialog')).toBeTruthy()
-    expect(disconnectOAuthProvider).not.toHaveBeenCalled()
-
-    await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Disconnect' }))
-    })
-
-    await waitFor(() => expect(disconnectOAuthProvider).toHaveBeenCalledWith('nous', 'default'))
-    expect(listOAuthProviders).toHaveBeenCalledTimes(2)
-  })
-
-  it('leaves the account connected when the removal prompt is dismissed', async () => {
-    await renderProvidersSettings()
-
-    await act(async () => {
-      fireEvent.click(await screen.findByRole('button', { name: 'Remove Nous Portal' }))
-    })
-
-    await act(async () => {
-      fireEvent.click(await screen.findByRole('button', { name: 'Cancel' }))
-    })
-
-    expect(disconnectOAuthProvider).not.toHaveBeenCalled()
-  })
-
-  it('does not offer removal for externally managed providers', async () => {
-    listOAuthProviders.mockResolvedValue({
-      providers: [
-        provider('qwen-oauth', true, {
-          cli_command: 'hermes auth add qwen-oauth',
-          disconnect_hint: "Use `hermes auth add qwen-oauth` or that provider's CLI to remove it.",
-          disconnectable: false,
-          flow: 'external',
-          name: 'Qwen (via Qwen CLI)'
-        })
-      ]
-    })
-
-    await renderProvidersSettings()
-
-    expect(await screen.findByText('Qwen Code')).toBeTruthy()
-    expect(screen.queryByRole('button', { name: 'Remove Qwen Code' })).toBeNull()
-  })
-
   it('renders a Keys card for a backend-tagged provider with no PROVIDER_GROUPS prefix', async () => {
     // A provider the backend catalog tags (provider/provider_label) but that has
     // no desktop PROVIDER_GROUPS prefix row must still render its own card —
@@ -235,10 +117,8 @@ describe('ProvidersSettings', () => {
         url: 'https://widgetai.example/keys'
       })
     })
-    listOAuthProviders.mockResolvedValue({ providers: [] })
-
     await act(async () => {
-      render(<ProvidersSettings onClose={vi.fn()} onViewChange={vi.fn()} view="keys" />)
+      render(<ProvidersSettings view="keys" />)
     })
 
     expect(await screen.findByText('WidgetAI')).toBeTruthy()
@@ -267,10 +147,8 @@ describe('ProvidersSettings', () => {
         ]
       })
     })
-    listOAuthProviders.mockResolvedValue({ providers: [] })
-
     const { ProvidersSettings } = await import('./providers-settings')
-    render(<ProvidersSettings onClose={vi.fn()} onViewChange={vi.fn()} view="keys" />)
+    render(<ProvidersSettings view="keys" />)
 
     expect(await screen.findByText('Qwen Cloud')).toBeTruthy()
     expect(screen.getByText('Alibaba Cloud DashScope (China)')).toBeTruthy()
@@ -321,10 +199,8 @@ describe('ProvidersSettings', () => {
         ]
       })
     })
-    listOAuthProviders.mockResolvedValue({ providers: [] })
-
     const { ProvidersSettings } = await import('./providers-settings')
-    const { container } = render(<ProvidersSettings onClose={vi.fn()} onViewChange={vi.fn()} view="keys" />)
+    const { container } = render(<ProvidersSettings view="keys" />)
 
     expect(await screen.findByText('Alibaba Cloud (Coding Plan, China)')).toBeTruthy()
 
@@ -402,9 +278,7 @@ describe('ProvidersSettings', () => {
       ACME_API_KEY: keyVar({ provider: 'acme', provider_label: 'Acme' }),
       MIDDLE_API_KEY: keyVar({ provider: 'middle', provider_label: 'Middle' })
     })
-    listOAuthProviders.mockResolvedValue({ providers: [] })
-
-    render(<ProvidersSettings onClose={vi.fn()} onViewChange={vi.fn()} view="keys" />)
+    render(<ProvidersSettings view="keys" />)
 
     // Equal priority → alphabetical tiebreak: Acme, Middle, Zebra.
     await screen.findByText('Acme')
@@ -434,11 +308,9 @@ describe('ProvidersSettings', () => {
       ACME_API_KEY: keyVar({ description: 'Acme blurb', provider: 'acme', provider_label: 'Acme' }),
       ZEBRA_API_KEY: keyVar({ description: 'Zebra blurb', provider: 'zebra', provider_label: 'Zebra' })
     })
-    listOAuthProviders.mockResolvedValue({ providers: [] })
-
     render(
       <MemoryRouter initialEntries={['/settings?tab=providers&pview=keys&key=ZEBRA_API_KEY']}>
-        <ProvidersSettings onClose={vi.fn()} onViewChange={vi.fn()} view="keys" />
+        <ProvidersSettings view="keys" />
       </MemoryRouter>
     )
 
@@ -453,9 +325,7 @@ describe('ProvidersSettings', () => {
     // lists a custom endpoint — so without this row there is no reachable
     // Desktop GUI path to add one. See issue #62817.
     getEnvVars.mockResolvedValue({})
-    listOAuthProviders.mockResolvedValue({ providers: [] })
-
-    render(<ProvidersSettings onClose={vi.fn()} onViewChange={vi.fn()} view="keys" />)
+    render(<ProvidersSettings view="keys" />)
 
     const row = await screen.findByText('Local / custom endpoint')
 

@@ -320,17 +320,6 @@ export function listOAuthProviders(profile?: ProfileScope): Promise<OAuthProvide
   })
 }
 
-export function disconnectOAuthProvider(
-  providerId: string,
-  profile?: null | string
-): Promise<{ ok: boolean; provider: string }> {
-  return hermesApi<{ ok: boolean; provider: string }>({
-    ...profileScoped(profile),
-    path: `/api/providers/oauth/${encodeURIComponent(providerId)}`,
-    method: 'DELETE'
-  })
-}
-
 export function startOAuthLogin(providerId: string, profile?: ProfileScope): Promise<OAuthStartResponse> {
   return window.hermesDesktop.api<OAuthStartResponse>({
     ...capabilityScoped(profile),

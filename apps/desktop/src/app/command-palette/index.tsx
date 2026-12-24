@@ -407,8 +407,8 @@ type NonConfigSettingsLabel =
   | 'keysTools'
   | 'mcp'
   | 'plugins'
-  | 'providerAccounts'
   | 'providerApiKeys'
+  | 'providerCustomEndpoints'
 
 const NON_CONFIG_SETTINGS: ReadonlyArray<{
   icon: IconComponent
@@ -417,10 +417,10 @@ const NON_CONFIG_SETTINGS: ReadonlyArray<{
   tab: string
 }> = [
   {
-    icon: Zap,
-    keywords: ['accounts', 'sign in', 'oauth', 'login', 'subscription', 'models', 'anthropic', 'openai'],
-    labelKey: 'providerAccounts',
-    tab: 'providers&pview=accounts'
+    icon: Globe,
+    keywords: ['custom endpoint', 'endpoint', 'openai compatible', 'vllm', 'llama.cpp', 'ollama', 'zyphra'],
+    labelKey: 'providerCustomEndpoints',
+    tab: 'providers&pview=custom-endpoints'
   },
   {
     icon: KeyRound,

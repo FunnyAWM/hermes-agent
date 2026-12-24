@@ -23,7 +23,6 @@ import { FreeTierSignInDialog } from '@/components/free-tier/sign-in-dialog'
 import { GatewayConnectingOverlay } from '@/components/gateway-connecting-overlay'
 import { NotificationStack } from '@/components/notifications'
 import { DesktopOnboardingOverlay } from '@/components/onboarding'
-import { firstRunIntro } from '@/components/onboarding/first-run/kickoff'
 import { OnboardingEnd } from '@/components/onboarding/onboarding-end'
 import { $newSessionTabAction, registerPaneCloser } from '@/components/pane-shell/tree/store'
 import { setWorkspaceScope } from '@/components/pane-shell/workspace-scope'
@@ -49,12 +48,7 @@ import { $interfaceMode, shownInMode } from '@/store/interface-mode'
 import { $pinnedSessionIds, pinSession, restoreWorktree, unpinSession } from '@/store/layout'
 import { notifyError } from '@/store/notifications'
 import { markOnboardingDecided } from '@/store/onboarding-presence'
-import {
-  $onboardingChatOpener,
-  decideOnboarding,
-  type OnboardingRequest,
-  type OnboardingResume
-} from '@/store/onboarding-run'
+import { $onboardingChatOpener, type OnboardingResume } from '@/store/onboarding-run'
 import { $previewTarget } from '@/store/preview'
 import {
   $activeGatewayProfile,
@@ -220,17 +214,15 @@ function useRouteRequestNavigation(navigate: ReturnType<typeof useNavigate>): vo
   }, [navigate, routeRequest])
 }
 
-// The main window asks the backend whether first-run onboarding is due and opens it with main's
-// intro around it; every other window never runs it, so its first-run surfaces are free at once.
-// Settings' Run onboarding again opens its chat through the same opener.
-function useFirstRunOnboarding(request: OnboardingRequest, open: OnboardingResume, gatewayOpen: boolean): void {
+// First-run onboarding no longer opens on its own: this fork boots straight into the main chat, so the
+// due check is marked decided as soon as the gateway is open (the boot overlay holds until then).
+// Settings' Run onboarding again still opens its chat through the same opener.
+function useFirstRunOnboarding(open: OnboardingResume, gatewayOpen: boolean): void {
   useEffect(() => {
-    if (!isMainWindow()) {
+    if (!isMainWindow() || gatewayOpen) {
       markOnboardingDecided()
-    } else if (gatewayOpen) {
-      void decideOnboarding(request, open, { intro: firstRunIntro() })
     }
-  }, [gatewayOpen, open, request])
+  }, [gatewayOpen])
 
   useEffect(() => {
     if (!isMainWindow()) {
@@ -661,7 +653,7 @@ export function ContribWiring({ children }: { children: ReactNode }) {
     [navigate, resumeSession]
   )
 
-  useFirstRunOnboarding(requestGateway, adoptSessionRoute, gatewayState === 'open')
+  useFirstRunOnboarding(adoptSessionRoute, gatewayState === 'open')
 
   // "New project" DRAG completion: the dialog created a project that was
   // dropped onto a chat zone (tab-strip slot / pane edge / pane center). Open

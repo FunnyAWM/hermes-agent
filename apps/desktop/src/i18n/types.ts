@@ -626,7 +626,6 @@ export interface Translations extends NoticeTranslations {
     }
     nav: {
       providers: string
-      providerAccounts: string
       providerApiKeys: string
       providerCustomEndpoints: string
       providerLocalModels: string
@@ -1772,23 +1771,6 @@ export interface Translations extends NoticeTranslations {
       }
     }
     providers: {
-      connectAccount: string
-      haveApiKey: string
-      intro: string
-      connected: string
-      collapse: string
-      connectAnother: string
-      otherProviders: string
-      disconnect: string
-      disconnectInTerminal: string
-      removeConfirm: (provider: string) => string
-      removeExternalGeneric: (provider: string) => string
-      removeKeyManaged: (provider: string) => string
-      removeTerminalConfirm: (provider: string, command: string) => string
-      removeTerminalRunning: (provider: string) => string
-      removedTitle: string
-      removedMessage: (provider: string) => string
-      failedRemove: (provider: string) => string
       noProviderKeys: string
       searchKeys: string
       noKeysMatch: string
@@ -1796,7 +1778,6 @@ export interface Translations extends NoticeTranslations {
         title: string
         description: string
       }
-      loading: string
     }
     sessions: {
       loading: string

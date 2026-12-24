@@ -443,7 +443,6 @@ export const ruOverrides = {
     pluginPages: ruPluginSettings.pluginPages,
     nav: {
       providers: 'Провайдеры',
-      providerAccounts: 'Аккаунты',
       providerApiKeys: 'API-ключи',
       providerCustomEndpoints: 'Свои эндпоинты',
       gateway: 'Шлюзы',
@@ -1434,25 +1433,6 @@ export const ruOverrides = {
     },
     model: ruModelSettings,
     providers: {
-      connectAccount: 'Подключить аккаунт',
-      haveApiKey: 'Ввести API-ключ вместо этого?',
-      intro:
-        'Войдите по подписке — копировать API-ключ не нужно. Kouri Harness проведёт вход в браузере прямо здесь, в приложении.',
-      connected: 'Подключено',
-      collapse: 'Свернуть',
-      connectAnother: 'Подключить другой провайдер',
-      otherProviders: 'Другие провайдеры',
-      disconnect: 'Отключить',
-      disconnectInTerminal: 'Отключить (выполнит команду удаления в терминале)',
-      removeConfirm: provider => `Удалить ${provider}?`,
-      removeExternalGeneric: provider => `${provider} управляется собственным CLI — удалите его там.`,
-      removeKeyManaged: provider => `${provider} настроен по API-ключу. Удалите его в разделе API-ключи.`,
-      removeTerminalConfirm: (provider, command) =>
-        `Отключить ${provider}? В терминале будет выполнена команда "${command}" для сброса учётных данных.`,
-      removeTerminalRunning: provider => `Выполняется отключение ${provider} в терминале…`,
-      removedTitle: 'Аккаунт удалён',
-      removedMessage: provider => `${provider} удалён.`,
-      failedRemove: provider => `Не удалось удалить ${provider}`,
       noProviderKeys: 'API-ключи провайдеров недоступны.',
       searchKeys: 'Поиск провайдеров…',
       noKeysMatch: 'Провайдеры, подходящие под поиск, не найдены.',
@@ -1460,8 +1440,7 @@ export const ruOverrides = {
         title: 'Локальный / свой эндпоинт',
         description:
           'Направьте Kouri Harness на любой OpenAI-совместимый эндпоинт (Zyphra, vLLM, llama.cpp, Ollama и т. д.).'
-      },
-      loading: 'Загрузка провайдеров…'
+      }
     },
     sessions: {
       loading: 'Загрузка архивных сеансов…',

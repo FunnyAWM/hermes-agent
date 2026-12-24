@@ -114,7 +114,6 @@ export const arSettings = {
     },
     nav: {
       providers: 'المزودون',
-      providerAccounts: 'الحسابات',
       providerApiKeys: 'مفاتيح API',
       gateway: 'البوابة',
       apiKeys: 'الأدوات والمفاتيح',
@@ -1075,32 +1074,13 @@ export const arSettings = {
       }
     },
     providers: {
-      connectAccount: 'ربط حساب',
-      haveApiKey: 'لديك مفتاح API بدلاً من ذلك؟',
-      intro: 'سجل الدخول باشتراكك دون نسخ مفتاح API. يشغّل Kouri Harness تسجيل الدخول من المتصفح لك داخل التطبيق.',
-      connected: 'متصل',
-      collapse: 'طي',
-      connectAnother: 'ربط مزود آخر',
-      otherProviders: 'مزودون آخرون',
-      disconnect: 'قطع الاتصال',
-      disconnectInTerminal: 'قطع الاتصال (يشغّل أمر الإزالة في الطرفية)',
-      removeConfirm: provider => `إزالة ${provider}؟`,
-      removeExternalGeneric: provider => `${provider} يُدار عبر CLI خاص به — أزله من هناك.`,
-      removeKeyManaged: provider => `${provider} مُعدّ من مفتاح API. أزله من مفاتيح API.`,
-      removeTerminalConfirm: (provider, command) =>
-        `قطع اتصال ${provider}؟ هذا يشغّل "${command}" في الطرفية لمسح بيانات الاعتماد.`,
-      removeTerminalRunning: provider => `جار تشغيل قطع اتصال ${provider} في الطرفية…`,
-      removedTitle: 'تمت إزالة الحساب',
-      removedMessage: provider => `تمت إزالة ${provider}.`,
-      failedRemove: provider => `تعذّرت إزالة ${provider}`,
       noProviderKeys: 'لا توجد مفاتيح API متاحة للمزودين.',
       searchKeys: 'البحث عن مزوّدين...',
       noKeysMatch: 'لا يوجد مزوّدون يطابقون بحثك.',
       localEndpoint: {
         title: 'نقطة نهاية محلية',
         description: 'استخدم خادما محليا أو نقطة نهاية متوافقة مع OpenAI لهذا المزود.'
-      },
-      loading: 'جار تحميل المزودين...'
+      }
     },
     sessions: {
       loading: 'جار تحميل الجلسات المؤرشفة...',

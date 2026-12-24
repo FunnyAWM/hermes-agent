@@ -361,6 +361,13 @@ export function DesktopOnboardingOverlay({
     return null
   }
 
+  // First-run setup never owns the screen on launch: this build boots straight
+  // into the main chat. Only an explicit open (Settings' provider actions) or a
+  // real credential wall surfaces the picker.
+  if (!onboarding.manual && !onboarding.requested) {
+    return null
+  }
+
   // Mount from frame 1 so we replace the boot overlay seamlessly. The
   // configured field stays null until the runtime check resolves; only then
   // do we know whether to dismiss (true) or surface the picker (false).

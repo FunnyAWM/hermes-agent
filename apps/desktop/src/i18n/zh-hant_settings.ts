@@ -122,7 +122,6 @@ export const zhHantSettings = {
     },
     nav: {
       providers: '提供方',
-      providerAccounts: '帳號',
       providerApiKeys: 'API 金鑰',
       providerCustomEndpoints: '自訂端點',
       providerLocalModels: '本地模型',
@@ -1684,26 +1683,13 @@ export const zhHantSettings = {
       }
     },
     providers: {
-      connectAccount: '連結帳號',
-      haveApiKey: '改用 API 金鑰？',
-      intro: '使用訂閱登入，無需複製 API 金鑰。Kouri Harness 會在應用程式中為您完成瀏覽器登入。',
-      connected: '已連線',
-      collapse: '收合',
-      connectAnother: '連結其他提供方',
-      otherProviders: '其他提供方',
-      removeConfirm: provider => `移除 ${provider}？`,
-      removeKeyManaged: provider => `${provider} 由 API 金鑰設定。請從 API Keys 中移除。`,
-      removedTitle: '帳號已移除',
-      removedMessage: provider => `${provider} 已移除。`,
-      failedRemove: provider => `無法移除 ${provider}`,
       noProviderKeys: '沒有可用的提供方 API 金鑰。',
       searchKeys: '搜尋提供方…',
       noKeysMatch: '沒有符合的提供方。',
       localEndpoint: {
         title: '本地 / 自訂端點',
         description: '將 Kouri Harness 指向任意 OpenAI 相容端點（Zyphra、vLLM、llama.cpp、Ollama 等）。'
-      },
-      loading: '正在載入提供方...'
+      }
     },
     sessions: {
       loading: '正在載入已封存工作階段…',
