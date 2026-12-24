@@ -2,7 +2,7 @@
   "name": "hermes",
   "productName": "Kouri Harness",
   "private": true,
-  "version": "0.3.25+kaltsit",
+  "version": "0.4.0+kaltsit",
   "description": "Native desktop shell for Kal'tsit.",
   "author": {
     "name": "FunnyAWM",

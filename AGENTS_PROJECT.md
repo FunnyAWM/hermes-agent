@@ -28,8 +28,8 @@
 | --- | --- |
 | 远程 | `origin` = `https://github.com/FunnyAWM/hermes-agent.git`（个人 fork，非上游 `nousresearch/hermes-agent`） |
 | 分支 | `main`，跟踪 `origin/main` |
-| 基座提交 | `8fc0374447313e276f6b9a2764bfc750190c966a`（本地 `patch/v0.23.4` 合并定制前的提交） |
-| 对应版本 | **v0.23.4**（目标分支 `patch/v0.23.4`，本地未核对上游发布 tag） |
+| 基座提交 | `064c0c9df2d1df27a813b5978bcd11fd757dcb2d`（本地 `patch/v1.1.0` 合并定制前的提交） |
+| 对应版本 | **v1.1.0**（目标分支 `patch/v1.1.0`，基座 `pyproject.toml` 原版本 `1.0.6`；本地未核对上游发布 tag） |
 | 历史状态 | 2026-11-06 `origin/main` 由 GitHub「Discard commits」硬回退到上游 `90d6b98fd8`；本地 `main` 随后 `reset --hard` 到 v0.23.0，fork 改动移到 `patches-v0.23.0` 分支 |
 
 ⚠️ **上游 tag 列表尚未机器核对**：打 `v0.23.0` 时 GitHub 经代理不可达，`git ls-remote --tags` 取不到上游
@@ -46,9 +46,9 @@ tag 清单，「`2bd378e` = 上游 v0.23.0 Release」按使用者核对记录。
 | 失败 | 停在当前基座继续开发，不阻塞 |
 
 **版本号（2026-11-17 改，独立版本线）**：桌面 `apps/desktop/package.json` 与 Python `pyproject.toml`
-统一为同一字符串 **`0.3.25+kaltsit`**（SemVer build metadata 与 PEP 440 本地版本的交集形态——唯一能两处同串的写法）。
+统一为同一字符串 **`0.4.0+kaltsit`**（SemVer build metadata 与 PEP 440 本地版本的交集形态——唯一能两处同串的写法）。
 原「上游版本-fork.<N>」方案（2026-10-28 定）停用：版本号不再随上游发版变化，
-两处 `version` 只在 fork 自己发版时重写。
+两处 `version` 只在 fork 自己发版时重写。2026-12-24 升至 `0.4.0+kaltsit`（基座 v1.1.0 移植完成后重打包）。
 
 ⚠️ 边界：本仓 `hermes_cli/update_channel.py:67` 的 `STABLE_TAG_RE` 只认 `vX.Y.Z`——这个版本串
 **不得**传给 `scripts/releases/*` 或更新通道的校验器。细节见 `PRD.md` §5.4。

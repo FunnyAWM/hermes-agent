@@ -250,7 +250,7 @@ memory/cron/computer-use provider 标记者为 `exclusive`，含 `register_provi
 - **被动更新补丁**：本 fork 默认关闭版本与插件被动更新检查（`hermes_cli/config_defaults.py`、
   `source_check.py`、`web_routers/actions.py`，PRD §5.4）；上游 `plugins_auto_update.py` /
   `plugins_updates.py` 可能变动，升级时逐条 rebase，保住 opt-in 语义与「禁用不冒充检查完成」。
-- **版本串**：`0.3.25+kaltsit` 不得喂给上游 `STABLE_TAG_RE`（`hermes_cli/update_channel.py:67`）
+- **版本串**：`0.4.0+kaltsit` 不得喂给上游 `STABLE_TAG_RE`（`hermes_cli/update_channel.py:67`）
   或 `scripts/releases/semver.py`；本 fork 不跑上游 release 流水线。
 - **升级冲突高发区**：`agent/system_prompt.py` 拼装顺序、`VALID_HOOKS` 附近（`plugins.py:113`）、
   `plugins_manifest.py` 字段、`plugin-catalog/` 结构。合上游时先跑 `tests/plugins/`（真实发现

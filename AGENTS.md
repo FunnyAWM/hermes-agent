@@ -34,10 +34,9 @@ Maintainers decide taste; if unsure, leave open. Examples:
 `apps/docs/content/en/developer-guide/contributing.md` § Contribution rubric.
 
 **Wanted:** real bug fixes (repro on `main`, the exact line, the whole class incl. sibling paths);
-reach at the edges (adapters, providers, models, UI features) wired into the existing setup UX;
-god-file → module refactors; extending before duplicating (3+ PRs in one category → an ABC +
-orchestrator); behaviour-contract tests; E2E with real imports against a temp `HERMES_HOME` for
-resolution, config, security and I/O changes; salvage by cherry-pick so authorship survives.
+edge reach (adapters, providers, models, UI) wired into the existing setup UX; god-file → module
+refactors; extending before duplicating (3+ PRs in one category → an ABC + orchestrator);
+behaviour-contract tests; E2E with real imports against a temp `HERMES_HOME`; cherry-pick salvage.
 
 **Rejected even when well-built:** hooks with no concrete consumer; new `HERMES_*` env vars for
 non-secret config (`.env` is secrets only, behaviour goes in `config.yaml`); a new core tool when
@@ -61,18 +60,16 @@ otherwise).
 
 ## Development Environment
 
-`source ./activate` (`activate.fish`, `activate.ps1`) provisions and activates the PM environment; pick an isolated `HERMES_HOME`/`HERMES_RUNTIME_DIR` first
-(`apps/docs/content/en/reference/package-management.md#developer-workflow`). Tests need the separate test
-environment in `CONTRIBUTING.md`. **`python scripts/check`** (`just check`) runs every blocking
-lint check CI runs, with CI's pinned tools; `--install-hook pre-push` runs it on every push (re-run
-after pulling to refresh the hook). `just` lists every developer command (lefthook calls the same
-recipes); a new command is a `scripts/` file plus a recipe. The `HX0xx`/`PS-P0x` rules and their
-fixes are in `scripts/code_health/config.py`; `# noqa` does not waive a finding,
-`# health: allow <RULE> -- <why>` does.
+`source ./activate` provisions the PM environment; pick an isolated `HERMES_HOME`/`HERMES_RUNTIME_DIR`
+first (`apps/docs/content/en/reference/package-management.md#developer-workflow`). Tests use the
+separate environment in `CONTRIBUTING.md`. **`python scripts/check`** (`just check`) runs every
+blocking lint check CI runs; `--install-hook pre-push` runs it on every push (re-run after pulling).
+`just` lists commands; a new one is a `scripts/` file plus a recipe. `HX0xx`/`PS-P0x` rules live in
+`scripts/code_health/config.py`; `# noqa` does not waive a finding, `# health: allow <RULE> -- <why>` does.
 
 ## Project Structure
 
-The filesystem is canonical. Load-bearing entry points:
+Filesystem is canonical. Entry points:
 
 ```
 hermes-agent/

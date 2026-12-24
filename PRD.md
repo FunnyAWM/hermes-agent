@@ -142,8 +142,8 @@
 | 改造 | 以 fork 为基座。定制优先落在配置、插件、客户端三层；确实做不到时才允许打补丁，且必须登记进下表 |
 | 升级失败 | 停在已固定的版本继续用，不阻塞手机端 |
 
-**版本号（2026-11-17 起）**：fork 采用**独立版本线**，当前为 `0.3.25+kaltsit`，不跟随上游版本号；
-上游基座另行记录（见下）。裸 `0.3.25` 会与其他 fork / 衍生发行撞车且分不清谁是谁，带后缀才能一眼认出本发行。
+**版本号（2026-11-17 起）**：fork 采用**独立版本线**，当前为 `0.4.0+kaltsit`，不跟随上游版本号；
+上游基座另行记录（见下）。裸 `0.4.0` 会与其他 fork / 衍生发行撞车且分不清谁是谁，带后缀才能一眼认出本发行。
 2026-11-17 用户指令：安装包与软件本体**统一为同一字符串**（此前是 `-lungo` / `+lungo` 两套拼写）。
 
 代价只有一条，必须知道：
@@ -154,11 +154,11 @@
 
 | 位置 | 写法 | 为什么 |
 |---|---|---|
-| 桌面端 `apps/desktop/package.json` | `0.3.25+kaltsit`（SemVer build metadata） | electron-builder 对每段 parseInt 得 `0.3.25.0`（NSIS VIProductVersion 合法），`prerelease()` 为 null 不影响 channel（channel 由 `HERMES_PAYLOAD_TAG` 决定）；`+` 在 Windows 文件名里合法 |
-| Python `pyproject.toml` | `0.3.25+kaltsit`（PEP 440 本地版本） | PEP 440 本地版本段恰好就是 `+<ident>` 形态 |
+| 桌面端 `apps/desktop/package.json` | `0.4.0+kaltsit`（SemVer build metadata） | electron-builder 对每段 parseInt 得 `0.4.0.0`（NSIS VIProductVersion 合法），`prerelease()` 为 null 不影响 channel（channel 由 `HERMES_PAYLOAD_TAG` 决定）；`+` 在 Windows 文件名里合法 |
+| Python `pyproject.toml` | `0.4.0+kaltsit`（PEP 440 本地版本） | PEP 440 本地版本段恰好就是 `+<ident>` 形态 |
 
 `+kaltsit` 是 SemVer build metadata 与 PEP 440 本地版本的交集写法——唯一能让两处同串的形态。
-两处都写 `0.3.25+kaltsit`，含义相同：fork 当前版本（独立版本线，不随上游发版变化）。
+两处都写 `0.4.0+kaltsit`，含义相同：fork 当前版本（独立版本线，不随上游发版变化）。
 
 **受控补丁登记表**。往内核里加一处改动，就必须在这里加一行；表里没有的改动视为违规改造。
 
@@ -769,6 +769,7 @@ headless 后端只出现回环 TCP，`evidence/t11.md`、`evidence/t11-desktop.j
 | v0.26 | 2026-11-16 | **新增轻量密封完整版（用户指令 2026-11-16 / T-38）**：§5.4 新增裁决条目，部分推翻 2026-11-06「只发 headless」（当时重量理由针对 3.7 GB 全量密封；轻量密封约 450 MB 装后 / 200 MB 安装包）。复用 `bundled` 变体链 + `HERMES_BUNDLE_TOOLS=python` 子集过滤，Electron 零改动；`pm` 写子命令在密封布局下拒绝执行（只读，升级换包）。§5.4 登记两条补丁；构建入口 `scripts/build-full.ps1`，产物 `apps/desktop/release-full/`；使用说明见 `INSTALL.md` 完整版章节 |
 | v0.27 | 2026-11-17 | **版本统一 + 密封安装放行 `pm install`（用户指令 2026-11-17）**：§5.4 版本方案改为安装包与软件本体同一字符串 `0.3.25+kaltsit`（SemVer build metadata 与 PEP 440 本地版本的交集形态；`-lungo` 的 pre-release 排序边界随之消失，`STABLE_TAG_RE` 边界保留）；T-38 密封守卫收窄为 `repair / gc / update / lock` + install 的 venv 同步形态（裸 install / `--extra` / `--test-environment`）——命名工具 `pm install` 写可写 store（`%LOCALAPPDATA%\hermes\tools`），是密封安装拉取缺失工具的途径（懒安装路径同达，不经 CLI 守卫） |
 | v0.28 | 2026-11-17 | **pm 下载镜像 knob（用户指令 2026-11-17）**：npm/PyPI 已有镜像 knob，GitHub 等受管工具下载源（lock 里 104 个 URL）没有——新增 `HERMES_PM_DOWNLOAD_MIRROR` 前缀重写（`pm/artifact_mirror.py::pinned_source`），镜像优先、原站与 hermes-assets 兜底，sha256 全程校验；未设时行为不变。§5.4 登记一条补丁 |
+| v0.38 | 2026-12-24 | **基座升级到 v1.1.0（`064c0c9df2d1df27a813b5978bcd11fd757dcb2d`）+ 版本升至 `0.4.0+kaltsit`**：在 `patch/v1.1.0` 上以 `--no-ff` 合入 `patch/v0.23.4` 全量 fork 定制（品牌、产品页、补丁、测试、文档），按新基座 API 适配（`tools/builtin/files/*`、`terminal_backends/*`、`approval/*`、`bots/*`、`utils.url_safety` 等模块迁移；桌面 i18n/approval owner/连接器接口变更）；`pyproject.toml`、`apps/desktop/package.json`、`uv.lock` 统一为 `0.4.0+kaltsit`，重建 Linux deb/rpm。上游基座 `v1.1.0` 与 tag 未机器核对；`STABLE_TAG_RE` 边界保持不变 |
 | v0.37 | 2026-11-23 | **品牌口径现状说明 + §5.4 登记补缺（文档回写，代码保持现状）**：§5.5 品牌名段仍写 `KouriChat Next`，而代码现状是 `apps/desktop/package.json` 的 productName `Kouri Harness`、`apps/desktop/scripts/set-exe-identity.mjs` 的 ProductName `Hermes` / FileDescription `Kal'tsit`、版本 `0.3.25+kaltsit`——口径差异在此登记，代码不动，待对外分发前统一（`evidence/` 历史证据不改）；§5.5「构建产物元数据」的安装包“文件说明”已按现状回写为 `Native desktop shell for Kal'tsit.`。同日 §5.4 登记表补登此前漏登各行：T-38 `build-full.ps1`、T-41 `pm/features.py`、T-42 沙箱提权链、T-43 打包优化（含上游 `electron-builder.config.cjs`）、T-44 密封包去 `.pyc`、T-45 快照排除、T-46/T-48 跳过 webapp、T-47 zip 解压、T-49 上下文管理 |
 | v0.36 | 2026-11-19 | **上下文管理对齐手机端（用户指令 2026-11-19 / T-49）**：新增 `context.window_token_budget`（默认 0，照 Android `ChatContextTrimmer.trim`：system 占预算、最新一条永不裁、只裁发送副本，文案声明会打破前缀缓存）；整理轮次改为同时回写 `memories/MEMORY.md`（模型输出 `---MEMORY---` 段，代码 CAS + `.versions/` 归档 + 字数上限）；两个键（含 `memory.organize_turns`）进设置页 |
 | v0.35 | 2026-11-18 | **安装器改用 zip 解压（用户指令 2026-11-18 / T-47）**：7z 路径把 payload 解压到临时目录再用无进度的 `CopyFiles` 复制一遍（写三遍），进度条回退后长时间不动；`nsis.useZip: true` 让 `nsisunz::Unzip` 直接解压到安装目录，去掉复制阶段。代价：zip 压缩率低于 LZMA，安装包变大 |
