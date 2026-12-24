@@ -8,14 +8,19 @@ multiplexing backend must never answer for the launch profile by default (HX002/
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from sync.errors import SyncError
 
 from .method_ctx import HandlerRegistry, bind_module
-from typing import Any
 
-_ok: Any = None
-_profile_home: Any = None
-_session_profile_runtime_scope: Any = None
+if TYPE_CHECKING:
+    # Installed by bind_module against the owning server namespace, not imported at runtime.
+    from typing import Any
+
+    _ok: Any
+    _profile_home: Any
+    _session_profile_runtime_scope: Any
 
 _registry = HandlerRegistry()
 method = _registry.method

@@ -10,6 +10,14 @@ from tui_gateway import server
 from tui_gateway import launch_profile_policy as lpp
 
 
+def test_split_module_binding_keeps_server_globals_callable():
+    """``methods_sync`` declares server globals only under ``TYPE_CHECKING``. A runtime
+    placeholder would be published onto ``server`` by ``bind_module`` and shadow the real
+    ``_ok`` / ``_profile_home`` / ``_session_profile_runtime_scope`` for every handler."""
+    for name in ("_ok", "_profile_home", "_session_profile_runtime_scope"):
+        assert callable(getattr(server, name)), name
+
+
 @pytest.fixture
 def recorder(tmp_path, monkeypatch):
     """A hermes home with a live secondary ``profiles/b`` and a stubbed sync manager."""
