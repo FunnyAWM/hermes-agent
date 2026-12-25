@@ -111,19 +111,26 @@ function recordingContext() {
   const registrations: Registration[] = []
   const unregisters = new Map<string, () => void>()
 
+  const register = (registration: Registration) => {
+    registrations.push(registration)
+
+    const unregister = vi.fn(() => {
+      registrations.splice(registrations.indexOf(registration), 1)
+    })
+
+    unregisters.set(registration.id, unregister)
+
+    return unregister
+  }
+
   const ctx = {
     i18n: { register: () => () => undefined, t: (key: string) => key },
     onDispose: (fn: () => void) => disposers.push(fn),
-    register: (registration: Registration) => {
-      registrations.push(registration)
+    register,
+    registerMany: (list: Registration[]) => {
+      const stops = list.map(register)
 
-      const unregister = vi.fn(() => {
-        registrations.splice(registrations.indexOf(registration), 1)
-      })
-
-      unregisters.set(registration.id, unregister)
-
-      return unregister
+      return () => stops.forEach(stop => stop())
     },
     storage: { get: async () => undefined, set: async () => undefined }
   }
@@ -361,5 +368,22 @@ it('removes only the Bots sidebar tab while the redesign is on and restores it w
   expect(harness.find('pane')).toMatchObject({ data: { dock: { pane: 'sessions', pos: 'center', enforce: true } } })
   harness.dispose()
   unbind()
+  $shellChoice.set(null)
+})
+
+
+it('registers the portal Bots page and rail entry only in the portal shell', () => {
+  const harness = recordingContext()
+
+  setPortalPreferred(false)
+  paneStores()
+  plugin.register(harness.ctx)
+  expect(harness.find('page')).toBeUndefined()
+  expect(harness.find('nav')).toBeUndefined()
+
+  setPortalPreferred(true)
+  expect(harness.find('page')).toMatchObject({ area: 'routes', data: { path: '/bots' } })
+  expect(harness.find('nav')).toMatchObject({ area: 'sidebar.nav', data: { path: '/bots' } })
+  harness.dispose()
   $shellChoice.set(null)
 })
