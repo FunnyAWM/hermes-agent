@@ -21,7 +21,12 @@
 # recorded tool digest instead of re-hashing every entry. `hermes pm
 # install` and `hermes update` keep that check.
 # ============================================================================
-_HERMES_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ -n "${ZSH_VERSION-}" ]; then
+    _hermes_source="${(%):-%x}"
+else
+    _hermes_source="${BASH_SOURCE[0]}"
+fi
+_HERMES_REPO="$(cd "$(dirname "$_hermes_source")" && pwd)"
 # Options: `--test-extras a,b` selects the test environment's runtime extras
 # (default: [all]); `--` ends options.
 # A bare `source ./activate` inherits the caller's positional parameters.
@@ -78,7 +83,7 @@ _hermes_keys="$(printf '%s\n' "$_hermes_script" | sed -n 's/^export \([A-Za-z_][
 # installed-state path this environment was built from), so it is snapshotted
 # and exported with every other key — no separate assignment here.
 __HERMES_SAVED_PATH="$PATH"
-for _hermes_k in $_hermes_keys; do
+for _hermes_k in $(printf '%s\n' "$_hermes_keys"); do
     eval "__HERMES_SAVED_$_hermes_k=\"\${$_hermes_k+set}\""
     eval "__HERMES_PRIOR_$_hermes_k=\${$_hermes_k-__HERMES_UNSET__}"
 done
@@ -145,7 +150,7 @@ _hermes_prompt
 
 deactivate() {
     export PATH="$__HERMES_SAVED_PATH"
-    for _hermes_k in $__HERMES_KEY_LIST; do
+    for _hermes_k in $(printf '%s\n' "$__HERMES_KEY_LIST"); do
         eval "_hermes_was=\"\$__HERMES_SAVED_$_hermes_k\""
         eval "_hermes_old=\"\$__HERMES_PRIOR_$_hermes_k\""
         if [ "$_hermes_was" != "set" ]; then
@@ -178,4 +183,4 @@ __HERMES_KEY_LIST="$_hermes_keys"
 # The composition library is not part of the user's shell.
 unset -f hermes_sync hermes_bootstrap_python hermes_compose_env hermes_apply_env \
          hermes_activation_current hermes_ensure_env
-unset _HERMES_REPO _hermes_script _hermes_keys _hermes_k _hermes_top
+unset _HERMES_REPO _hermes_source _hermes_script _hermes_keys _hermes_k _hermes_top

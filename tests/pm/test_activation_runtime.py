@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import shlex
+import shutil
 import subprocess
 import textwrap
 
@@ -61,6 +62,35 @@ def test_bash_cold_sync_changed_input_and_warm_noop(tmp_path, canary):
     assert warm == second
     assert run.stderr.count("setup progress") == 3
     _assert_syncs(root)
+
+
+@pytest.mark.platforms("posix")
+@pytest.mark.skipif(shutil.which("zsh") is None, reason="zsh is not installed")
+def test_zsh_activate_splits_key_list_and_deactivates(tmp_path):
+    """zsh does not word-split unquoted parameters; the composed key list must still split so
+    every variable is snapshotted and restored, not evaluated as one bad substitution."""
+    root, env = sync_checkout(tmp_path)
+    from tests.pm.test_activate_scripts import fake_store
+    fake_store(tmp_path)
+    script = f'''
+        set -e
+        export PYTHONPATH=caller-original VIRTUAL_ENV=caller-venv
+        original_path="$PATH"
+        source "{posix(root / 'activate')}"
+        test "$HERMES_PM_ACTIVATE_CANARY" = env-ok
+        deactivate
+        test "$PATH" = "$original_path"
+        test "$PYTHONPATH" = caller-original
+        test "$VIRTUAL_ENV" = caller-venv
+        test -z "${{__HERMES_ACTIVATED+set}}"
+        test -z "${{functions[deactivate]}}"
+        printf zsh-ok
+    '''
+    run = subprocess.run([shutil.which("zsh"), "-c", script], cwd=tmp_path, env=env,
+                         capture_output=True, text=True, timeout=40, check=False)
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "bad substitution" not in run.stderr
+    assert run.stdout == "zsh-ok"
 
 
 @pytest.mark.platforms("posix")
