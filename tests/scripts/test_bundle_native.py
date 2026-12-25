@@ -1384,3 +1384,37 @@ def test_prepared_inventory_admits_the_sealed_subset_without_uv_cache(tmp_path):
     prepared = publish_prepared(full, tmp_path, "b" * 40, inputs, bundle_tools=None)
     assert "uv-cache" in json.loads(prepared.read_text(encoding="utf-8-sig"))["digests"]
     assert load_prepared(prepared) == inputs
+
+
+def test_windows_uv_cache_pack_skips_a_sealed_payload_without_a_cache(tmp_path):
+    """A sealed subset ships no uv-cache; the Windows packer must not walk an absent directory.
+
+    build-full.ps1 (HERMES_BUNDLE_TOOLS=python,uv) stages a sealed payload and
+    skips uv-cache; the win32-only hpkg step used to fail with FileNotFoundError.
+    """
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / native.UV_CACHE_ARCHIVE_NAME).write_bytes(b"stale")
+    native._pack_uv_cache_for_windows(out, out / "uv-cache")
+    assert not (out / native.UV_CACHE_ARCHIVE_NAME).exists()
+
+
+def test_windows_uv_cache_pack_packs_a_present_cache_and_removes_it(tmp_path):
+    out = tmp_path / "out"
+    bucket = out / "uv-cache" / "archive-v0" / "BUCKET"
+    bucket.mkdir(parents=True)
+    (bucket / "module.py").write_bytes(b"x = 1\n")
+    native._pack_uv_cache_for_windows(out, out / "uv-cache")
+    assert (out / native.UV_CACHE_ARCHIVE_NAME).is_file()
+    assert not (out / "uv-cache").exists()
+
+
+def test_windows_hpkg_pack_skips_a_sealed_subset_without_baked_bytecode(tmp_path):
+    """A sealed subset drops bytecode, so the hpkg pilot (which requires baked .pyc) is skipped."""
+    site = tmp_path / "site-packages"
+    package = site / "openai"
+    package.mkdir(parents=True)
+    (package / "__init__.py").write_text("x = 1\n", encoding="utf-8")
+    # The full payload needs __pycache__ next to each .py; the sealed one has none.
+    native._pack_pilot_site_packages_for_windows(site, tmp_path / "python.exe", {"python"})
+    assert (package / "__init__.py").is_file()

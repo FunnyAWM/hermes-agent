@@ -266,6 +266,34 @@ def _section_tail_pad(
     return b""
 
 
+def _pack_pilot_site_packages_for_windows(site_packages: Path, python_bin: Path,
+                                          only: set[str] | None) -> None:
+    """Pack the pilot SDKs into .hpkg; a sealed subset has no baked bytecode to pair with them."""
+    if only is not None:
+        return
+    from scripts.bundles.hpkg_packages import pack_pilot_site_packages
+    for info in pack_pilot_site_packages(site_packages, python_bin):
+        print(
+            f"✓ hpkg: packed {info['package']} into {info['archive']} "
+            f"({info['members']} members, {info['pyc_checked']} unchecked-hash pycs verified)"
+        )
+
+
+def _pack_uv_cache_for_windows(out: Path, payload_cache: Path) -> None:
+    """Pack the staged uv cache into uv-cache.hpkg.
+
+    A sealed subset (HERMES_BUNDLE_TOOLS) ships no uv-cache at all, so there is
+    nothing to pack and any hpkg left by an earlier full payload is stale.
+    """
+    archive_path = out / UV_CACHE_ARCHIVE_NAME
+    if not payload_cache.exists():
+        archive_path.unlink(missing_ok=True)
+        return
+    packed = pack_uv_cache_archive(payload_cache, archive_path)
+    shutil.rmtree(long_root(payload_cache))
+    print(f"✓ uv-cache: packed {packed} entries into {UV_CACHE_ARCHIVE_NAME} (ZIP_STORED)", flush=True)
+
+
 def pack_uv_cache_archive(source: Path, archive_path: Path) -> int:
     """Pack a staged Windows uv-cache tree into a deterministic ZIP_STORED ``.hpkg``.
 
@@ -646,10 +674,7 @@ def _prepare_native(*, out: Path, ref: str, source: Path, cache: Path,
         from scripts.bundles.msix_names import drop_msix_reserved_names
         for tree in drop_msix_reserved_names(out):
             print(f"✓ msix: dropped {tree.as_posix()} (holds a package-reserved name, never read at runtime)")
-        archive_path = out / UV_CACHE_ARCHIVE_NAME
-        packed = pack_uv_cache_archive(payload_cache, archive_path)
-        shutil.rmtree(long_root(payload_cache))
-        print(f"✓ uv-cache: packed {packed} entries into {UV_CACHE_ARCHIVE_NAME} (ZIP_STORED)", flush=True)
+        _pack_uv_cache_for_windows(out, payload_cache)
         git_fact = facts.get("git")
         if git_fact and git_fact.get("entry"):
             # record_tools() below hashes the trimmed tree into facts.json.
@@ -689,12 +714,7 @@ def _prepare_native(*, out: Path, ref: str, source: Path, cache: Path,
         dropped = _drop_bytecode(out)
         print(f"✓ bytecode dropped from payload ({dropped} caches; first launch compiles into the user cache)")
     if current_target().startswith("win32-"):
-        from scripts.bundles.hpkg_packages import pack_pilot_site_packages
-        for info in pack_pilot_site_packages(site, python_bin):
-            print(
-                f"✓ hpkg: packed {info['package']} into {info['archive']} "
-                f"({info['members']} members, {info['pyc_checked']} unchecked-hash pycs verified)"
-            )
+        _pack_pilot_site_packages_for_windows(site, python_bin, only)
     inputs = AgentInputs(
         project=repo_dir / "pyproject.toml", code=repo_dir, repo="hermes-agent",
         placement="contained", target=current_target(), python=python_bin,
