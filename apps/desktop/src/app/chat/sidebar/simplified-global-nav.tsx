@@ -13,8 +13,8 @@ import {
 } from 'react'
 import { useLocation } from 'react-router'
 
-import catalogWingRetro from '@/assets/catalog-wing-retro.svg'
 import figmaRobot from '@/assets/figma-rail-robot.svg'
+import { BrandMark } from '@/components/brand-mark'
 import { Button } from '@/components/ui/button'
 import { Codicon } from '@/components/ui/codicon'
 import { Tip, TipKeybindLabel } from '@/components/ui/tooltip'
@@ -237,16 +237,7 @@ function GlobalNavWingBadge({
   onToggle: () => void
 }) {
   const { t } = useI18n()
-  const glyph = (
-    <span
-      aria-hidden
-      className="portal-nav-wing-glyph"
-      style={{
-        WebkitMaskImage: `url(${catalogWingRetro})`,
-        maskImage: `url(${catalogWingRetro})`
-      }}
-    />
-  )
+  const glyph = <BrandMark className="size-full" />
 
   if (compact) {
     return (
@@ -1001,7 +992,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
     >
       <div className="portal-nav-header" data-slot="global-nav-header" data-window-drag="">
         <GlobalNavWingBadge collapsed={collapsed} compact={compact} navId={navId} onToggle={toggleNav} />
-        <span className="portal-nav-brand">Hermes Agent</span>
+        <span className="portal-nav-brand">Kouri Harness</span>
         <Tip label={t.titlebar.search}>
           <Button
             aria-hidden={progress < 1 ? true : undefined}
