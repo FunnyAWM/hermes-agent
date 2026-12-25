@@ -3,10 +3,11 @@ import { cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { OnboardingRequest, OnboardingResume } from '@/store/onboarding-run'
+import type * as WindowsStore from '@/store/windows'
 
 let mainWindow = true
 
-vi.mock('@/store/windows', async importOriginal => ({ ...(await importOriginal<typeof import('@/store/windows')>()), isMainWindow: () => mainWindow }))
+vi.mock('@/store/windows', async importOriginal => ({ ...(await importOriginal<typeof WindowsStore>()), isMainWindow: () => mainWindow }))
 
 const { $onboardingDecided } = await import('@/store/onboarding-presence')
 const { $onboardingChatOpener } = await import('@/store/onboarding-run')
