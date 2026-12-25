@@ -1,3 +1,4 @@
+// health: allow FILE_LINES -- the +1 line is the fork's releaseCreatingSessionGuard dependency, restored on the v1.1.0 base; existing fork code, not new growth
 import { mergeUsage, randomUuid } from '@hermes/shared'
 import { useStore } from '@nanostores/react'
 import { useCallback, useEffect, useRef } from 'react'
