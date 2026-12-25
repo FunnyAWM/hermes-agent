@@ -70,7 +70,6 @@ def test_zsh_activate_splits_key_list_and_deactivates(tmp_path):
     """zsh does not word-split unquoted parameters; the composed key list must still split so
     every variable is snapshotted and restored, not evaluated as one bad substitution."""
     root, env = sync_checkout(tmp_path)
-    from tests.pm.test_activate_scripts import fake_store
     fake_store(tmp_path)
     script = f'''
         set -e
