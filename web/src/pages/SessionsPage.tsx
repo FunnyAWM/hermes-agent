@@ -390,7 +390,7 @@ function SessionRow({
           title={t.sessions.resumeInChat}
           onClick={e => {
             e.stopPropagation()
-            navigate(`/chat?resume=${encodeURIComponent(session.id)}`)
+            void navigate(`/chat?resume=${encodeURIComponent(session.id)}`)
           }}
         >
           <Play />

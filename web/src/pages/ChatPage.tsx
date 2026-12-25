@@ -144,6 +144,7 @@ export default function ChatPage({ isActive = true }: { isActive?: boolean }) {
   // stays true.
   const [hasActivated, setHasActivated] = useState(isActive)
   useEffect(() => {
+    // oxlint-disable-next-line react-hooks/set-state-in-effect -- sticky latch keeps the PTY alive after leaving the chat tab; it cannot be derived from the current prop
     setHasActivated(prev => latchChatActivation(prev, isActive))
   }, [isActive])
   const [searchParams, setSearchParams] = useSearchParams()
@@ -465,6 +466,7 @@ export default function ChatPage({ isActive = true }: { isActive?: boolean }) {
     })
   }
 
+  // oxlint-disable react-hooks/exhaustive-deps -- terminalTheme is updated in place by the theme effect below; recreating the PTY would drop the session
   useEffect(() => {
     // Don't spawn the chat PTY (and the TUI/agent bootstrap it triggers)
     // until the chat tab has been activated. Prevents the persistently
@@ -1037,6 +1039,7 @@ export default function ChatPage({ isActive = true }: { isActive?: boolean }) {
       }
     }
     if (resumeParam) {
+      // oxlint-disable-next-line react-hooks/set-state-in-effect -- resume hydration starts with the connection attempt; a derived value would stay stale across reconnects
       setResumeHydrating(true)
       resumeMaxTimer = setTimeout(finishResumeHydration, PTY_RESUME_LOADING_MAX_MS)
     } else {
@@ -1500,6 +1503,7 @@ export default function ChatPage({ isActive = true }: { isActive?: boolean }) {
       }
     }
   }, [hasActivated, channel, clearReconnectTimer, learnHandoff, resumeParam, scopedProfile, reconnectNonce])
+  // oxlint-enable react-hooks/exhaustive-deps
 
   // NS-434 follow-up: attach the visualViewport keyboard-inset listeners
   // ONLY while the chat tab is actually visible. ChatPage stays mounted

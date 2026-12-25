@@ -66,6 +66,7 @@ export function RelayLinkPanel({
   }, [platform.id])
 
   useEffect(() => {
+    // oxlint-disable-next-line react-hooks/set-state-in-effect -- loadAccounts awaits the API before setting state; the rule treats the async call as synchronous
     void loadAccounts()
   }, [loadAccounts])
 

@@ -232,7 +232,7 @@ export default function SkillsPage() {
     if (!learnState) return
     setLearnOpen(false)
     const target = selectedProfile ? `/chat?profile=${encodeURIComponent(selectedProfile)}` : '/chat'
-    navigate(target, { state: learnState })
+    void navigate(target, { state: learnState })
   }, [learnDir, learnUrl, learnText, navigate, selectedProfile])
   const openEditEditor = useCallback((skillName: string) => {
     setEditorSkill(skillName)
@@ -886,7 +886,7 @@ function HubBrowser({
         if (!cancelled) setActionRunning(false)
       }
     }
-    poll()
+    void poll()
     return () => {
       cancelled = true
       if (timer) clearTimeout(timer)
@@ -1235,6 +1235,7 @@ function SkillDetailDialog({
 
   useEffect(() => {
     let cancelled = false
+    // oxlint-disable-next-line react-hooks/set-state-in-effect -- the dialog stays mounted while its identifier changes; loading starts immediately before the async preview
     setPreviewLoading(true)
     api
       .previewSkillFromHub(result.identifier)
