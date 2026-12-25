@@ -55,7 +55,7 @@ export function BotsPage() {
               </>
             ) : undefined
           }
-          title={b.roster.title}
+          title={t.common.bots}
         />
         <div className="bots-page-body">
           {bot ? (

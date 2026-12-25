@@ -570,7 +570,7 @@ export default {
         {
           id: 'page',
           area: ROUTES_AREA,
-          title: ctx.i18n.t('roster.title'),
+          title: translateNow('common.bots'),
           data: { path: '/bots' } satisfies RouteContribution,
           render: () => <BotsPage />
         },
@@ -580,7 +580,7 @@ export default {
           order: 40,
           data: {
             codicon: 'hubot',
-            label: ctx.i18n.t('roster.title'),
+            label: translateNow('common.bots'),
             path: '/bots'
           } satisfies SidebarNavContribution
         }
