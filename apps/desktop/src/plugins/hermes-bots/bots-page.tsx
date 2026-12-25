@@ -38,48 +38,50 @@ export function BotsPage() {
       .catch(() => setEditing(target))
 
   return (
-    <div className="bots-page page-stage">
-      <PageHeader
-        actions={
-          bot ? (
-            <>
-              <Button onClick={() => void openRosterBot(bot)} size="sm">
-                <Codicon name="comment-discussion" />
-                {b.bot.openBotChat}
+    <div className="bots-page" data-page-surface="">
+      <div className="bots-page-stage page-stage" data-scrolls="">
+        <PageHeader
+          actions={
+            bot ? (
+              <>
+                <Button onClick={() => void openRosterBot(bot)} size="sm">
+                  <Codicon name="comment-discussion" />
+                  {b.bot.openBotChat}
+                </Button>
+                <Button onClick={() => edit(bot)} size="sm" variant="secondary">
+                  <Codicon name="edit" />
+                  {b.bot.editMenu}
+                </Button>
+              </>
+            ) : undefined
+          }
+          title={b.roster.title}
+        />
+        <div className="bots-page-body">
+          {bot ? (
+            <PageCard className="bots-page-bot">
+              <BotRow
+                bot={bot}
+                onDelete={() => undefined}
+                onEdit={edit}
+                onGroup={() => undefined}
+                onNewSection={() => undefined}
+                singleBot
+              />
+            </PageCard>
+          ) : error && !source.length ? (
+            <ErrorState
+              description={b.roster.rosterUnavailable(error instanceof Error ? error.message : String(error))}
+              title={t.common.error}
+            >
+              <Button onClick={() => void refetch()} variant="secondary">
+                {b.roster.retryNow}
               </Button>
-              <Button onClick={() => edit(bot)} size="sm" variant="secondary">
-                <Codicon name="edit" />
-                {b.bot.editMenu}
-              </Button>
-            </>
-          ) : undefined
-        }
-        title={b.roster.title}
-      />
-      <div className="bots-page-body">
-        {bot ? (
-          <PageCard className="bots-page-bot">
-            <BotRow
-              bot={bot}
-              onDelete={() => undefined}
-              onEdit={edit}
-              onGroup={() => undefined}
-              onNewSection={() => undefined}
-              singleBot
-            />
-          </PageCard>
-        ) : error && !source.length ? (
-          <ErrorState
-            description={b.roster.rosterUnavailable(error instanceof Error ? error.message : String(error))}
-            title={t.common.error}
-          >
-            <Button onClick={() => void refetch()} variant="secondary">
-              {b.roster.retryNow}
-            </Button>
-          </ErrorState>
-        ) : (
-          <p className="bots-page-note">{t.common.loading}</p>
-        )}
+            </ErrorState>
+          ) : (
+            <p className="bots-page-note">{t.common.loading}</p>
+          )}
+        </div>
       </div>
       <EditProfileDialog bot={editing} onClose={() => setEditing(null)} open={editing !== null} />
     </div>
